@@ -9,6 +9,7 @@ from zoneinfo import ZoneInfo
 
 
 INTRADAY_SCHEDULE = "0 14-21 * * 1-5"
+TRADINGVIEW_WORKFLOW = "Update TradingView screener tickers"
 
 EXPECTED_OFFSETS = {
     "0 2 * * 1-5": "+0200",  # 04:00 CEST
@@ -23,9 +24,13 @@ def should_run(
     schedule: str,
     offset: str,
     upstream_conclusion: str = "",
+    upstream_workflow: str = "",
 ) -> bool:
     if event_name == "workflow_run":
-        return upstream_conclusion == "success"
+        return (
+            upstream_conclusion == "success"
+            or upstream_workflow == TRADINGVIEW_WORKFLOW
+        )
     if event_name != "schedule":
         return True
     if schedule == INTRADAY_SCHEDULE:
@@ -37,11 +42,17 @@ def main() -> int:
     event_name = os.getenv("GITHUB_EVENT_NAME", "")
     schedule = os.getenv("SCHEDULE", "")
     upstream_conclusion = os.getenv("UPSTREAM_CONCLUSION", "")
+    upstream_workflow = os.getenv("UPSTREAM_WORKFLOW_NAME", "")
     offset = datetime.now(ZoneInfo("Europe/Amsterdam")).strftime("%z")
-    run = should_run(event_name, schedule, offset, upstream_conclusion)
+    run = should_run(
+        event_name, schedule, offset, upstream_conclusion, upstream_workflow
+    )
     print(f"run={'true' if run else 'false'}")
     if event_name == "workflow_run" and not run:
-        detail = f"upstream workflow conclusion={upstream_conclusion or 'UNKNOWN'}"
+        detail = (
+            f"upstream workflow={upstream_workflow or 'UNKNOWN'}; "
+            f"conclusion={upstream_conclusion or 'UNKNOWN'}"
+        )
     else:
         detail = f"{schedule or event_name}; Amsterdam UTC{offset}"
     print(

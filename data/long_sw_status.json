@@ -1,9 +1,9 @@
 {
   "status": "PARTIAL",
   "data_status": "CURRENT",
-  "long_candidates": 31,
-  "passed": 4,
+  "long_candidates": 32,
+  "passed": 3,
   "excluded_sw": 3,
-  "unknown": 16,
+  "unknown": 17,
   "manual_scores_available": 11
 }

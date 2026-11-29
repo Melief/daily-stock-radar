@@ -2,18 +2,14 @@
   "status": "PARTIAL",
   "ha_pipeline_status": "PARTIAL",
   "source_status": "PARTIAL",
-  "analysis_status": "PARTIAL",
+  "analysis_status": "FULL",
   "pending_components": [
-    "SPX/QQQ market context",
-    "Long technical and fundamental selection",
-    "Simply Wall St Financial Health verification for Long",
-    "Short technical selection and borrow/locate risk checks",
-    "News and event checks",
-    "Consolidated daily Long/Short report"
+    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
+    "Entry, HA-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
   ],
-  "generated_at": "2026-11-28T02:09:52+00:00",
+  "generated_at": "2026-11-29T09:07:48+00:00",
   "unique_tickers": 77,
-  "unknown_market_data_tickers": 77,
+  "unknown_market_data_tickers": 0,
   "source_count": 6,
   "source_errors": {
     "Simpel Monsters": "STALE: Simpel Monsters: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. | Laatste succesvolle refresh ouder dan 96 uur.",
@@ -24,6 +20,21 @@
     "Follow Thrue": "STALE: Follow Thrue: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. | Laatste succesvolle refresh ouder dan 96 uur."
   },
   "missing_ha_rows": 0,
-  "market_context_status": "PARTIAL",
-  "market_context_data_status": "PARTIAL"
+  "market_context_status": "FULL",
+  "market_context_data_status": "FULL",
+  "report_status": "PARTIAL",
+  "component_status": {
+    "technical_scores": "FULL",
+    "long_fundamentals": "PARTIAL",
+    "sw_financial_health": "PARTIAL",
+    "short_borrow": "PARTIAL",
+    "candidate_risk_news": "FULL",
+    "entry_risk": "PARTIAL"
+  },
+  "non_blocking_components": [
+    "Long fundamentals: CURRENT; PASS=20, FAIL=9, UNKNOWN=3.",
+    "Simply Wall St: status=PARTIAL, PASS=3, excluded=3, UNKNOWN=17.",
+    "IBKR borrow: status=PARTIAL, unknown=3.",
+    "News/event review en risicoverrijking: risk UNKNOWN=19, news UNKNOWN=0, REVIEW=7; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
+  ]
 }

@@ -149,8 +149,8 @@ class EntryRiskTests(unittest.TestCase):
                 "ticker,fundamental_status,sw_status\nLONG,PASS,PASS\n",
                 encoding="utf-8",
             )
-            with patch.object(er, "TECHNICAL", technical), patch.object(er, "LONG_SW", long_sw), \\
-                 patch.object(er, "BORROW", root / "missing_borrow.csv"), \\
+            with patch.object(er, "TECHNICAL", technical), patch.object(er, "LONG_SW", long_sw), \
+                 patch.object(er, "BORROW", root / "missing_borrow.csv"), \
                  patch.object(er, "RISK_NEWS", root / "missing_news.csv"):
                 rows = er.build_rows()
 

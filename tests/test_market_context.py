@@ -83,9 +83,9 @@ class MarketContextTests(unittest.TestCase):
     def test_ema_momentum_classification(self):
         self.assertEqual(mc.ema_momentum_status(110, 105, 5, 4), "BULLISH")
         self.assertEqual(mc.ema_momentum_status(90, 95, 5, 4), "BEARISH")
-        self.assertEqual(mc.ema_momentum_status(110, 105, 4, 5), "BEWARE")
-        self.assertEqual(mc.ema_momentum_status(90, 95, 4, 5), "BEWARE")
-        self.assertEqual(mc.ema_momentum_status(100, 100, 0, 0), "BEWARE")
+        self.assertEqual(mc.ema_momentum_status(110, 105, 4, 5), "NEUTRAL")
+        self.assertEqual(mc.ema_momentum_status(90, 95, 4, 5), "NEUTRAL")
+        self.assertEqual(mc.ema_momentum_status(100, 100, 0, 0), "NEUTRAL")
 
     def test_multilevel_yfinance_columns_are_normalised(self):
         frame = self.frame()

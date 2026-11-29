@@ -195,6 +195,23 @@ jobs:
             fi
             sleep 3
           done
+      - name: Upload DSR run outputs
+        id: upload_artifact
+        if: always() && steps.schedule.outputs.run == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: dsr-run-${{ github.run_number }}-${{ github.run_attempt }}
+          path: |
+            data/ha_signals.csv
+            data/technical_scores.csv
+            data/long_sw_status.csv
+            data/candidate_risk_news.csv
+            data/entry_risk.csv
+            data/entry_risk_status.json
+            data/dsr_report.md
+            data/dsr_report_status.json
+          if-no-files-found: warn
+          retention-days: 14
       - name: Classify DSR execution
         if: always()
         env:
@@ -206,6 +223,7 @@ jobs:
           ENTRY_RISK_OUTCOME: ${{ steps.entry_risk.outcome }}
           REPORT_OUTCOME: ${{ steps.dsr_report.outcome }}
           COMMIT_OUTCOME: ${{ steps.commit_outputs.outcome }}
+          ARTIFACT_OUTCOME: ${{ steps.upload_artifact.outcome }}
           LONG_FUNDAMENTALS_OUTCOME: ${{ steps.long_fundamentals.outcome }}
           SW_HEALTH_OUTCOME: ${{ steps.sw_financial_health.outcome }}
           SHORT_BORROW_OUTCOME: ${{ steps.short_borrow.outcome }}
@@ -230,7 +248,8 @@ jobs:
             "Technical scores:$TECHNICAL_SCORE_OUTCOME" \
             "Entry risk:$ENTRY_RISK_OUTCOME" \
             "DSR report:$REPORT_OUTCOME" \
-            "Commit outputs:$COMMIT_OUTCOME"; do
+            "Commit outputs:$COMMIT_OUTCOME" \
+            "Upload DSR artifact:$ARTIFACT_OUTCOME"; do
             name="${item%%:*}"
             outcome="${item#*:}"
             if [ "$outcome" != "success" ]; then

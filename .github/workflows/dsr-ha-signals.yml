@@ -61,9 +61,10 @@ jobs:
           python - <<'PY'
           from scripts.dsr_schedule_guard import should_run
           cases = [
-              ("workflow_dispatch", "", "+0100", "", True),
-              ("workflow_run", "", "+0100", "success", True),
-              ("workflow_run", "", "+0100", "failure", False),
+              ("workflow_dispatch", "", "+0100", "", "", True),
+              ("workflow_run", "", "+0100", "success", "", True),
+              ("workflow_run", "", "+0100", "failure", "Update TradingView screener tickers", True),
+              ("workflow_run", "", "+0100", "failure", "Manual sync Finviz tickers to Google Sheets", False),
               ("schedule", "0 14-21 * * 1-5", "+0100", "", True),
               ("schedule", "0 14-21 * * 1-5", "+0200", "", True),
               ("schedule", "0 2 * * 1-5", "+0200", "", True),
@@ -73,9 +74,9 @@ jobs:
               ("schedule", "45 1 * * 1-5", "+0200", "", True),
               ("schedule", "45 2 * * 1-5", "+0100", "", True),
           ]
-          for event, cron, offset, conclusion, expected in cases:
-              actual = should_run(event, cron, offset, conclusion)
-              assert actual is expected, (event, cron, offset, conclusion, actual, expected)
+          for event, cron, offset, conclusion, workflow, expected in cases:
+              actual = should_run(event, cron, offset, conclusion, workflow)
+              assert actual is expected, (event, cron, offset, conclusion, workflow, actual, expected)
           print(f"Schedule guard: {len(cases)} tests passed.")
           PY
       - name: Check Amsterdam schedule time
@@ -83,6 +84,7 @@ jobs:
         env:
           SCHEDULE: ${{ github.event.schedule }}
           UPSTREAM_CONCLUSION: ${{ github.event.workflow_run.conclusion }}
+          UPSTREAM_WORKFLOW_NAME: ${{ github.event.workflow.name }}
         run: python scripts/dsr_schedule_guard.py >> "$GITHUB_OUTPUT"
       - name: Install dependencies
         if: steps.schedule.outputs.run == 'true'

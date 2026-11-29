@@ -199,8 +199,10 @@ def build_rows() -> list[dict]:
         tech = tech_map.get(ticker, {})
         borrow_row = borrow_map.get(ticker, {})
         news_row = news_map.get((ticker, side), {})
-        stop_key = "last_ha_long_stop" if side == "LONG" else "last_ha_short_stop"
-        stop_date_key = "last_ha_long_stop_date" if side == "LONG" else "last_ha_short_stop_date"
+        # The agreed DSR stop is the regular-session EMA8, mirrored by
+        # calculate_entry_risk for LONG and SHORT. HA stop levels remain
+        # available as separate signal data but are not used for position risk.
+        stop_key = "ema8"
         risk_row = news_map.get((ticker, side), {})
         pivot_key = "consolidation_pivot"
         result = calculate_entry_risk(
@@ -229,7 +231,7 @@ def build_rows() -> list[dict]:
             "sources": tech.get("sources", ""),
             "technical_score": tech.get("long_score" if side == "LONG" else "short_score", ""),
             "ha_day_type": tech.get("ha_day_type", ""),
-            "stop_date": tech.get(stop_date_key, ""),
+            "stop_date": tech.get("score_date", ""),
             "borrow_status": borrow_row.get("status", "") if side == "SHORT" else "",
             "nearest_support": news_row.get("nearest_support", ""),
             "nearest_support_date": news_row.get("nearest_support_date", ""),

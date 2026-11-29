@@ -132,6 +132,38 @@ class EntryRiskTests(unittest.TestCase):
         self.assertEqual(result["action"], "WACHTEN OP ACTUELE CONSOLIDATIEPIVOT")
 
 
+    def test_build_rows_uses_ema8_for_long_and_short_stops(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            technical = root / "technical_scores.csv"
+            long_sw = root / "long_sw_status.csv"
+            technical.write_text(
+                "ticker,score_status,long_score,short_score,sma20,sma50,close_completed,ema8,"
+                "last_ha_long_stop,last_ha_short_stop,last_ha_long_stop_date,"
+                "last_ha_short_stop_date,score_date\n"
+                "LONG,OK,4,0,90,95,100,95,80,120,2026-11-20,2026-11-20,2026-11-27\n"
+                "SHORT,OK,0,4,110,115,100,105,80,90,2026-11-20,2026-11-20,2026-11-27\n",
+                encoding="utf-8",
+            )
+            long_sw.write_text(
+                "ticker,fundamental_status,sw_status\nLONG,PASS,PASS\n",
+                encoding="utf-8",
+            )
+            with patch.object(er, "TECHNICAL", technical), patch.object(er, "LONG_SW", long_sw), \
+                 patch.object(er, "BORROW", root / "missing_borrow.csv"), \
+                 patch.object(er, "RISK_NEWS", root / "missing_news.csv"):
+                rows = er.build_rows()
+
+        by_side = {row["candidate_type"]: row for row in rows}
+        self.assertEqual(by_side["LONG"]["stop"], 95)
+        self.assertEqual(by_side["LONG"]["risk_per_share"], 5)
+        self.assertEqual(by_side["LONG"]["target_2r"], 110)
+        self.assertEqual(by_side["SHORT"]["stop"], 105)
+        self.assertEqual(by_side["SHORT"]["risk_per_share"], 5)
+        self.assertEqual(by_side["SHORT"]["target_2r"], 90)
+        self.assertEqual(by_side["LONG"]["stop_date"], "2026-11-27")
+        self.assertEqual(by_side["SHORT"]["stop_date"], "2026-11-27")
+
     def test_entry_risk_build_rows_does_not_require_optional_borrow_file(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

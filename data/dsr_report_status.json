@@ -14,12 +14,12 @@
   "sw_financial_health_status": "PARTIAL",
   "short_borrow_status": "PARTIAL",
   "candidate_risk_news_status": "FULL",
-  "candidate_risk_unknown": 20,
+  "candidate_risk_unknown": 21,
   "candidate_news_unknown": 0,
   "history_pivot_unknown": 0,
   "entry_risk_status": "PARTIAL",
   "long_technical_candidates": 32,
-  "long_approved_candidates": 3,
+  "long_approved_candidates": 12,
   "short_technical_candidates": 26,
   "short_borrow_available": 23,
   "short_borrow_unknown": 3,
@@ -31,8 +31,8 @@
   ],
   "non_blocking_components": [
     "Long fundamentals: CURRENT; PASS=20, FAIL=9, UNKNOWN=3.",
-    "Simply Wall St: status=PARTIAL, PASS=3, excluded=3, UNKNOWN=17.",
+    "Simply Wall St: status=PARTIAL, PASS=12, excluded=9, UNKNOWN=2.",
     "IBKR borrow: status=PARTIAL, unknown=3.",
-    "News/event review en risicoverrijking: risk UNKNOWN=20, news UNKNOWN=0, REVIEW=6; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
+    "News/event review en risicoverrijking: risk UNKNOWN=21, news UNKNOWN=0, REVIEW=6; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]
 }

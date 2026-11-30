@@ -196,5 +196,17 @@ class EntryRiskTests(unittest.TestCase):
         self.assertEqual(result["breakout_reference_volume"], 1200)
 
 
+    def test_short_waits_for_ema8_to_become_a_valid_stop(self):
+        result = er.calculate_entry_risk(
+            "SHORT", 100, 95, 90, "2026-11-27", 1000,
+            consolidation_pivot_status="OK",
+        )
+        self.assertEqual(result["entry_status"], "WACHTEN_OP_EMA8")
+        self.assertEqual(result["action"], "WACHTEN OP EMA8-BEVESTIGING")
+        self.assertEqual(result["stop"], 95)
+        self.assertEqual(result["risk_per_share"], "")
+        self.assertEqual(result["target_2r"], "")
+        self.assertEqual(result["target_feasibility"], "NVT_WACHTEN_OP_EMA8")
+
 if __name__ == "__main__":
     unittest.main()

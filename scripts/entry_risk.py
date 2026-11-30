@@ -131,6 +131,15 @@ def calculate_entry_risk(candidate_type: str, entry, stop, pivot, score_date: st
         }
 
     risk = entry - stop if side == "LONG" else stop - entry
+    if risk <= 0 and side == "SHORT":
+        # EMA8 is only a valid initial Short stop when it is above the entry.
+        # Keep the technical candidate visible, but wait for price to move below EMA8.
+        return {
+            "entry": entry, "stop": stop, "risk_per_share": "",
+            "risk_pct": "", "target_2r": "", **pivot_result,
+            "target_feasibility": "NVT_WACHTEN_OP_EMA8",
+            "entry_status": "WACHTEN_OP_EMA8", "action": "WACHTEN OP EMA8-BEVESTIGING",
+        }
     if risk <= 0:
         return {
             "entry": entry, "stop": stop, "risk_per_share": round(risk, 4),
@@ -272,6 +281,7 @@ def main() -> int:
     stop_unknown = sum(row["entry_status"] != "STOP_2R_BEREKEND" for row in rows)
     feasibility_unknown = sum(row.get("target_feasibility") == "ONBEKEND" for row in rows)
     invalid = sum(row["entry_status"] in {"ONGELDIGE_STOP", "ONGELDIGE_2R"} for row in rows)
+    waiting_ema8 = sum(row["entry_status"] == "WACHTEN_OP_EMA8" for row in rows)
     unknown = sum(
         row["entry_status"] == "ONBEKEND_STOP_OF_ENTRY" or row.get("target_feasibility") == "ONBEKEND"
         for row in rows
@@ -284,6 +294,7 @@ def main() -> int:
         "target_feasibility_unknown": feasibility_unknown,
         "unknown": unknown,
         "invalid_stop_or_2r": invalid,
+        "waiting_for_ema8_confirmation": waiting_ema8,
         "unknown_or_invalid": unknown + invalid,
         "note": "Consolidation pivot is calculated from completed-session regular OHLC candles; official close and volume confirm breakout/breakdown. HA close is supplemental audit data.",
     }

@@ -1,6 +1,6 @@
 {
   "status": "PARTIAL",
-  "session_date": "2026-11-27",
+  "session_date": "2026-11-30",
   "technical_score_status": "FULL",
   "long_fundamental_status": "PARTIAL",
   "long_fundamental_data_status": "CURRENT",
@@ -8,31 +8,30 @@
     "MCK"
   ],
   "unresolved_fundamental_unknown": [
-    "COKE",
-    "HCA"
+    "COKE"
   ],
   "sw_financial_health_status": "PARTIAL",
   "short_borrow_status": "PARTIAL",
   "candidate_risk_news_status": "FULL",
-  "candidate_risk_unknown": 19,
-  "candidate_news_unknown": 0,
+  "candidate_risk_unknown": 25,
+  "candidate_news_unknown": 8,
   "history_pivot_unknown": 0,
   "entry_risk_status": "PARTIAL",
-  "long_technical_candidates": 32,
-  "long_approved_candidates": 12,
-  "short_technical_candidates": 26,
-  "short_borrow_available": 23,
+  "long_technical_candidates": 27,
+  "long_approved_candidates": 10,
+  "short_technical_candidates": 27,
+  "short_borrow_available": 24,
   "short_borrow_unknown": 3,
-  "ha_long_signals": 10,
+  "ha_long_signals": 9,
   "ha_short_signals": 0,
   "pending_components": [
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
     "Entry, HA-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
   ],
   "non_blocking_components": [
-    "Long fundamentals: CURRENT; PASS=20, FAIL=9, UNKNOWN=3.",
-    "Simply Wall St: status=PARTIAL, PASS=12, excluded=9, UNKNOWN=2.",
+    "Long fundamentals: CURRENT; PASS=17, FAIL=8, UNKNOWN=2.",
+    "Simply Wall St: status=PARTIAL, PASS=10, excluded=8, UNKNOWN=1.",
     "IBKR borrow: status=PARTIAL, unknown=3.",
-    "News/event review en risicoverrijking: risk UNKNOWN=19, news UNKNOWN=0, REVIEW=10; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
+    "News/event review en risicoverrijking: risk UNKNOWN=25, news UNKNOWN=8, REVIEW=6; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]
 }

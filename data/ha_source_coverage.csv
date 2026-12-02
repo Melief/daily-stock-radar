@@ -31,22 +31,6 @@ Sector Top Tickers,SBAC,True,OK
 Sector Top Tickers,TRMD,True,OK
 Sector Top Tickers,VLO,True,OK
 Sector Top Tickers,VST,True,OK
-FV Momentum Darvas,A,True,OK
-FV Momentum Darvas,ANF,True,OK
-FV Momentum Darvas,ASO,True,OK
-FV Momentum Darvas,CTAS,True,OK
-FV Momentum Darvas,DGX,True,OK
-FV Momentum Darvas,GCT,True,OK
-FV Momentum Darvas,GMAB,True,OK
-FV Momentum Darvas,IBN,True,OK
-FV Momentum Darvas,KNSA,True,OK
-FV Momentum Darvas,LH,True,OK
-FV Momentum Darvas,OSW,True,OK
-FV Momentum Darvas,SN,True,OK
-FV Momentum Darvas,V,True,OK
-FV Momentum Darvas,VCTR,True,OK
-FV Momentum Darvas,VLTO,True,OK
-FV Momentum Darvas,WTW,True,OK
 Simpel Monsters,,False,BRONFOUT: STALE: Simpel Monsters: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. | Laatste succesvolle refresh ouder dan 96 uur.
 Follow Thrue,,False,BRONFOUT: STALE: Follow Thrue: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. | Laatste succesvolle refresh ouder dan 96 uur.
 VYUS holdings,ADBE,True,OK
@@ -76,21 +60,21 @@ VYUS holdings,ZBRA,True,OK
 VYUS holdings,ZM,True,OK
 Blue Sky,ANF,True,OK
 Blue Sky,ASND,True,OK
-Blue Sky,ASO,True,OK
-Blue Sky,DGX,True,OK
+Blue Sky,CBOE,True,OK
+Blue Sky,COP,True,OK
+Blue Sky,CVX,True,OK
 Blue Sky,EOG,True,OK
 Blue Sky,EXPD,True,OK
+Blue Sky,FAST,True,OK
+Blue Sky,FDX,True,OK
 Blue Sky,GCT,True,OK
 Blue Sky,GMAB,True,OK
-Blue Sky,GRMN,True,OK
-Blue Sky,HG,True,OK
-Blue Sky,KNSA,True,OK
+Blue Sky,HST,True,OK
 Blue Sky,LH,True,OK
 Blue Sky,MET,True,OK
-Blue Sky,OSW,True,OK
-Blue Sky,PLGO,True,OK
-Blue Sky,RGA,True,OK
+Blue Sky,NUE,True,OK
 Blue Sky,SN,True,OK
 Blue Sky,TPC,True,OK
-Blue Sky,VCTR,True,OK
+Blue Sky,TTE,True,OK
+Blue Sky,V,True,OK
 Blue Sky,WAB,True,OK

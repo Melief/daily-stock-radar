@@ -1,28 +1,28 @@
 ticker,available_shares,fee_rate_pct,rebate_rate_pct,feed_timestamp,status,detail
-ADBE,6100000,0.25,3.64,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-BNO,1100000,2.7749,1.1151,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-CEG,2500000,0.2891,3.601,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-CRM,4700000,0.25,3.64,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-CTVA,5700000,0.2898,3.6002,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-DELL,3900000,0.4081,3.4819,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-DINO,2900000,0.4365,3.4535,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-ECO,850000,1.9655,1.9245,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-HPE,,,,2026-12-01T14:55:36-05:00,ONBEKEND,Ticker ontbreekt in IBKR-bestand.
-HUBS,1300000,0.25,3.64,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-IT,1100000,0.4406,3.4494,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-MPC,2400000,0.2897,3.6003,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-OSCR,6000000,0.4081,3.4819,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-OXY,,,,2026-12-01T14:55:36-05:00,ONBEKEND,Ticker ontbreekt in IBKR-bestand.
-P,4700000,0.2643,3.6257,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-PARR,1000000,0.4088,3.4812,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-PBF,3800000,0.25,3.64,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-PLTR,,,,2026-12-01T14:55:36-05:00,ONBEKEND,Ticker ontbreekt in IBKR-bestand.
-PSX,5400000,0.25,3.64,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-RELY,5300000,0.4081,3.4819,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-REXR,2500000,0.2891,3.601,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-TEAM,4700000,0.25,3.64,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-TRMD,1400000,0.4243,3.4657,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-VLO,3100000,0.3226,3.5674,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-WDAY,1800000,0.3672,3.5228,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-ZBRA,550000,0.25,3.64,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-ZM,5700000,0.25,3.64,2026-12-01T14:55:36-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+ADBE,6300000,0.25,3.64,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+BNO,1100000,2.7525,1.1375,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+CEG,2600000,0.2891,3.601,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+CRM,4800000,0.25,3.64,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+CTVA,9200000,0.2898,3.6002,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+DELL,4200000,0.4081,3.4819,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+DINO,3900000,0.4365,3.4535,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+ECO,800000,2.0259,1.8641,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+EQT,5600000,0.252,3.638,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+HPE,,,,2026-12-02T07:04:33-05:00,ONBEKEND,Ticker ontbreekt in IBKR-bestand.
+HUBS,1400000,0.25,3.64,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+IT,1100000,0.4406,3.4494,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+MPC,2500000,0.2897,3.6003,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+OSCR,6100000,0.4081,3.4819,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+OXY,,,,2026-12-02T07:04:33-05:00,ONBEKEND,Ticker ontbreekt in IBKR-bestand.
+P,4700000,0.2518,3.6382,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+PARR,1000000,0.4088,3.4812,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+PBF,3700000,0.25,3.64,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+PSX,5500000,0.25,3.64,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+RELY,5700000,0.4081,3.4819,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+REXR,2400000,0.2891,3.601,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+TEAM,4800000,0.25,3.64,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+TRMD,1400000,0.4243,3.4657,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+VLO,3300000,0.3226,3.5674,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+WDAY,1800000,0.328,3.562,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+ZBRA,550000,0.25,3.64,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+ZM,5900000,0.25,3.64,2026-12-02T07:04:33-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.

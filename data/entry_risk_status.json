@@ -1,11 +1,11 @@
 {
   "status": "PARTIAL",
-  "candidate_count": 38,
-  "stop_2r_calculated": 22,
-  "target_feasibility_unknown": 3,
-  "unknown": 3,
-  "invalid_stop_or_2r": 1,
-  "waiting_for_ema8_confirmation": 15,
+  "candidate_count": 36,
+  "stop_2r_calculated": 17,
+  "target_feasibility_unknown": 4,
+  "unknown": 4,
+  "invalid_stop_or_2r": 0,
+  "waiting_for_ema8_confirmation": 19,
   "unknown_or_invalid": 4,
   "note": "Consolidation pivot is calculated from completed-session regular OHLC candles; official close and volume confirm breakout/breakdown. HA close is supplemental audit data."
 }

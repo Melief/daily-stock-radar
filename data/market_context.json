@@ -1,6 +1,6 @@
 {
-  "status": "PARTIAL",
-  "data_status": "PARTIAL",
+  "status": "FULL",
+  "data_status": "FULL",
   "session_date": "2026-12-02",
   "symbols": {
     "SPX": {
@@ -27,13 +27,36 @@
       "support_resistance_method": "confirmed 5-session swing pivots; 126-session lookback",
       "support_resistance": "Steun 7376.00 (2026-07-23) | Weerstand 7415.64 (2026-11-19)",
       "status": "OK"
+    },
+    "QQQ": {
+      "symbol": "QQQ",
+      "date": "2026-12-02",
+      "close": 666.26,
+      "sma20": 660.391,
+      "sma50": 701.4118,
+      "ema8": 656.6177,
+      "ema21": 665.3162,
+      "ema_gap_pct": -1.307,
+      "ema_gap_direction": "NARROWING",
+      "ema_momentum_status": "NEUTRAL",
+      "close_above_sma20": true,
+      "close_above_sma50": false,
+      "position": "GEMENGD",
+      "sma_alignment": "BEARISH",
+      "momentum_5d_pct": 4.41,
+      "momentum_21d_pct": -2.18,
+      "support": 661.14,
+      "support_date": "2026-07-29",
+      "resistance": 676.49,
+      "resistance_date": "2026-11-19",
+      "support_resistance_method": "confirmed 5-session swing pivots; 126-session lookback",
+      "support_resistance": "Steun 661.14 (2026-07-29) | Weerstand 676.49 (2026-11-19)",
+      "status": "OK"
     }
   },
-  "qqq_minus_spx_momentum_21d_pct": null,
-  "market_regime": "ONBEKEND",
-  "errors": {
-    "QQQ": "koersdata loopt achter: verwacht 2026-12-02, ontvangen 2026-12-01"
-  },
+  "qqq_minus_spx_momentum_21d_pct": -0.32,
+  "market_regime": "NEUTRAAL",
+  "errors": {},
   "limitations": [
     "Steun en weerstand zijn afgeleid van bevestigde vijf-sessie swing-pivots; het zijn referentieniveaus, geen automatische entrysignalen.",
     "Marktregime is bepaald op basis van SPX en QQQ ten opzichte van SMA20 en SMA50."

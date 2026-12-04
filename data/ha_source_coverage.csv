@@ -31,13 +31,6 @@ Sector Top Tickers,SBAC,True,OK
 Sector Top Tickers,TRMD,True,OK
 Sector Top Tickers,VLO,True,OK
 Sector Top Tickers,VST,True,OK
-FV Momentum Darvas,AVPT,True,OK
-FV Momentum Darvas,DGX,True,OK
-FV Momentum Darvas,EXPD,True,OK
-FV Momentum Darvas,GMAB,True,OK
-FV Momentum Darvas,IBN,True,OK
-FV Momentum Darvas,OSW,True,OK
-FV Momentum Darvas,V,True,OK
 Simpel Monsters,,False,BRONFOUT: STALE: Simpel Monsters: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. | Laatste succesvolle refresh ouder dan 96 uur.
 Follow Thrue,,False,BRONFOUT: STALE: Follow Thrue: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. | Laatste succesvolle refresh ouder dan 96 uur.
 VYUS holdings,ADBE,True,OK
@@ -59,29 +52,29 @@ VYUS holdings,PTC,True,OK
 VYUS holdings,REXR,True,OK
 VYUS holdings,ROP,True,OK
 VYUS holdings,SWKS,True,OK
-VYUS holdings,TEAM,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-03, ontvangen 2026-12-02"
+VYUS holdings,TEAM,True,OK
 VYUS holdings,THC,True,OK
 VYUS holdings,UHS,True,OK
 VYUS holdings,WDAY,True,OK
 VYUS holdings,ZBRA,True,OK
 VYUS holdings,ZM,True,OK
-Blue Sky,ANET,True,OK
-Blue Sky,ANF,True,OK
-Blue Sky,ATEN,True,OK
-Blue Sky,AVPT,True,OK
-Blue Sky,CHD,True,OK
-Blue Sky,DGX,True,OK
-Blue Sky,EXPD,True,OK
-Blue Sky,FAST,True,OK
-Blue Sky,FDX,True,OK
-Blue Sky,GMAB,True,OK
+Blue Sky,GCT,True,OK
+Blue Sky,GRMN,True,OK
 Blue Sky,HNGE,True,OK
-Blue Sky,JCI,True,OK
+Blue Sky,HST,True,OK
+Blue Sky,IEX,True,OK
+Blue Sky,KNSA,True,OK
+Blue Sky,LH,True,OK
+Blue Sky,LIN,True,OK
 Blue Sky,NUE,True,OK
 Blue Sky,OSW,True,OK
+Blue Sky,PBA,True,OK
+Blue Sky,QLYS,True,OK
 Blue Sky,SEIC,True,OK
+Blue Sky,SN,True,OK
 Blue Sky,SXT,True,OK
 Blue Sky,TPC,True,OK
 Blue Sky,TTC,True,OK
 Blue Sky,V,True,OK
+Blue Sky,VCTR,True,OK
 Blue Sky,WAB,True,OK

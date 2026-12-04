@@ -1,8 +1,10 @@
 {
-  "status": "FULL",
-  "session_date": "2026-12-02",
-  "total_tickers": 75,
+  "status": "PARTIAL",
+  "session_date": "2026-12-03",
+  "total_tickers": 76,
   "scored": 75,
-  "unknown": 0,
-  "errors": []
+  "unknown": 1,
+  "errors": [
+    "TEAM: HA-marktdata ontbreekt"
+  ]
 }

@@ -66,6 +66,39 @@ class ReadSourceTests(unittest.TestCase):
 
 
 class LoadUniverseTests(unittest.TestCase):
+    def test_vyus_hold_skips_source_without_reading_or_changing_file(self):
+        with tempfile.TemporaryDirectory(dir=ha_signals.ROOT) as temp:
+            root = Path(temp)
+            valid = root / "valid.txt"
+            valid.write_text("AAPL", encoding="utf-8")
+            vyus_missing = root / "vyus.csv"
+            configured_sources = [
+                ("Valid source", valid, "text"),
+                ("VYUS holdings", vyus_missing, "csv"),
+            ]
+            metadata = {
+                "Valid source": {"id": "valid", "refresh_mode": "manual"},
+                "VYUS holdings": {"id": "vyus_holdings", "refresh_mode": "automatic", "max_age_hours": 96},
+            }
+            with (
+                patch.object(ha_signals, "SOURCES", configured_sources),
+                patch.object(ha_signals, "SOURCE_METADATA", metadata),
+                patch.object(ha_signals, "STATUS_DIR", root / "statuses"),
+                patch.dict("os.environ", {"DSR_HOLD_VYUS": "true"}),
+            ):
+                tickers, counts, errors, warnings, status_rows = ha_signals.load_universe(include_status=True)
+
+            self.assertEqual(set(tickers), {"AAPL"})
+            self.assertNotIn("VYUS_TICKER", tickers)
+            self.assertEqual(counts, {"Valid source": 1})
+            self.assertNotIn("VYUS holdings", errors)
+            self.assertTrue(warnings["VYUS holdings"].startswith("ON_HOLD:"))
+            vyus_status = next(row for row in status_rows if row["source"] == "VYUS holdings")
+            self.assertEqual(vyus_status["status"], "ON_HOLD")
+            self.assertFalse(vyus_status["included"])
+            self.assertEqual(vyus_status["ticker_count"], 0)
+            self.assertFalse(vyus_missing.exists())
+
     def test_bad_source_does_not_block_valid_source(self):
         with tempfile.TemporaryDirectory(dir=ha_signals.ROOT) as temp:
             root = Path(temp)

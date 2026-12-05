@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import csv
 import json
+import os
 import re
 import sys
 import time
@@ -172,8 +173,22 @@ def load_universe(include_status: bool = False):
     source_warnings: dict[str, str] = {}
     source_status_rows: list[dict] = []
 
+    hold_vyus = os.getenv("DSR_HOLD_VYUS", "").strip().lower() in {"1", "true", "yes", "on"}
+
     for source_name, path, fmt in SOURCES:
         metadata = SOURCE_METADATA.get(source_name, {})
+        if source_name == "VYUS holdings" and hold_vyus:
+            detail = "ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd."
+            source_warnings[source_name] = detail
+            if include_status:
+                source_status_rows.append({
+                    "source": source_name, "source_id": metadata.get("id", "vyus_holdings"),
+                    "status": "ON_HOLD", "last_attempt_at": "",
+                    "last_success_at": "", "age_hours": "", "included": False,
+                    "ticker_count": 0, "detail": detail,
+                })
+            print(f"BRON ON HOLD [{source_name}]: niet ingelezen.")
+            continue
         try:
             tickers = read_source(
                 path, fmt, allow_empty=(source_name == "FV Momentum Darvas")
@@ -590,7 +605,11 @@ def main() -> int:
                 "source": source_name,
                 "ticker": "",
                 "ha_row_present": False,
-                "ha_status": f"BRONFOUT: {source_errors.get(source_name, 'geen tickers beschikbaar')}",
+                "ha_status": (
+                    "ON HOLD: tijdelijk uitgesloten op verzoek"
+                    if source_name in source_warnings and source_warnings[source_name].startswith("ON_HOLD:")
+                    else f"BRONFOUT: {source_errors.get(source_name, 'geen tickers beschikbaar')}"
+                ),
             }
             for source_name, _, _ in SOURCES
         ]
@@ -626,6 +645,14 @@ def main() -> int:
     coverage_rows = []
     result_tickers = set(results["ticker"].astype(str))
     for source_name, _, _ in SOURCES:
+        if source_name in source_warnings and source_warnings[source_name].startswith("ON_HOLD:"):
+            coverage_rows.append({
+                "source": source_name,
+                "ticker": "",
+                "ha_row_present": False,
+                "ha_status": "ON HOLD: tijdelijk uitgesloten op verzoek",
+            })
+            continue
         if source_name in source_errors:
             coverage_rows.append({
                 "source": source_name,

@@ -69,11 +69,11 @@ class LoadUniverseTests(unittest.TestCase):
     def test_vyus_hold_skips_source_without_reading_or_changing_file(self):
         with tempfile.TemporaryDirectory(dir=ha_signals.ROOT) as temp:
             root = Path(temp)
-            valid = root / "valid.csv"
-            valid.write_text("Ticker\nAAPL\n", encoding="utf-8")
+            valid = root / "valid.txt"
+            valid.write_text("AAPL", encoding="utf-8")
             vyus_missing = root / "vyus.csv"
             configured_sources = [
-                ("Valid source", valid, "csv"),
+                ("Valid source", valid, "text"),
                 ("VYUS holdings", vyus_missing, "csv"),
             ]
             metadata = {

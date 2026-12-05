@@ -4,11 +4,10 @@
   "source_status": "PARTIAL",
   "analysis_status": "FULL",
   "pending_components": [
-    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
-    "Entry, HA-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
+    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
   ],
-  "generated_at": "2026-12-04T21:51:54+00:00",
-  "unique_tickers": 76,
+  "generated_at": "2026-12-05T09:10:22+00:00",
+  "unique_tickers": 80,
   "unknown_market_data_tickers": 0,
   "source_count": 6,
   "source_errors": {
@@ -29,12 +28,12 @@
     "sw_financial_health": "PARTIAL",
     "short_borrow": "PARTIAL",
     "candidate_risk_news": "FULL",
-    "entry_risk": "PARTIAL"
+    "entry_risk": "FULL"
   },
   "non_blocking_components": [
-    "Long fundamentals: CURRENT; PASS=21, FAIL=7, UNKNOWN=2.",
-    "Simply Wall St: status=PARTIAL, PASS=8, excluded=5, UNKNOWN=10.",
+    "Long fundamentals: CURRENT; PASS=24, FAIL=6, UNKNOWN=3.",
+    "Simply Wall St: status=PARTIAL, PASS=8, excluded=6, UNKNOWN=13.",
     "IBKR borrow: status=PARTIAL, unknown=3.",
-    "News/event review en risicoverrijking: risk UNKNOWN=13, news UNKNOWN=0, REVIEW=10; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
+    "News/event review en risicoverrijking: risk UNKNOWN=14, news UNKNOWN=0, REVIEW=7; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]
 }

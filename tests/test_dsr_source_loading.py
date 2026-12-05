@@ -70,7 +70,7 @@ class LoadUniverseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=ha_signals.ROOT) as temp:
             root = Path(temp)
             valid = root / "valid.csv"
-            valid.write_text("Ticker\\nAAPL\\n", encoding="utf-8")
+            valid.write_text("Ticker\nAAPL\n", encoding="utf-8")
             vyus_missing = root / "vyus.csv"
             configured_sources = [
                 ("Valid source", valid, "csv"),

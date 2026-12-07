@@ -6,8 +6,8 @@
   "pending_components": [
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
   ],
-  "generated_at": "2026-12-05T09:23:32+00:00",
-  "unique_tickers": 55,
+  "generated_at": "2026-12-07T10:34:18+00:00",
+  "unique_tickers": 80,
   "unknown_market_data_tickers": 0,
   "source_count": 6,
   "source_errors": {
@@ -16,8 +16,7 @@
   },
   "source_warnings": {
     "Simpel Monsters": "STALE: Simpel Monsters: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. | Laatste succesvolle refresh ouder dan 96 uur.",
-    "Follow Thrue": "STALE: Follow Thrue: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. | Laatste succesvolle refresh ouder dan 96 uur.",
-    "VYUS holdings": "ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd."
+    "Follow Thrue": "STALE: Follow Thrue: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. | Laatste succesvolle refresh ouder dan 96 uur."
   },
   "missing_ha_rows": 0,
   "market_context_status": "FULL",
@@ -32,9 +31,9 @@
     "entry_risk": "FULL"
   },
   "non_blocking_components": [
-    "Long fundamentals: CURRENT; PASS=22, FAIL=1, UNKNOWN=2.",
-    "Simply Wall St: status=PARTIAL, PASS=8, excluded=5, UNKNOWN=11.",
+    "Long fundamentals: CURRENT; PASS=24, FAIL=6, UNKNOWN=3.",
+    "Simply Wall St: status=PARTIAL, PASS=8, excluded=6, UNKNOWN=13.",
     "IBKR borrow: status=PARTIAL, unknown=3.",
-    "News/event review en risicoverrijking: risk UNKNOWN=9, news UNKNOWN=0, REVIEW=3; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
+    "News/event review en risicoverrijking: risk UNKNOWN=15, news UNKNOWN=1, REVIEW=6; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]
 }

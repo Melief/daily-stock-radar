@@ -43,7 +43,31 @@ FV Momentum Darvas,VLTO,True,OK
 FV Momentum Darvas,WTW,True,OK
 Simpel Monsters,,False,BRONFOUT: STALE: Simpel Monsters: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. | Laatste succesvolle refresh ouder dan 96 uur.
 Follow Thrue,,False,BRONFOUT: STALE: Follow Thrue: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. | Laatste succesvolle refresh ouder dan 96 uur.
-VYUS holdings,,False,ON HOLD: tijdelijk uitgesloten op verzoek
+VYUS holdings,ADBE,True,OK
+VYUS holdings,CART,True,OK
+VYUS holdings,COKE,True,OK
+VYUS holdings,CRM,True,OK
+VYUS holdings,DELL,True,OK
+VYUS holdings,DOCU,True,OK
+VYUS holdings,GDDY,True,OK
+VYUS holdings,GEN,True,OK
+VYUS holdings,HCA,True,OK
+VYUS holdings,HPQ,True,OK
+VYUS holdings,HUBS,True,OK
+VYUS holdings,INTU,True,OK
+VYUS holdings,IT,True,OK
+VYUS holdings,MTCH,True,OK
+VYUS holdings,PAYC,True,OK
+VYUS holdings,PTC,True,OK
+VYUS holdings,REXR,True,OK
+VYUS holdings,ROP,True,OK
+VYUS holdings,SWKS,True,OK
+VYUS holdings,TEAM,True,OK
+VYUS holdings,THC,True,OK
+VYUS holdings,UHS,True,OK
+VYUS holdings,WDAY,True,OK
+VYUS holdings,ZBRA,True,OK
+VYUS holdings,ZM,True,OK
 Blue Sky,ANET,True,OK
 Blue Sky,ANF,True,OK
 Blue Sky,ATEN,True,OK

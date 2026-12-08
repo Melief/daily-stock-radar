@@ -20,8 +20,8 @@
   "long_technical_candidates": 36,
   "long_approved_candidates": 9,
   "short_technical_candidates": 19,
-  "short_borrow_available": 18,
-  "short_borrow_unknown": 1,
+  "short_borrow_available": 16,
+  "short_borrow_unknown": 3,
   "ha_long_signals": 3,
   "ha_short_signals": 0,
   "pending_components": [
@@ -31,7 +31,7 @@
   "non_blocking_components": [
     "Long fundamentals: CURRENT; PASS=28, FAIL=6, UNKNOWN=2.",
     "Simply Wall St: status=PARTIAL, PASS=9, excluded=5, UNKNOWN=16.",
-    "IBKR borrow: status=PARTIAL, unknown=1.",
+    "IBKR borrow: status=PARTIAL, unknown=3.",
     "News/event review en risicoverrijking: risk UNKNOWN=16, news UNKNOWN=0, REVIEW=5; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]
 }

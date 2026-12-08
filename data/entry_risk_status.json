@@ -4,8 +4,8 @@
   "stop_2r_calculated": 21,
   "target_feasibility_unknown": 0,
   "unknown": 0,
-  "invalid_stop_or_2r": 0,
-  "waiting_for_ema8_confirmation": 6,
-  "unknown_or_invalid": 0,
+  "invalid_stop_or_2r": 3,
+  "waiting_for_ema8_confirmation": 3,
+  "unknown_or_invalid": 3,
   "note": "Consolidation pivot is calculated from completed-session regular OHLC candles; official close and volume confirm breakout/breakdown. HA close is supplemental audit data."
 }

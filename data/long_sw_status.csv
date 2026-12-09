@@ -1,39 +1,39 @@
 ticker,sources,sector,industry,technical_score,fundamental_status,financial_health_score,checked_at,source_url,sw_status
-ANF,Blue Sky;Sector Top Tickers,Consumer Cyclical,Apparel Retail,4,PASS,6,2026-11-30,https://simplywall.st/stocks/us/retail/nyse-anf/abercrombie-fitch,PASS
-ATEN,Blue Sky,Technology,Software - Infrastructure,5,PASS,,,,ONBEKEND
-CHD,Blue Sky,Consumer Defensive,Household & Personal Products,4,PASS,4,2026-11-21,https://simplywall.st/stocks/us/household/nyse-chd/church-dwight,PASS
-COKE,VYUS holdings,Consumer Defensive,Beverages - Non-Alcoholic,4,UNKNOWN,,,,ONBEKEND_FUNDAMENTALS
-CSGP,Sector Top Tickers,Real Estate,Real Estate Services,4,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
-DGX,Blue Sky;FV Momentum Darvas,Healthcare,Diagnostics & Research,4,PASS,3,2026-11-21,https://simplywall.st/stocks/us/healthcare/nyse-dgx/quest-diagnostics,EXCLUDED
-DHT,Sector Top Tickers,Energy,Oil & Gas Midstream,4,PASS,,,,ONBEKEND
-DOCU,VYUS holdings,Technology,Software - Application,5,PASS,,,,ONBEKEND
-EXPD,Blue Sky,Industrials,Integrated Freight & Logistics,4,PASS,6,2026-11-30,https://simplywall.st/stocks/us/transportation/nyse-expd/expeditors-international-of-washington,PASS
-FIGS,Sector Top Tickers,Consumer Cyclical,Apparel Manufacturing,3,PASS,6,2026-11-30,https://simplywall.st/stocks/us/consumer-durables/nyse-figs/figs,PASS
-FRO,Sector Top Tickers,Energy,Oil & Gas Midstream,4,PASS,,,,ONBEKEND
-GCT,Blue Sky,Technology,Software - Infrastructure,3,PASS,6,2026-11-30,https://simplywall.st/stocks/us/retail/nasdaq-gct/gigacloud-technology,PASS
-GEN,VYUS holdings,Technology,Software - Infrastructure,4,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
-GMAB,FV Momentum Darvas,Healthcare,Biotechnology,5,PASS,2,2026-11-30,https://simplywall.st/stocks/us/pharmaceuticals-biotech/nasdaq-gmab/genmab,EXCLUDED
-GRMN,Blue Sky,Technology,Scientific & Technical Instruments,4,PASS,6,2026-11-30,https://simplywall.st/stocks/us/consumer-durables/nyse-grmn/garmin,PASS
-HNGE,Blue Sky;Sector Top Tickers,Healthcare,Health Information Services,3,PASS,,,,ONBEKEND
-HPQ,VYUS holdings,Technology,Computer Hardware,4,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
-HST,Blue Sky,Real Estate,REIT - Hotel & Motel,4,PASS,,,,ONBEKEND
-INSW,Sector Top Tickers,Energy,Oil & Gas Midstream,4,PASS,,,,ONBEKEND
-KNSA,Blue Sky;FV Momentum Darvas,Healthcare,Drug Manufacturers - Specialty & Generic,4,PASS,6,2026-11-21,https://simplywall.st/stocks/us/pharmaceuticals-biotech/nasdaq-knsa/kiniksa-pharmaceuticals-international,PASS
-MCK,Sector Top Tickers,Healthcare,Medical Distribution,3,UNKNOWN,2,2026-11-21,https://simplywall.st/stocks/us/healthcare/nyse-mck/mckesson/health,EXCLUDED
-MTCH,VYUS holdings,Communication Services,Internet Content & Information,4,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
-NUE,Blue Sky,Basic Materials,Steel,3,PASS,,,,ONBEKEND
-PAYC,VYUS holdings,Technology,Software - Application,4,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
-PLTR,Sector Top Tickers,Technology,Software - Infrastructure,4,PASS,,,,ONBEKEND
-PTC,VYUS holdings,Technology,Software - Application,4,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
-QLYS,Blue Sky;FV Momentum Darvas,Technology,Software - Infrastructure,4,PASS,,,,ONBEKEND
-RELY,Sector Top Tickers,Technology,Software - Infrastructure,4,PASS,,,,ONBEKEND
-ROP,VYUS holdings,Technology,Software - Application,4,PASS,3,2026-11-30,https://simplywall.st/stocks/us/software/nasdaq-rop/roper-technologies,EXCLUDED
-SEIC,Blue Sky,Financial Services,Asset Management,3,PASS,,,,ONBEKEND
-SXT,Blue Sky,Basic Materials,Specialty Chemicals,4,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
-TMO,FV Momentum Darvas,Healthcare,Diagnostics & Research,3,PASS,,,,ONBEKEND
-TPC,Blue Sky;FV Momentum Darvas,Industrials,Engineering & Construction,3,PASS,,,,ONBEKEND
-TRMD,Sector Top Tickers,Energy,Oil & Gas Midstream,4,PASS,,,,ONBEKEND
-TTC,Blue Sky,Industrials,Tools & Accessories,4,PASS,4,2026-11-30,https://simplywall.st/stocks/us/capital-goods/nyse-ttc/toro,PASS
-WAB,Blue Sky,Industrials,Railroads,3,PASS,3,2026-11-30,https://simplywall.st/stocks/us/capital-goods/nyse-wab/westinghouse-air-brake-technologies,EXCLUDED
-WTW,FV Momentum Darvas,Financial Services,Insurance Brokers,4,PASS,,,,ONBEKEND
-ZM,VYUS holdings,Technology,Software - Application,3,PASS,,,,ONBEKEND
+ANF,Sector Top Tickers,,,4,PASS,6,2026-11-30,https://simplywall.st/stocks/us/retail/nyse-anf/abercrombie-fitch,ONBEKEND_FUNDAMENTALS
+ASND,Blue Sky,,,4,UNKNOWN,,,,ONBEKEND_FUNDAMENTALS
+BWLP,Blue Sky,,,4,UNKNOWN,,,,ONBEKEND_FUNDAMENTALS
+CHD,Blue Sky,,,4,PASS,4,2026-11-21,https://simplywall.st/stocks/us/household/nyse-chd/church-dwight,ONBEKEND_FUNDAMENTALS
+COKE,VYUS holdings,,,4,UNKNOWN,,,,ONBEKEND_FUNDAMENTALS
+CSGP,Sector Top Tickers,,,4,FAIL,,,,ONBEKEND_FUNDAMENTALS
+DGX,Blue Sky;FV Momentum Darvas,,,4,PASS,3,2026-11-21,https://simplywall.st/stocks/us/healthcare/nyse-dgx/quest-diagnostics,EXCLUDED
+DHT,Sector Top Tickers,,,4,PASS,,,,ONBEKEND_FUNDAMENTALS
+DOCU,VYUS holdings,,,5,PASS,,,,ONBEKEND_FUNDAMENTALS
+EXPD,Blue Sky,,,4,PASS,6,2026-11-30,https://simplywall.st/stocks/us/transportation/nyse-expd/expeditors-international-of-washington,ONBEKEND_FUNDAMENTALS
+FIGS,Sector Top Tickers,,,3,PASS,6,2026-11-30,https://simplywall.st/stocks/us/consumer-durables/nyse-figs/figs,ONBEKEND_FUNDAMENTALS
+FRO,Sector Top Tickers,,,4,PASS,,,,ONBEKEND_FUNDAMENTALS
+FTNT,Blue Sky;FV Momentum Darvas,,,5,UNKNOWN,,,,ONBEKEND_FUNDAMENTALS
+GEN,VYUS holdings,,,4,FAIL,,,,ONBEKEND_FUNDAMENTALS
+GMAB,FV Momentum Darvas,,,5,PASS,2,2026-11-30,https://simplywall.st/stocks/us/pharmaceuticals-biotech/nasdaq-gmab/genmab,EXCLUDED
+HNGE,Blue Sky;FV Momentum Darvas;Sector Top Tickers,,,3,PASS,,,,ONBEKEND_FUNDAMENTALS
+HPQ,VYUS holdings,,,4,FAIL,,,,ONBEKEND_FUNDAMENTALS
+HST,Blue Sky,,,4,PASS,,,,ONBEKEND_FUNDAMENTALS
+INSW,Sector Top Tickers,,,4,PASS,,,,ONBEKEND_FUNDAMENTALS
+ITT,Blue Sky,,,4,UNKNOWN,,,,ONBEKEND_FUNDAMENTALS
+KNSA,Blue Sky;FV Momentum Darvas,,,4,PASS,6,2026-11-21,https://simplywall.st/stocks/us/pharmaceuticals-biotech/nasdaq-knsa/kiniksa-pharmaceuticals-international,ONBEKEND_FUNDAMENTALS
+MCK,Sector Top Tickers,,,3,UNKNOWN,2,2026-11-21,https://simplywall.st/stocks/us/healthcare/nyse-mck/mckesson/health,EXCLUDED
+MTCH,VYUS holdings,,,4,FAIL,,,,ONBEKEND_FUNDAMENTALS
+NUE,Blue Sky,,,3,PASS,,,,ONBEKEND_FUNDAMENTALS
+OSW,Blue Sky,,,4,UNKNOWN,6,2026-11-30,https://simplywall.st/stocks/us/consumer-services/nasdaq-osw/onespaworld-holdings,ONBEKEND_FUNDAMENTALS
+PAYC,VYUS holdings,,,4,FAIL,,,,ONBEKEND_FUNDAMENTALS
+PLTR,Sector Top Tickers,,,4,PASS,,,,ONBEKEND_FUNDAMENTALS
+PTC,VYUS holdings,,,4,FAIL,,,,ONBEKEND_FUNDAMENTALS
+RELY,Sector Top Tickers,,,4,PASS,,,,ONBEKEND_FUNDAMENTALS
+ROP,VYUS holdings,,,4,PASS,3,2026-11-30,https://simplywall.st/stocks/us/software/nasdaq-rop/roper-technologies,EXCLUDED
+SEIC,Blue Sky,,,3,PASS,,,,ONBEKEND_FUNDAMENTALS
+SN,Blue Sky;FV Momentum Darvas,,,4,UNKNOWN,,,,ONBEKEND_FUNDAMENTALS
+TPC,Blue Sky,,,3,PASS,,,,ONBEKEND_FUNDAMENTALS
+TRMD,Sector Top Tickers,,,4,PASS,,,,ONBEKEND_FUNDAMENTALS
+V,Blue Sky,,,4,UNKNOWN,,,,ONBEKEND_FUNDAMENTALS
+VCTR,Blue Sky;FV Momentum Darvas,,,4,UNKNOWN,5,2026-11-30,https://simplywall.st/stocks/us/diversified-financials/nasdaq-vctr/victory-capital-holdings,ONBEKEND_FUNDAMENTALS
+WAB,Blue Sky,,,3,PASS,3,2026-11-30,https://simplywall.st/stocks/us/capital-goods/nyse-wab/westinghouse-air-brake-technologies,EXCLUDED
+ZM,VYUS holdings,,,3,PASS,,,,ONBEKEND_FUNDAMENTALS

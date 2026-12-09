@@ -7,7 +7,7 @@
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
     "Entry, HA-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
   ],
-  "generated_at": "2026-12-09T13:43:27+00:00",
+  "generated_at": "2026-12-09T15:33:56+00:00",
   "unique_tickers": 77,
   "unknown_market_data_tickers": 0,
   "source_count": 6,
@@ -32,8 +32,8 @@
     "entry_risk": "PARTIAL"
   },
   "non_blocking_components": [
-    "Long fundamentals: STALE_FALLBACK; PASS=0, FAIL=0, UNKNOWN=38.",
-    "Simply Wall St: status=PARTIAL, PASS=0, excluded=5, UNKNOWN=33.",
+    "Long fundamentals: CURRENT; PASS=29, FAIL=7, UNKNOWN=2.",
+    "Simply Wall St: status=PARTIAL, PASS=7, excluded=5, UNKNOWN=19.",
     "IBKR borrow: status=PARTIAL, unknown=2.",
     "News/event review en risicoverrijking: risk UNKNOWN=15, news UNKNOWN=0, REVIEW=5; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]

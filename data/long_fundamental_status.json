@@ -1,19 +1,12 @@
 {
   "status": "PARTIAL",
-  "data_status": "STALE_FALLBACK",
+  "data_status": "CURRENT",
   "candidate_count": 38,
-  "passed": 0,
-  "failed": 0,
-  "unknown": 38,
-  "checked_at": "2026-12-09T13:44:05+00:00",
-  "last_success_at": "2026-12-09T00:35:37+00:00",
-  "last_known_counts": {
-    "passed": 29,
-    "failed": 7,
-    "unknown": 2
-  },
-  "fallback_used": true,
-  "errors": [
-    "Yahoo Finance quoteSummary returned no usable fundamental fields for any current Long candidate; the last validated values are retained as STALE_FALLBACK."
-  ]
+  "passed": 29,
+  "failed": 7,
+  "unknown": 2,
+  "checked_at": "2026-12-09T15:34:38+00:00",
+  "last_success_at": "2026-12-09T15:34:38+00:00",
+  "fallback_used": false,
+  "errors": []
 }

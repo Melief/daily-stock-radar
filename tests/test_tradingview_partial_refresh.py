@@ -11,6 +11,12 @@ from scripts import update_tradingview_screeners as tv
 
 
 class TradingViewPartialRefreshTests(unittest.TestCase):
+    def test_only_standalone_stock_screener_scan_is_accepted(self):
+        self.assertTrue(tv.is_screener_scan_path("/screener-facade/api/v1/standalone-screener/scan"))
+        self.assertFalse(tv.is_screener_scan_path("/bond/scan"))
+        self.assertFalse(tv.is_screener_scan_path("/screener-facade/api/v1/columns"))
+        self.assertFalse(tv.is_screener_scan_path("/public/doc-screener/v1/events"))
+
     def test_second_screener_is_attempted_when_first_fails(self):
         attempted = []
 

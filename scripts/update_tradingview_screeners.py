@@ -19,6 +19,12 @@ SOURCE_IDS = {
     "Follow Thrue": "follow_thrue",
 }
 URL_FILE = ROOT / "tv_screener_urls.txt"
+SCREENER_SCAN_PATH = "/screener-facade/api/v1/standalone-screener/scan"
+
+
+def is_screener_scan_path(path):
+    """Accept only the standalone stock-screener scan, never unrelated scan APIs."""
+    return path == SCREENER_SCAN_PATH
 DATA_DIR = ROOT / "data"
 DATA_DIR.mkdir(exist_ok=True)
 
@@ -111,7 +117,7 @@ def retrieve_screener(context, label, url):
 
     def on_response(response):
         path = urllib.parse.urlsplit(response.url).path
-        if not re.search(r"(scan|screener)", path, re.IGNORECASE):
+        if not is_screener_scan_path(path):
             return
         content_type = response.headers.get("content-type", "")
         detail = {"path": path, "status": response.status, "content_type": content_type}
@@ -153,7 +159,7 @@ def retrieve_screener(context, label, url):
 
     def on_request_failed(request):
         path = urllib.parse.urlsplit(request.url).path
-        if re.search(r"(scan|screener)", path, re.IGNORECASE):
+        if is_screener_scan_path(path):
             detail = {"path": path, "failure": request.failure}
             diagnostics.append(detail)
             print(f"TradingView network request failed {label}: {json.dumps(detail, ensure_ascii=False)}")

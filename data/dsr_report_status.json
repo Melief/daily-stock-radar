@@ -1,7 +1,7 @@
 {
   "status": "PARTIAL",
   "session_date": "2026-12-09",
-  "technical_score_status": "FULL",
+  "technical_score_status": "PARTIAL",
   "long_fundamental_status": "PARTIAL",
   "long_fundamental_data_status": "CURRENT",
   "fundamental_unknown_excluded_by_sw": [],
@@ -24,7 +24,7 @@
   "ha_long_signals": 0,
   "ha_short_signals": 0,
   "pending_components": [
-    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
+    "Technische Long/Short-scores zijn niet volledig berekend.",
     "Entry, HA-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
   ],
   "non_blocking_components": [

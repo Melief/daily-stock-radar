@@ -48,8 +48,12 @@ FV Momentum Darvas,TMO,True,OK
 FV Momentum Darvas,TPC,True,OK
 FV Momentum Darvas,V,True,OK
 FV Momentum Darvas,VCTR,True,OK
-Simpel Monsters,,False,BRONFOUT: STALE: Simpel Monsters: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. | Laatste succesvolle refresh ouder dan 96 uur.
-Follow Thrue,,False,BRONFOUT: STALE: Follow Thrue: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. | Laatste succesvolle refresh ouder dan 96 uur.
+Simpel Monsters,US037833EL06,True,ONBEKEND: geen dagkoersen ontvangen
+Simpel Monsters,US37833DQ0,True,ONBEKEND: geen dagkoersen ontvangen
+Simpel Monsters,US37833DW7,True,ONBEKEND: geen dagkoersen ontvangen
+Follow Thrue,US037833EL06,True,ONBEKEND: geen dagkoersen ontvangen
+Follow Thrue,US37833DQ0,True,ONBEKEND: geen dagkoersen ontvangen
+Follow Thrue,US37833DW7,True,ONBEKEND: geen dagkoersen ontvangen
 VYUS holdings,ADBE,True,OK
 VYUS holdings,CART,True,OK
 VYUS holdings,COKE,True,OK

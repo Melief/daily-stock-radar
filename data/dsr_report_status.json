@@ -22,7 +22,7 @@
   "short_borrow_available": 18,
   "short_borrow_unknown": 1,
   "ha_long_signals": 0,
-  "ha_short_signals": 1,
+  "ha_short_signals": 2,
   "pending_components": [
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
     "Entry, HA-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."

@@ -61,7 +61,7 @@ jobs:
         run: python scripts/update_tradingview_screeners.py
 
       - name: Commit successfully retrieved ticker lists
-        if: always() && steps.schedule.outputs.run == 'true'
+        if: always() && steps.schedule.outputs.run == 'true' && github.ref == 'refs/heads/main'
         shell: bash
         run: |
           git config user.name "github-actions[bot]"
@@ -91,5 +91,5 @@ jobs:
       - name: Mark incomplete TradingView refresh as failed
         if: always() && steps.retrieve.outcome == 'failure'
         run: |
-          echo "TradingView refresh is PARTIAL: at least one screener failed. Any successfully retrieved source CSV was committed; inspect the logs."
+          echo "TradingView refresh is PARTIAL: at least one screener failed. Inspect the logs."
           exit 1

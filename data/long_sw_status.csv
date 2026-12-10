@@ -18,8 +18,9 @@ ICE,FV Momentum Darvas,Financial Services,Financial Data & Stock Exchanges,4,PAS
 ITT,Blue Sky,Industrials,Specialty Industrial Machinery,4,PASS,,,,ONBEKEND
 KNSA,Blue Sky;FV Momentum Darvas,Healthcare,Drug Manufacturers - Specialty & Generic,5,PASS,6,2026-11-21,https://simplywall.st/stocks/us/pharmaceuticals-biotech/nasdaq-knsa/kiniksa-pharmaceuticals-international,PASS
 LH,Blue Sky;FV Momentum Darvas,Healthcare,Diagnostics & Research,4,PASS,3,2026-11-21,https://simplywall.st/stocks/us/healthcare/nyse-lh/labcorp-holdings,EXCLUDED
+MGNI,Follow Thrue,Communication Services,Advertising Agencies,5,PASS,,,,ONBEKEND
 MTCH,VYUS holdings,Communication Services,Internet Content & Information,4,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
-NDAQ,FV Momentum Darvas,Financial Services,Financial Data & Stock Exchanges,4,PASS,,,,ONBEKEND
+NDAQ,FV Momentum Darvas;Follow Thrue,Financial Services,Financial Data & Stock Exchanges,4,PASS,,,,ONBEKEND
 NUE,Blue Sky,Basic Materials,Steel,4,PASS,,,,ONBEKEND
 PAYC,VYUS holdings,Technology,Software - Application,4,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
 PLTR,Sector Top Tickers,Technology,Software - Infrastructure,4,PASS,,,,ONBEKEND

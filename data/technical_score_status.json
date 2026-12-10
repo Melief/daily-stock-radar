@@ -1,12 +1,8 @@
 {
-  "status": "PARTIAL",
+  "status": "FULL",
   "session_date": "2026-12-09",
-  "total_tickers": 86,
-  "scored": 83,
-  "unknown": 3,
-  "errors": [
-    "US037833EL06: HA-marktdata ontbreekt",
-    "US37833DQ0: HA-marktdata ontbreekt",
-    "US37833DW7: HA-marktdata ontbreekt"
-  ]
+  "total_tickers": 84,
+  "scored": 84,
+  "unknown": 0,
+  "errors": []
 }

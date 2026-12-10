@@ -1,37 +1,34 @@
 {
   "status": "PARTIAL",
-  "session_date": "2026-12-08",
+  "session_date": "2026-12-09",
   "technical_score_status": "FULL",
   "long_fundamental_status": "PARTIAL",
   "long_fundamental_data_status": "CURRENT",
-  "fundamental_unknown_excluded_by_sw": [
-    "MCK"
-  ],
+  "fundamental_unknown_excluded_by_sw": [],
   "unresolved_fundamental_unknown": [
     "COKE"
   ],
   "sw_financial_health_status": "PARTIAL",
   "short_borrow_status": "PARTIAL",
   "candidate_risk_news_status": "FULL",
-  "candidate_risk_unknown": 15,
-  "candidate_news_unknown": 1,
+  "candidate_risk_unknown": 12,
+  "candidate_news_unknown": 0,
   "history_pivot_unknown": 0,
-  "entry_risk_status": "PARTIAL",
-  "long_technical_candidates": 38,
-  "long_approved_candidates": 7,
-  "short_technical_candidates": 20,
-  "short_borrow_available": 18,
-  "short_borrow_unknown": 2,
+  "entry_risk_status": "FULL",
+  "long_technical_candidates": 29,
+  "long_approved_candidates": 6,
+  "short_technical_candidates": 18,
+  "short_borrow_available": 17,
+  "short_borrow_unknown": 1,
   "ha_long_signals": 0,
-  "ha_short_signals": 1,
+  "ha_short_signals": 0,
   "pending_components": [
-    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
-    "Entry, HA-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
+    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
   ],
   "non_blocking_components": [
-    "Long fundamentals: CURRENT; PASS=29, FAIL=7, UNKNOWN=2.",
-    "Simply Wall St: status=PARTIAL, PASS=7, excluded=5, UNKNOWN=19.",
-    "IBKR borrow: status=PARTIAL, unknown=2.",
-    "News/event review en risicoverrijking: risk UNKNOWN=15, news UNKNOWN=1, REVIEW=5; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
+    "Long fundamentals: CURRENT; PASS=21, FAIL=7, UNKNOWN=1.",
+    "Simply Wall St: status=PARTIAL, PASS=6, excluded=3, UNKNOWN=13.",
+    "IBKR borrow: status=PARTIAL, unknown=1.",
+    "News/event review en risicoverrijking: risk UNKNOWN=12, news UNKNOWN=0, REVIEW=8; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]
 }

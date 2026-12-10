@@ -1,18 +1,16 @@
 {
   "status": "FULL",
   "status_scope": "HISTORICAL_PRICE_AND_PIVOT",
-  "candidate_count": 27,
-  "checked": 27,
+  "candidate_count": 24,
+  "checked": 24,
   "unknown": 0,
   "history_pivot_unknown": 0,
-  "risk_unknown": 15,
-  "news_unknown": 1,
-  "review_required": 5,
-  "long_candidates": 7,
-  "short_candidates": 20,
-  "errors": [
-    "CRM: HTTP Error 429: Too Many Requests"
-  ],
+  "risk_unknown": 12,
+  "news_unknown": 0,
+  "review_required": 8,
+  "long_candidates": 6,
+  "short_candidates": 18,
+  "errors": [],
   "limitations": [
     "NO_RESULTS betekent geen geïndexeerde Google News RSS-resultaten binnen 7 dagen; het bewijst niet dat er geen nieuws of gebeurtenisrisico bestaat.",
     "Short interest, days-to-cover, ATR en gaps zijn bronafhankelijke ruwe gegevens; er worden geen niet-afgesproken risicodrempels toegepast.",

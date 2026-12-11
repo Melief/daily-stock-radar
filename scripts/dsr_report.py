@@ -60,6 +60,140 @@ def clean(value) -> str:
     return text.replace("|", "/")
 
 
+def _coverage_ratio(total, unknown) -> float | None:
+    total_value = as_float(total)
+    if total_value is None or total_value <= 0:
+        return None
+    unknown_value = as_float(unknown)
+    if unknown_value is None:
+        unknown_value = total_value
+    unknown_value = max(0.0, min(total_value, unknown_value))
+    return (total_value - unknown_value) / total_value
+
+
+def _quality_band(score: float | None) -> str:
+    if score is None:
+        return "ONBEKEND"
+    if score >= 90:
+        return "ZEER GOED BRUIKBAAR"
+    if score >= 75:
+        return "GOED BRUIKBAAR"
+    if score >= 60:
+        return "BEPERKT BRUIKBAAR"
+    return "ONVOLDOENDE BASIS"
+
+
+def calculate_quality_scores(
+    market: dict,
+    tech_status: dict,
+    source_rows: list[dict],
+    fundamental_status: dict,
+    sw_status: dict,
+    sw_rows: list[dict],
+    borrow_status: dict,
+    risk_status: dict,
+) -> dict:
+    """Calculate independent core-quality and enrichment-coverage scores.
+
+    Unknown data earns no points. Not-applicable candidate groups are excluded
+    from the coverage denominator. Candidate-level action gates remain separate.
+    """
+    market_ok = market.get("status") == "FULL" and market.get("data_status") == "FULL"
+    technical_total = as_float(tech_status.get("total_tickers"))
+    technical_scored = as_float(tech_status.get("scored"))
+    technical_unknown = as_float(tech_status.get("unknown"))
+    technical_ok = (
+        tech_status.get("status") == "FULL"
+        and technical_total is not None and technical_total > 0
+        and technical_scored is not None and technical_scored >= technical_total
+        and technical_unknown == 0
+    )
+    source_passed = sum(
+        row.get("status") in {"CURRENT", "MANUAL"} for row in source_rows
+    )
+    source_ratio = min(1.0, source_passed / 6.0)
+
+    core_components = [
+        {"name": "Marktcontext", "weight": 20, "coverage_pct": 100.0 if market_ok else 0.0},
+        {"name": "Technische analyse", "weight": 25, "coverage_pct": 100.0 if technical_ok else 0.0},
+        {"name": "Bronintegriteit", "weight": 15, "coverage_pct": source_ratio * 100.0},
+    ]
+    core_score = round(sum(
+        item["weight"] * item["coverage_pct"] / 100.0
+        for item in core_components
+    ) / 60.0 * 100.0, 1)
+
+    coverage_components = []
+
+    def add_coverage(name: str, weight: int, total, unknown):
+        ratio = _coverage_ratio(total, unknown)
+        if ratio is not None:
+            coverage_components.append({
+                "name": name, "weight": weight,
+                "coverage_pct": round(ratio * 100.0, 1),
+            })
+
+    add_coverage(
+        "Long fundamentals", 10,
+        fundamental_status.get("candidate_count"),
+        fundamental_status.get("unknown"),
+    )
+    sw_eligible_rows = [
+        row for row in sw_rows
+        if str(row.get("fundamental_status", "")).upper() == "PASS"
+    ]
+    sw_unknown = sum(
+        str(row.get("sw_status", "")).upper() not in {"PASS", "EXCLUDED"}
+        for row in sw_eligible_rows
+    )
+    add_coverage(
+        "Long Simply Wall St", 10,
+        len(sw_eligible_rows),
+        sw_unknown,
+    )
+    add_coverage(
+        "Short borrow", 10,
+        borrow_status.get("candidate_count"),
+        borrow_status.get("unknown"),
+    )
+    risk_total = as_float(risk_status.get("candidate_count"))
+    if risk_total is not None and risk_total > 0:
+        risk_unknown = as_float(risk_status.get("risk_unknown"))
+        news_unknown = as_float(risk_status.get("news_unknown"))
+        # A missing status count means that entire enrichment group is unknown.
+        if risk_unknown is None:
+            risk_unknown = risk_total
+        if news_unknown is None:
+            news_unknown = risk_total
+        add_coverage(
+            "Risico- en nieuwsdata", 10,
+            risk_total * 2,
+            risk_unknown + news_unknown,
+        )
+
+    coverage_weight = sum(item["weight"] for item in coverage_components)
+    coverage_score = (
+        round(sum(
+            item["weight"] * item["coverage_pct"] / 100.0
+            for item in coverage_components
+        ) / coverage_weight * 100.0, 1)
+        if coverage_weight else None
+    )
+
+    return {
+        "core_quality": {
+            "score": core_score,
+            "band": _quality_band(core_score),
+            "components": core_components,
+        },
+        "data_coverage": {
+            "score": coverage_score,
+            "band": _quality_band(coverage_score),
+            "components": coverage_components,
+        },
+    }
+
+
 def ema_summary(row: dict) -> str:
     status = clean(row.get("ema_momentum_status"))
     ema8, ema21 = as_float(row.get("ema8")), as_float(row.get("ema21"))
@@ -285,6 +419,10 @@ def build_report() -> tuple[str, dict]:
         row for row in source_rows
         if row.get("status") not in {"CURRENT", "MANUAL"}
     ]
+    quality_scores = calculate_quality_scores(
+        market, tech_status, source_rows, fundamental_status,
+        sw_status, sw_rows, borrow_status, risk_status,
+    )
 
     pending = []
     if market.get("status") != "FULL" or market.get("data_status") != "FULL":
@@ -296,7 +434,7 @@ def build_report() -> tuple[str, dict]:
     if risk_status.get("status") != "FULL":
         pending.append("Historische koersdata of HA-consolidatiepivotcontrole is onvolledig.")
     if entry_risk_status.get("status") != "FULL":
-        pending.append("Entry, HA-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig.")
+        pending.append("Entry, EMA8-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig.")
     fundamental_unknown_tickers = {
         str(row.get("ticker", "")).strip().upper()
         for row in fundamentals if str(row.get("fundamental_status", "")).upper() == "UNKNOWN"
@@ -346,6 +484,7 @@ def build_report() -> tuple[str, dict]:
     details = {
         "status": report_status,
         "session_date": session,
+        "quality_scores": quality_scores,
         "technical_score_status": tech_status.get("status", "ONBEKEND"),
         "long_fundamental_status": fundamental_status.get("status", "ONBEKEND"),
         "long_fundamental_data_status": fundamental_status.get("data_status", "UNKNOWN"),
@@ -382,6 +521,11 @@ def build_report() -> tuple[str, dict]:
         f"# DAILY STOCK RADAR — {'VOLLEDIGE DSR' if report_status == 'FULL' else 'GEDEELTELIJKE DSR'}",
         f"**Gegevensdatum:** {session}  ",
         f"**Status:** {report_status}",
+        "",
+        "## DSR-kwaliteit",
+        f"- **Kernkwaliteit:** {quality_scores['core_quality']['score']}/100 — {quality_scores['core_quality']['band']}",
+        f"- **Datadekking:** {quality_scores['data_coverage']['score'] if quality_scores['data_coverage']['score'] is not None else 'ONBEKEND'}/100 — {quality_scores['data_coverage']['band']}",
+        "- De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.",
         "",
         "## 1. Marktbeeld",
         *market_lines,
@@ -445,6 +589,7 @@ def update_run_status(details: dict):
         "candidate_risk_news": details["candidate_risk_news_status"],
         "entry_risk": details["entry_risk_status"],
     }
+    current["quality_scores"] = details.get("quality_scores", {})
     current["pending_components"] = details["pending_components"]
     current["non_blocking_components"] = details.get("non_blocking_components", [])
     temporary = RUN_STATUS.with_suffix(".json.tmp")
@@ -460,7 +605,9 @@ def main() -> int:
     print(f"DSR-rapport geschreven: {OUTPUT.relative_to(ROOT)}; status={details['status']}")
     print(
         f"Long technisch={details['long_technical_candidates']} goedgekeurd={details['long_approved_candidates']}; "
-        f"Short technisch={details['short_technical_candidates']} borrow beschikbaar={details['short_borrow_available']}"
+        f"Short technisch={details['short_technical_candidates']} borrow beschikbaar={details['short_borrow_available']}; "
+        f"kernkwaliteit={details['quality_scores']['core_quality']['score']}/100; "
+        f"datadekking={details['quality_scores']['data_coverage']['score']}"
     )
     # PARTIAL is a valid generated report state; exceptions during generation still fail the process.
     return 0

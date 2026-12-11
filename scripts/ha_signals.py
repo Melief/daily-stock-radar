@@ -191,7 +191,7 @@ def load_universe(include_status: bool = False):
             continue
         try:
             tickers = read_source(
-                path, fmt, allow_empty=(source_name == "FV Momentum Darvas")
+                path, fmt, allow_empty=bool(metadata.get("allow_empty", source_name == "FV Momentum Darvas"))
             )
         except Exception as exc:
             source_errors[source_name] = str(exc)

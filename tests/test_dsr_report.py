@@ -352,7 +352,7 @@ class DsrReportTests(unittest.TestCase):
             with patch.object(report, "DATA", data), patch.object(report, "ROOT", root):
                 _, details = report.build_report()
             self.assertEqual(details["status"], "PARTIAL")
-            self.assertTrue(any("Entry, HA-stop, risico%" in item for item in details["pending_components"]))
+            self.assertTrue(any("Entry, EMA8-stop, risico%" in item for item in details["pending_components"]))
             self.assertTrue(details["non_blocking_components"])
 
 
@@ -394,6 +394,84 @@ class DsrReportTests(unittest.TestCase):
             self.assertEqual(details["status"], "PARTIAL")
             self.assertTrue(any("Historische koersdata voor HA-pivotvalidatie" in item
                                 for item in details["pending_components"]))
+
+
+class QualityScoreTests(unittest.TestCase):
+    def test_core_and_coverage_scores_are_separate_and_unknown_is_not_pass(self):
+        scores = report.calculate_quality_scores(
+            {"status": "FULL", "data_status": "FULL"},
+            {"status": "FULL", "total_tickers": 84, "scored": 84, "unknown": 0},
+            [{"status": "CURRENT"} for _ in range(5)] + [{"status": "MANUAL"}],
+            {"candidate_count": 36, "passed": 26, "failed": 8, "unknown": 2},
+            {"long_candidates": 36, "passed": 6, "excluded_sw": 3, "unknown": 19},
+            (
+                [{"fundamental_status": "PASS", "sw_status": "PASS"} for _ in range(6)]
+                + [{"fundamental_status": "PASS", "sw_status": "EXCLUDED"} for _ in range(3)]
+                + [{"fundamental_status": "PASS", "sw_status": "ONBEKEND"} for _ in range(17)]
+                + [{"fundamental_status": "FAIL", "sw_status": "NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN"} for _ in range(8)]
+                + [{"fundamental_status": "UNKNOWN", "sw_status": "ONBEKEND_FUNDAMENTALS"} for _ in range(2)]
+            ),
+            {"candidate_count": 19, "checked": 18, "unknown": 1},
+            {"candidate_count": 25, "risk_unknown": 16, "news_unknown": 0},
+        )
+        self.assertEqual(scores["core_quality"]["score"], 100.0)
+        self.assertEqual(scores["data_coverage"]["score"], 72.9)
+        sw_component = next(item for item in scores["data_coverage"]["components"]
+                            if item["name"] == "Long Simply Wall St")
+        self.assertEqual(sw_component["coverage_pct"], 34.6)
+        self.assertEqual(scores["core_quality"]["band"], "ZEER GOED BRUIKBAAR")
+        self.assertEqual(scores["data_coverage"]["band"], "BEPERKT BRUIKBAAR")
+
+    def test_core_score_is_reduced_by_source_failure_not_masked_by_coverage(self):
+        scores = report.calculate_quality_scores(
+            {"status": "FULL", "data_status": "FULL"},
+            {"status": "FULL", "total_tickers": 10, "scored": 10, "unknown": 0},
+            [{"status": "CURRENT"}] * 5 + [{"status": "FILE_ERROR"}],
+            {"candidate_count": 0, "unknown": 0},
+            {"long_candidates": 0, "unknown": 0},
+            [],
+            {"candidate_count": 0, "unknown": 0},
+            {"candidate_count": 0, "risk_unknown": 0, "news_unknown": 0},
+        )
+        self.assertEqual(scores["core_quality"]["score"], 95.8)
+        self.assertIsNone(scores["data_coverage"]["score"])
+
+    def test_missing_risk_or_news_counts_are_treated_as_unknown(self):
+        base_args = (
+            {"status": "FULL", "data_status": "FULL"},
+            {"status": "FULL", "total_tickers": 1, "scored": 1, "unknown": 0},
+            [{"status": "CURRENT"}] * 6,
+            {"candidate_count": 0, "unknown": 0},
+            {"long_candidates": 0, "unknown": 0},
+            [],
+            {"candidate_count": 0, "unknown": 0},
+        )
+
+        scores = report.calculate_quality_scores(
+            *base_args,
+            {"candidate_count": 4, "risk_unknown": 0},
+        )
+        risk_component = next(
+            item for item in scores["data_coverage"]["components"]
+            if item["name"] == "Risico- en nieuwsdata"
+        )
+        self.assertEqual(risk_component["coverage_pct"], 50.0)
+
+        scores = report.calculate_quality_scores(
+            *base_args,
+            {"candidate_count": 4},
+        )
+        risk_component = next(
+            item for item in scores["data_coverage"]["components"]
+            if item["name"] == "Risico- en nieuwsdata"
+        )
+        self.assertEqual(risk_component["coverage_pct"], 0.0)
+
+    def test_missing_core_statuses_score_zero_and_candidate_groups_are_not_applicable(self):
+        scores = report.calculate_quality_scores({}, {}, [], {}, {}, {}, {}, {})
+        self.assertEqual(scores["core_quality"]["score"], 0.0)
+        self.assertIsNone(scores["data_coverage"]["score"])
+        self.assertEqual(scores["core_quality"]["band"], "ONVOLDOENDE BASIS")
 
 
 if __name__ == "__main__":

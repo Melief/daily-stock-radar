@@ -166,6 +166,34 @@ class EntryRiskTests(unittest.TestCase):
         self.assertEqual(by_side["LONG"]["stop_date"], "2026-11-27")
         self.assertEqual(by_side["SHORT"]["stop_date"], "2026-11-27")
 
+    def test_long_entry_gate_requires_positive_ha_no_lower_wick_and_ema8_under_five_percent(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            technical, long_sw, ha_signals = (root / name for name in
+                                               ("technical.csv", "long_sw.csv", "ha.csv"))
+            technical.write_text(
+                "ticker,score_status,long_score,short_score,sma20,sma50,close_completed,ema8,score_date\n"
+                "PASS,OK,4,0,90,95,104,100,2026-11-27\n"
+                "AT5,OK,4,0,90,95,105,100,2026-11-27\n"
+                "BELOW,OK,4,0,90,95,99,100,2026-11-27\n"
+                "HAFAIL,OK,4,0,90,95,104,100,2026-11-27\n", encoding="utf-8")
+            long_sw.write_text(
+                "ticker,fundamental_status,sw_status\nPASS,PASS,PASS\nAT5,PASS,PASS\n"
+                "BELOW,PASS,PASS\nHAFAIL,PASS,PASS\n", encoding="utf-8")
+            ha_signals.write_text(
+                "ticker,ha_day_type,ha_open_equals_low,ha_strong_signal\n"
+                "PASS,UP,True,True\nAT5,UP,True,True\nBELOW,UP,True,True\n"
+                "HAFAIL,DOWN,False,False\n", encoding="utf-8")
+            with patch.object(er, "TECHNICAL", technical), patch.object(er, "LONG_SW", long_sw), patch.object(er, "HA_SIGNALS", ha_signals), patch.object(er, "BORROW", root / "missing_borrow.csv"), patch.object(er, "RISK_NEWS", root / "missing_news.csv"):
+                rows = er.build_rows()
+        by_ticker = {row["ticker"]: row for row in rows}
+        self.assertEqual(by_ticker["PASS"]["entry_eligibility"], "ENTRYWAARDIG")
+        self.assertEqual(by_ticker["PASS"]["ema8_distance_pct"], 4.0)
+        self.assertEqual(by_ticker["AT5"]["entry_eligibility"], "WATCHLIST_EMA8")
+        self.assertEqual(by_ticker["BELOW"]["entry_eligibility"], "WATCHLIST_EMA8")
+        self.assertEqual(by_ticker["HAFAIL"]["entry_eligibility"], "WATCHLIST_HA")
+        self.assertEqual(len(rows), 4)
+
     def test_entry_risk_build_rows_does_not_require_optional_borrow_file(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

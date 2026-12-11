@@ -39,7 +39,7 @@ FV Momentum Darvas,LH,True,OK
 FV Momentum Darvas,SN,True,OK
 FV Momentum Darvas,TPC,True,OK
 FV Momentum Darvas,WTW,True,OK
-Simpel Monsters,,False,BRONFOUT: Bron bevat geen tickers: data/simpel_monsters_tickers.csv
+Simpel Monsters,CDNA,True,OK
 Follow Thrue,MGNI,True,OK
 Follow Thrue,NDAQ,True,OK
 VYUS holdings,ADBE,True,OK

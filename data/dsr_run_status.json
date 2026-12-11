@@ -7,14 +7,14 @@
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
     "Entry, EMA8-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
   ],
-  "generated_at": "2026-12-11T10:24:34+00:00",
-  "unique_tickers": 74,
+  "generated_at": "2026-12-11T10:27:18+00:00",
+  "unique_tickers": 75,
   "unknown_market_data_tickers": 0,
   "source_count": 6,
-  "source_errors": {
-    "Simpel Monsters": "Bron bevat geen tickers: data/simpel_monsters_tickers.csv"
+  "source_errors": {},
+  "source_warnings": {
+    "Follow Thrue": "STALE_FALLBACK: Follow Thrue: TradingView retourneerde 17 records maar geen herkenbare tickers; bestaand CSV-bestand blijft behouden. | Laatste refresh mislukte; vorige succesvolle data gebruikt."
   },
-  "source_warnings": {},
   "missing_ha_rows": 0,
   "market_context_status": "FULL",
   "market_context_data_status": "FULL",
@@ -50,7 +50,7 @@
       ]
     },
     "data_coverage": {
-      "score": 72.0,
+      "score": 71.6,
       "band": "BEPERKT BRUIKBAAR",
       "components": [
         {
@@ -61,7 +61,7 @@
         {
           "name": "Long Simply Wall St",
           "weight": 10,
-          "coverage_pct": 40.0
+          "coverage_pct": 38.1
         },
         {
           "name": "Short borrow",
@@ -77,7 +77,7 @@
     }
   },
   "non_blocking_components": [
-    "Simply Wall St: status=PARTIAL, PASS=6, excluded=2, UNKNOWN=12.",
+    "Simply Wall St: status=PARTIAL, PASS=6, excluded=2, UNKNOWN=13.",
     "IBKR borrow: status=PARTIAL, unknown=3.",
     "News/event review en risicoverrijking: risk UNKNOWN=18, news UNKNOWN=0, REVIEW=1; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]

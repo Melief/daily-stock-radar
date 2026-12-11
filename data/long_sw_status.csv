@@ -2,6 +2,7 @@ ticker,sources,sector,industry,technical_score,fundamental_status,financial_heal
 ANF,Blue Sky;FV Momentum Darvas;Sector Top Tickers,Consumer Cyclical,Apparel Retail,4,PASS,6,2026-11-30,https://simplywall.st/stocks/us/retail/nyse-anf/abercrombie-fitch,PASS
 ATEN,Blue Sky,Technology,Software - Infrastructure,5,PASS,,,,ONBEKEND
 CBOE,Blue Sky,Financial Services,Financial Data & Stock Exchanges,3,PASS,6,2026-11-21,https://simplywall.st/stocks/us/diversified-financials/bats-cboe/cboe-global-markets,PASS
+CDNA,Simpel Monsters,Healthcare,Diagnostics & Research,4,PASS,,,,ONBEKEND
 CSGP,Sector Top Tickers,Real Estate,Real Estate Services,4,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
 DGX,Blue Sky;FV Momentum Darvas,Healthcare,Diagnostics & Research,4,PASS,3,2026-11-21,https://simplywall.st/stocks/us/healthcare/nyse-dgx/quest-diagnostics,EXCLUDED
 DOCU,VYUS holdings,Technology,Software - Application,5,PASS,,,,ONBEKEND

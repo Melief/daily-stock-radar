@@ -4,7 +4,7 @@
 
 ## DSR-kwaliteit
 - **Kernkwaliteit:** 95.8/100 — ZEER GOED BRUIKBAAR
-- **Datadekking:** 72.0/100 — BEPERKT BRUIKBAAR
+- **Datadekking:** 71.6/100 — BEPERKT BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -16,14 +16,14 @@
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
 | Sector Top Tickers | MANUAL | 32 | ONBEKEND | ONBEKEND | Handmatig beheerde bron; automatische actualiteit niet van toepassing. |
-| FV Momentum Darvas | CURRENT | 8 | 2026-12-11T07:21:09+00:00 | 3.0 | Finviz fetch step |
-| Simpel Monsters | FILE_ERROR | 0 | ONBEKEND | ONBEKEND | Bron bevat geen tickers: data/simpel_monsters_tickers.csv |
-| Follow Thrue | CURRENT | 2 | 2026-12-10T14:21:45+00:00 | 20.0 | 2 gevalideerde TradingView-tickers opgehaald. |
+| FV Momentum Darvas | CURRENT | 8 | 2026-12-11T07:21:09+00:00 | 3.1 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 1 | 2026-12-11T10:23:52+00:00 | 0.0 | 1 gevalideerde TradingView-tickers opgehaald. |
+| Follow Thrue | STALE_FALLBACK | 2 | 2026-12-10T14:21:45+00:00 | 20.1 | Follow Thrue: TradingView retourneerde 17 records maar geen herkenbare tickers; bestaand CSV-bestand blijft behouden. / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
 | VYUS holdings | CURRENT | 25 | 2026-12-10T17:19:03+00:00 | 17.1 | 25 gevalideerde VYUS-tickers opgehaald. |
-| Blue Sky | CURRENT | 15 | 2026-12-11T07:21:09+00:00 | 3.0 | Blue Sky fetch step |
+| Blue Sky | CURRENT | 15 | 2026-12-11T07:21:09+00:00 | 3.1 | Blue Sky fetch step |
 
 ## 3. Long
-Technisch gekwalificeerd: **24**. Fundamenteel PASS: **20**; FAIL: **4**; onbekend: **0**; data: **CURRENT**. SW PASS: **6**; SW uitgesloten: **2**; onbekend: **12**. Goedgekeurd voor verdere Long-beoordeling: **6**. Externe financiële gegevens zijn aanvullend; ONBEKEND blijft ONBEKEND en geeft geen Long-goedkeuring.
+Technisch gekwalificeerd: **25**. Fundamenteel PASS: **21**; FAIL: **4**; onbekend: **0**; data: **CURRENT**. SW PASS: **6**; SW uitgesloten: **2**; onbekend: **13**. Goedgekeurd voor verdere Long-beoordeling: **6**. Externe financiële gegevens zijn aanvullend; ONBEKEND blijft ONBEKEND en geeft geen Long-goedkeuring.
 | Ticker | Bron | Sector | Industry | HA | Score | EMA8/21 | SW | Entry | Stop | Risk % | 2R | 2R haalbaarheid | Consolidatiepivot | Pivotdatum | Pivotstatus | Breakoutstatus | Breakoutdatum | Officieel slot | HA-slot | Volume | Koopzone | 52w high (prior) | Afstand % | ATH (prior) | Afstand % | RVOL 5/21 | Nieuws | Actie |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ANF | Blue Sky;FV Momentum Darvas;Sector Top Tickers | Consumer Cyclical | Apparel Retail | DOWN | 4 | 177.91/170.45 · BEAR-TRAP +4.37% NARROWING | 6/6 | 178.24 | 177.905 | 0.19 | 178.91 | 2R_DOEL_ONDER_WEERSTAND | 186.51 | 2026-12-03 | OK | GEEN_BREAKOUT | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | NOT_BROKEN | 193.48 | 🔴 92.1% █████████░ | 196.99 | 🟢 90.5% █████████░ | 0.716 | CHECKED | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
@@ -49,7 +49,7 @@ Technisch gekwalificeerd: **19**. IBKR beschikbaar: **16**; IBKR onbekend: **3**
 | MPC | Sector Top Tickers | Energy | Oil & Gas Refining & Marketing | DOWN | 3 | 366.94/377.44 · BEARISH -2.78% WIDENING |  | 358.23 | 366.942 | 2.43 | 340.806 | 2R_DOEL_ONDER_STEUN | 367.6 | 2026-12-07 | OK | DOORBRAAK_BEVESTIGD | 2026-12-08 | 362.08 | 367.2425 | 2909700 | AVAILABLE | 0.2787 | 2700000 | 2.88 | 2.64 | 493.98 | 🔴 72.5% ███████░░░ | 493.98 | 🔴 72.5% ███████░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 | NXT | Sector Top Tickers | Technology | Solar | DOWN | 3 | 72.46/76.59 · BEARISH -5.39% WIDENING |  | 68.25 | 72.4581 | 6.17 | 59.8338 | 2R_DOEL_ONDER_STEUN | 68.05 | 2026-12-08 | OK | GEEN_DOORBRAAK | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | AVAILABLE | 0.4135 | 900000 | 10.06 | 2.97 | 163.13 | 🔴 41.8% ████░░░░░░ | 163.13 | 🔴 41.8% ████░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 | OSCR | Sector Top Tickers | Healthcare | Healthcare Plans | DOWN | 4 | 25.15/26.84 · BEARISH -6.30% WIDENING |  | 23.92 | 25.1465 | 5.13 | 21.467 | ONBEKEND | 24.151 | 2026-12-09 | OK | DOORBRAAK_BEVESTIGD | 2026-12-10 | 23.92 | 24.3188 | 4254500 | AVAILABLE | 0.4081 | 6700000 | 7.38 | 3.37 | 38.5 | 🔴 62.1% ██████░░░░ | 38.5 | 🔴 62.1% ██████░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
-| OXY | Sector Top Tickers | Energy | Oil & Gas E&P | DOWN | 4 | 54.23/55.31 · BEARISH -1.95% WIDENING |  | 52.58 | 54.2271 | 3.13 | 49.2858 | 2R_DOEL_ONDER_STEUN | 53.76 | 2026-12-04 | OK | DOORBRAAK_BEVESTIGD | 2026-12-10 | 52.58 | 53.3675 | 10328400 | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | 67.45 | 🔴 78.0% ████████░░ | 112.9459 | 🔴 46.5% █████░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
+| OXY | Sector Top Tickers | Energy | Oil & Gas E&P | DOWN | 4 | 54.23/55.31 · BEARISH -1.95% WIDENING |  | 52.58 | 54.2271 | 3.13 | 49.2858 | 2R_DOEL_ONDER_STEUN | 53.76 | 2026-12-04 | OK | DOORBRAAK_BEVESTIGD | 2026-12-10 | 52.58 | 53.3675 | 10328400 | ONBEKEND | ONBEKEND | ONBEKEND | 0.01 | 0.01 | 67.45 | 🔴 78.0% ████████░░ | 112.9459 | 🔴 46.5% █████░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 | PARR | Sector Top Tickers | Energy | Oil & Gas Refining & Marketing | DOWN | 3 | 64.32/66.05 · BULL-TRAP -2.62% NARROWING |  | 63.76 | 64.3234 | 0.88 | 62.6332 | 2R_DOEL_BOVEN_STEUN | 61.17 | 2026-11-24 | OK | DOORBRAAK_TERUGGEVALLEN | 2026-11-25 | 59.62 | 60.6275 | 637700 | AVAILABLE | 0.4082 | 900000 | 11.71 | 5.14 | 90.74 | 🔴 70.3% ███████░░░ | 90.74 | 🔴 70.3% ███████░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 | PBF | Sector Top Tickers | Energy | Oil & Gas Refining & Marketing | DOWN | 3 | 60.16/62.74 · BULL-TRAP -4.12% NARROWING |  | 59.56 | 60.1566 | 1.0 | 58.3668 | 2R_DOEL_ONDER_STEUN | 57.92 | 2026-12-08 | OK | GEEN_DOORBRAAK | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | AVAILABLE | 0.4081 | 4000000 | 12.13 | 4.8 | 92.46 | 🔴 64.4% ██████░░░░ | 92.46 | 🔴 64.4% ██████░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 | REXR | VYUS holdings | Real Estate | REIT - Industrial | DOWN | 5 | 36.05/36.53 · BEARISH -1.30% WIDENING |  | 34.8 | 36.0529 | 3.6 | 32.2942 | 2R_DOEL_ONDER_STEUN | 35.51 | 2026-12-09 | OK | DOORBRAAK_BEVESTIGD | 2026-12-10 | 34.8 | 35.325 | 3559600 | AVAILABLE | 0.2617 | 2400000 | 6.85 | 5.42 | 41.96 | 🔴 82.9% ████████░░ | 84.68 | 🔴 41.1% ████░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |

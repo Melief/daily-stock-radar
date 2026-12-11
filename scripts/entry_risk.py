@@ -260,6 +260,12 @@ def build_rows() -> list[dict]:
                 eligibility = "WATCHLIST_HA"
             else:
                 eligibility = "WATCHLIST_EMA8"
+        if side == "LONG" and eligibility != "ENTRYWAARDIG":
+            result["action"] = (
+                "WATCHLIST: HA-signaal ontbreekt" if eligibility == "WATCHLIST_HA" else
+                "WATCHLIST: EMA8-afstand buiten instapzone" if eligibility == "WATCHLIST_EMA8" else
+                "WATCHLIST: HA/EMA8-gegevens onbekend"
+            )
         output.append({
             "ticker": ticker,
             "candidate_type": side,

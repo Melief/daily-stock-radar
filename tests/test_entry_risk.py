@@ -176,7 +176,7 @@ class EntryRiskTests(unittest.TestCase):
                 "PASS,OK,4,0,90,95,104,100,2026-11-27\n"
                 "AT5,OK,4,0,90,95,105,100,2026-11-27\n"
                 "BELOW,OK,4,0,90,95,99,100,2026-11-27\n"
-                "ROUND5,OK,4,0,90,95,104.9996,100,2026-11-27\n"
+                "ROUND5,OK,4,0,90,95,105.0004,100,2026-11-27\n"
                 "HAFAIL,OK,4,0,90,95,104,100,2026-11-27\n", encoding="utf-8")
             long_sw.write_text(
                 "ticker,fundamental_status,sw_status\nPASS,PASS,PASS\nAT5,PASS,PASS\n"

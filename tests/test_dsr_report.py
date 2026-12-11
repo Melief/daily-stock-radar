@@ -436,6 +436,37 @@ class QualityScoreTests(unittest.TestCase):
         self.assertEqual(scores["core_quality"]["score"], 95.8)
         self.assertIsNone(scores["data_coverage"]["score"])
 
+    def test_missing_risk_or_news_counts_are_treated_as_unknown(self):
+        base_args = (
+            {"status": "FULL", "data_status": "FULL"},
+            {"status": "FULL", "total_tickers": 1, "scored": 1, "unknown": 0},
+            [{"status": "CURRENT"}] * 6,
+            {"candidate_count": 0, "unknown": 0},
+            {"long_candidates": 0, "unknown": 0},
+            [],
+            {"candidate_count": 0, "unknown": 0},
+        )
+
+        scores = report.calculate_quality_scores(
+            *base_args,
+            {"candidate_count": 4, "risk_unknown": 0},
+        )
+        risk_component = next(
+            item for item in scores["data_coverage"]["components"]
+            if item["name"] == "Risico- en nieuwsdata"
+        )
+        self.assertEqual(risk_component["coverage_pct"], 50.0)
+
+        scores = report.calculate_quality_scores(
+            *base_args,
+            {"candidate_count": 4},
+        )
+        risk_component = next(
+            item for item in scores["data_coverage"]["components"]
+            if item["name"] == "Risico- en nieuwsdata"
+        )
+        self.assertEqual(risk_component["coverage_pct"], 0.0)
+
     def test_missing_core_statuses_score_zero_and_candidate_groups_are_not_applicable(self):
         scores = report.calculate_quality_scores({}, {}, [], {}, {}, {}, {}, {})
         self.assertEqual(scores["core_quality"]["score"], 0.0)

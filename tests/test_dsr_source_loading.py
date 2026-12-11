@@ -63,7 +63,7 @@ class ReadSourceTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=ha_signals.ROOT) as temp:
             root = Path(temp)
             source = root / "simpel_monsters.csv"
-            source.write_text("Ticker\\n", encoding="utf-8")
+            source.write_text("Ticker\n", encoding="utf-8")
             with (
                 patch.object(ha_signals, "SOURCES", [("Simpel Monsters", source, "csv")]),
                 patch.object(ha_signals, "SOURCE_METADATA", {

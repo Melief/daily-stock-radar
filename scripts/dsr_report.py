@@ -89,6 +89,7 @@ def calculate_quality_scores(
     source_rows: list[dict],
     fundamental_status: dict,
     sw_status: dict,
+    sw_rows: list[dict],
     borrow_status: dict,
     risk_status: dict,
 ) -> dict:
@@ -137,10 +138,18 @@ def calculate_quality_scores(
         fundamental_status.get("candidate_count"),
         fundamental_status.get("unknown"),
     )
+    sw_eligible_rows = [
+        row for row in sw_rows
+        if str(row.get("fundamental_status", "")).upper() == "PASS"
+    ]
+    sw_unknown = sum(
+        str(row.get("sw_status", "")).upper() not in {"PASS", "EXCLUDED"}
+        for row in sw_eligible_rows
+    )
     add_coverage(
         "Long Simply Wall St", 10,
-        sw_status.get("long_candidates"),
-        sw_status.get("unknown"),
+        len(sw_eligible_rows),
+        sw_unknown,
     )
     add_coverage(
         "Short borrow", 10,
@@ -407,7 +416,7 @@ def build_report() -> tuple[str, dict]:
     ]
     quality_scores = calculate_quality_scores(
         market, tech_status, source_rows, fundamental_status,
-        sw_status, borrow_status, risk_status,
+        sw_status, sw_rows, borrow_status, risk_status,
     )
 
     pending = []

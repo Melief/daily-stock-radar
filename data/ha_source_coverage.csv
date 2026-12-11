@@ -1,53 +1,53 @@
 source,ticker,ha_row_present,ha_status
 Sector Top Tickers,,False,ON HOLD: tijdelijk uitgesloten op verzoek
-FV Momentum Darvas,ANF,True,OK
-FV Momentum Darvas,DGX,True,OK
-FV Momentum Darvas,ICE,True,OK
-FV Momentum Darvas,KNSA,True,OK
-FV Momentum Darvas,LH,True,OK
-FV Momentum Darvas,SN,True,OK
-FV Momentum Darvas,TPC,True,OK
-FV Momentum Darvas,WTW,True,OK
-Simpel Monsters,CDNA,True,OK
-Follow Thrue,MGNI,True,OK
-Follow Thrue,NDAQ,True,OK
-VYUS holdings,ADBE,True,OK
-VYUS holdings,CART,True,OK
-VYUS holdings,COKE,True,OK
-VYUS holdings,CRM,True,OK
-VYUS holdings,DELL,True,OK
-VYUS holdings,DOCU,True,OK
-VYUS holdings,GDDY,True,OK
-VYUS holdings,GEN,True,OK
-VYUS holdings,HCA,True,OK
-VYUS holdings,HPQ,True,OK
-VYUS holdings,HUBS,True,OK
-VYUS holdings,INTU,True,OK
-VYUS holdings,IT,True,OK
-VYUS holdings,MTCH,True,OK
-VYUS holdings,PAYC,True,OK
-VYUS holdings,PTC,True,OK
-VYUS holdings,REXR,True,OK
-VYUS holdings,ROP,True,OK
-VYUS holdings,SWKS,True,OK
-VYUS holdings,TEAM,True,OK
-VYUS holdings,THC,True,OK
-VYUS holdings,UHS,True,OK
-VYUS holdings,WDAY,True,OK
-VYUS holdings,ZBRA,True,OK
-VYUS holdings,ZM,True,OK
-Blue Sky,ANF,True,OK
-Blue Sky,ATEN,True,OK
-Blue Sky,CBOE,True,OK
-Blue Sky,DGX,True,OK
-Blue Sky,EXEL,True,OK
-Blue Sky,EXPD,True,OK
-Blue Sky,GCT,True,OK
-Blue Sky,HNGE,True,OK
-Blue Sky,KNSA,True,OK
-Blue Sky,LH,True,OK
-Blue Sky,OSW,True,OK
-Blue Sky,PBA,True,OK
-Blue Sky,SN,True,OK
-Blue Sky,TPC,True,OK
-Blue Sky,V,True,OK
+FV Momentum Darvas,ANF,True,OK_INTRADAY
+FV Momentum Darvas,DGX,True,OK_INTRADAY
+FV Momentum Darvas,ICE,True,OK_INTRADAY
+FV Momentum Darvas,KNSA,True,OK_INTRADAY
+FV Momentum Darvas,LH,True,OK_INTRADAY
+FV Momentum Darvas,SN,True,OK_INTRADAY
+FV Momentum Darvas,TPC,True,OK_INTRADAY
+FV Momentum Darvas,WTW,True,OK_INTRADAY
+Simpel Monsters,CDNA,True,OK_INTRADAY
+Follow Thrue,MGNI,True,OK_INTRADAY
+Follow Thrue,NDAQ,True,OK_INTRADAY
+VYUS holdings,ADBE,True,OK_INTRADAY
+VYUS holdings,CART,True,OK_INTRADAY
+VYUS holdings,COKE,True,OK_INTRADAY
+VYUS holdings,CRM,True,OK_INTRADAY
+VYUS holdings,DELL,True,OK_INTRADAY
+VYUS holdings,DOCU,True,OK_INTRADAY
+VYUS holdings,GDDY,True,OK_INTRADAY
+VYUS holdings,GEN,True,OK_INTRADAY
+VYUS holdings,HCA,True,OK_INTRADAY
+VYUS holdings,HPQ,True,OK_INTRADAY
+VYUS holdings,HUBS,True,OK_INTRADAY
+VYUS holdings,INTU,True,OK_INTRADAY
+VYUS holdings,IT,True,OK_INTRADAY
+VYUS holdings,MTCH,True,OK_INTRADAY
+VYUS holdings,PAYC,True,OK_INTRADAY
+VYUS holdings,PTC,True,OK_INTRADAY
+VYUS holdings,REXR,True,OK_INTRADAY
+VYUS holdings,ROP,True,OK_INTRADAY
+VYUS holdings,SWKS,True,OK_INTRADAY
+VYUS holdings,TEAM,True,OK_INTRADAY
+VYUS holdings,THC,True,OK_INTRADAY
+VYUS holdings,UHS,True,OK_INTRADAY
+VYUS holdings,WDAY,True,OK_INTRADAY
+VYUS holdings,ZBRA,True,OK_INTRADAY
+VYUS holdings,ZM,True,OK_INTRADAY
+Blue Sky,ANF,True,OK_INTRADAY
+Blue Sky,ATEN,True,OK_INTRADAY
+Blue Sky,CBOE,True,OK_INTRADAY
+Blue Sky,DGX,True,OK_INTRADAY
+Blue Sky,EXEL,True,OK_INTRADAY
+Blue Sky,EXPD,True,OK_INTRADAY
+Blue Sky,GCT,True,OK_INTRADAY
+Blue Sky,HNGE,True,OK_INTRADAY
+Blue Sky,KNSA,True,OK_INTRADAY
+Blue Sky,LH,True,OK_INTRADAY
+Blue Sky,OSW,True,OK_INTRADAY
+Blue Sky,PBA,True,OK_INTRADAY
+Blue Sky,SN,True,OK_INTRADAY
+Blue Sky,TPC,True,OK_INTRADAY
+Blue Sky,V,True,OK_INTRADAY

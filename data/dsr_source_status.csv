@@ -1,7 +1,7 @@
 source,source_id,status,last_attempt_at,last_success_at,age_hours,included,ticker_count,detail
 Sector Top Tickers,sector_top_tickers,MANUAL,,,,True,32,Handmatig beheerde bron; automatische actualiteit niet van toepassing.
-FV Momentum Darvas,fv_momentum_darvas,CURRENT,2026-12-10T05:18:49+00:00,2026-12-10T05:18:49+00:00,12.2,True,17,Finviz fetch step
+FV Momentum Darvas,fv_momentum_darvas,CURRENT,2026-12-10T05:18:49+00:00,2026-12-10T05:18:49+00:00,25.7,True,17,Finviz fetch step
 Simpel Monsters,simpel_monsters,FILE_ERROR,,,,False,0,Bron bevat geen tickers: data/simpel_monsters_tickers.csv
-Follow Thrue,follow_thrue,CURRENT,2026-12-10T14:21:45+00:00,2026-12-10T14:21:45+00:00,3.1,True,2,2 gevalideerde TradingView-tickers opgehaald.
-VYUS holdings,vyus_holdings,CURRENT,2026-12-10T17:19:03+00:00,2026-12-10T17:19:03+00:00,0.2,True,25,25 gevalideerde VYUS-tickers opgehaald.
-Blue Sky,blue_sky,CURRENT,2026-12-10T05:18:49+00:00,2026-12-10T05:18:49+00:00,12.2,True,20,Blue Sky fetch step
+Follow Thrue,follow_thrue,CURRENT,2026-12-10T14:21:45+00:00,2026-12-10T14:21:45+00:00,16.6,True,2,2 gevalideerde TradingView-tickers opgehaald.
+VYUS holdings,vyus_holdings,CURRENT,2026-12-10T17:19:03+00:00,2026-12-10T17:19:03+00:00,13.7,True,25,25 gevalideerde VYUS-tickers opgehaald.
+Blue Sky,blue_sky,CURRENT,2026-12-10T05:18:49+00:00,2026-12-10T05:18:49+00:00,25.7,True,20,Blue Sky fetch step

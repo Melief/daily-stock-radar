@@ -47,9 +47,7 @@ def ensure_results_visible(label, visible_text, has_results=False):
 
 
 def save_rows(label, rows):
-    allow_empty = False
     if isinstance(rows, dict):
-        allow_empty = rows.get("totalCount") == 0
         rows = rows.get("symbols") or rows.get("data") or []
     slug = re.sub(r"[^a-z0-9]+", "_", label.lower()).strip("_")
     output = DATA_DIR / f"{slug}_tickers.csv"
@@ -97,7 +95,7 @@ def save_rows(label, rows):
         if key not in seen:
             seen.add(key)
             unique.append(item)
-    if not unique and not allow_empty:
+    if not unique:
         raise RuntimeError(f"{label}: TradingView retourneerde {len(rows)} records maar geen herkenbare tickers; bestaand CSV-bestand blijft behouden.")
     with output.open("w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)

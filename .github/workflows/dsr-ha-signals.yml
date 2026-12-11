@@ -101,6 +101,7 @@ jobs:
         continue-on-error: true
         env:
           DSR_HOLD_VYUS: ${{ inputs.hold_vyus }}
+          DSR_HOLD_SECTOR: "true"
         run: python scripts/ha_signals.py
       - name: Calculate SPX and QQQ market context
         id: market_context

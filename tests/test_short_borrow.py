@@ -24,6 +24,12 @@ class ShortBorrowTests(unittest.TestCase):
         self.assertEqual(data["ZERO"]["available_shares"], 0)
         self.assertNotIn("EURX", data)
 
+    def test_inventory_classification_distinguishes_absent_unavailable_and_ambiguous(self):
+        self.assertEqual(sb.borrow_status(None), "NOT_AVAILABLE")
+        self.assertEqual(sb.borrow_status({"ambiguous": True, "match_count": 2}), "ONBEKEND")
+        self.assertEqual(sb.borrow_status({"available_shares": 0}), "NOT_AVAILABLE")
+        self.assertEqual(sb.borrow_status({"available_shares": 400}), "AVAILABLE")
+
     def test_duplicate_ticker_is_not_silently_combined(self):
         duplicate = SAMPLE.replace(
             "#EOF|3",

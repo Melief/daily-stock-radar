@@ -248,3 +248,40 @@ Deze specificatie is de centrale referentie voor de DSR. Een wijziging in bronun
 5. rapporteer wat wel en niet is getest.
 
 De DSR blijft primair een dagelijks beleggingsinstrument. Technisch onderhoud krijgt alleen prioriteit wanneer een aantoonbare fout de marktuitkomst of betrouwbaarheid blokkeert.
+
+
+## 12. DSR-kwaliteitsscores — experimentele eerste versie
+
+De dagelijkse rapportage toont twee afzonderlijke scores. Er wordt bewust geen totaalscore berekend: een hoge datadekking mag een tekort in de kernanalyse niet maskeren, en omgekeerd.
+
+### Kernkwaliteit (0–100)
+
+| Onderdeel | Gewicht |
+|---|---:|
+| SPX/QQQ-marktcontext | 20 |
+| Technische analyse | 25 |
+| Bronintegriteit | 15 |
+| **Totaal** | **60** |
+
+De behaalde gewogen punten worden omgerekend naar een schaal van 0–100. Marktcontext en technische analyse krijgen hun punten alleen bij volledige, expliciet bevestigde status. Bronintegriteit krijgt punten naar rato van de zes afgesproken bronnen met status CURRENT of MANUAL. Een verwachte lege bron telt als geldig wanneer dit expliciet in de bronconfiguratie is toegestaan.
+
+### Datadekking (0–100)
+
+| Onderdeel | Gewicht |
+|---|---:|
+| Long fundamentals | 10 |
+| Long Simply Wall St | 10 |
+| Short borrow | 10 |
+| Risico- en nieuwsdata | 10 |
+| **Totaal** | **40** |
+
+Per onderdeel is datadekking het aandeel gecontroleerde records: (totaal - UNKNOWN) / totaal. FAIL en EXCLUDED tellen als gecontroleerd, niet als positief resultaat. UNKNOWN telt nooit als gecontroleerd. Onderdelen zonder kandidaten zijn NVT en worden uit de noemer weggelaten.
+
+### Interpretatie
+
+- 90–100: zeer goed bruikbaar
+- 75–89: goed bruikbaar, beperkingen vermelden
+- 60–74: beperkt bruikbaar
+- lager dan 60: onvoldoende basis voor conclusies
+
+De scores zijn een eerste meetversie en worden op basis van opeenvolgende echte DSR-runs geëvalueerd. Ze wijzigen de bestaande FULL/PARTIAL-status, selectiecriteria of kandidaat-specifieke blokkades niet. Een kandidaat met een ongeldige stop, ontbrekende verplichte goedkeuring of niet-geverifieerde short-borrowbeschikbaarheid blijft geblokkeerd, ongeacht de scores.

@@ -245,8 +245,9 @@ def build_rows() -> list[dict]:
             close_value, ema_value = number(tech.get("close_completed")), number(tech.get("ema8"))
             ema_pass = None
             if close_value is not None and ema_value is not None and ema_value > 0:
-                ema_distance = round((close_value / ema_value - 1) * 100, 2)
-                ema_pass = close_value >= ema_value and ema_distance < 5
+                raw_ema_distance = (close_value / ema_value - 1) * 100
+                ema_distance = round(raw_ema_distance, 2)
+                ema_pass = close_value >= ema_value and raw_ema_distance < 5
             ha_equal_bool = str(ha_equal).strip().lower() in {"true", "1"}
             ha_positive_bool = str(ha_positive).strip().lower() in {"true", "1"}
             ha_known = (str(ha_equal).strip().lower() in {"true", "false", "1", "0"}

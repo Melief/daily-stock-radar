@@ -22,6 +22,7 @@
       "format": "csv",
       "id": "simpel_monsters",
       "refresh_mode": "automatic",
+      "allow_empty": true,
       "max_age_hours": 96
     },
     {

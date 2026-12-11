@@ -142,9 +142,9 @@ def main() -> int:
     for ticker in candidates:
         item = inventory.get(ticker)
         if item is None:
-            rows.append({"ticker": ticker, "available_shares": "", "fee_rate_pct": "",
+            rows.append({"ticker": ticker, "available_shares": 0, "fee_rate_pct": "",
                          "rebate_rate_pct": "", "feed_timestamp": timestamp.isoformat(),
-                         "status": "ONBEKEND", "detail": "Ticker ontbreekt in IBKR-bestand."})
+                         "status": "NOT_AVAILABLE", "detail": "Geen inventarisrecord in de actuele IBKR-feed."})
         elif item.get("ambiguous"):
             rows.append({"ticker": ticker, "available_shares": "", "fee_rate_pct": "",
                          "rebate_rate_pct": "", "feed_timestamp": timestamp.isoformat(),

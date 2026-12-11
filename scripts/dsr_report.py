@@ -434,7 +434,7 @@ def build_report() -> tuple[str, dict]:
     if risk_status.get("status") != "FULL":
         pending.append("Historische koersdata of HA-consolidatiepivotcontrole is onvolledig.")
     if entry_risk_status.get("status") != "FULL":
-        pending.append("Entry, HA-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig.")
+        pending.append("Entry, EMA8-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig.")
     fundamental_unknown_tickers = {
         str(row.get("ticker", "")).strip().upper()
         for row in fundamentals if str(row.get("fundamental_status", "")).upper() == "UNKNOWN"

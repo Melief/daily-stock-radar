@@ -67,6 +67,15 @@ def parse_ftp_payload(payload: str) -> tuple[datetime, dict[str, dict]]:
     return timestamp, parsed
 
 
+def borrow_status(item: dict | None) -> str:
+    """Classify a symbol against a successfully parsed, current IBKR inventory."""
+    if item is None:
+        return "NOT_AVAILABLE"
+    if item.get("ambiguous"):
+        return "ONBEKEND"
+    return "AVAILABLE" if item["available_shares"] > 0 else "NOT_AVAILABLE"
+
+
 def fetch_ftp_payload() -> str:
     buffer = io.BytesIO()
     ftp = FTP(FTP_HOST, timeout=35)
@@ -144,17 +153,17 @@ def main() -> int:
         if item is None:
             rows.append({"ticker": ticker, "available_shares": 0, "fee_rate_pct": "",
                          "rebate_rate_pct": "", "feed_timestamp": timestamp.isoformat(),
-                         "status": "NOT_AVAILABLE", "detail": "Geen inventarisrecord in de actuele IBKR-feed."})
+                         "status": borrow_status(item), "detail": "Geen inventarisrecord in de actuele IBKR-feed."})
         elif item.get("ambiguous"):
             rows.append({"ticker": ticker, "available_shares": "", "fee_rate_pct": "",
                          "rebate_rate_pct": "", "feed_timestamp": timestamp.isoformat(),
-                         "status": "ONBEKEND", "detail": f"Meerdere USD-contractregels ({item['match_count']}); niet samengevoegd."})
+                         "status": borrow_status(item), "detail": f"Meerdere USD-contractregels ({item['match_count']}); niet samengevoegd."})
         else:
             available = item["available_shares"]
             rows.append({"ticker": ticker, "available_shares": available,
                          "fee_rate_pct": item["fee_rate_pct"], "rebate_rate_pct": item["rebate_rate_pct"],
                          "feed_timestamp": timestamp.isoformat(),
-                         "status": "AVAILABLE" if available > 0 else "NOT_AVAILABLE",
+                         "status": borrow_status(item),
                          "detail": "Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate."})
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(rows, columns=columns).to_csv(OUTPUT, index=False)

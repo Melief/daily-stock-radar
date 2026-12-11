@@ -174,10 +174,15 @@ def load_universe(include_status: bool = False):
     source_status_rows: list[dict] = []
 
     hold_vyus = os.getenv("DSR_HOLD_VYUS", "").strip().lower() in {"1", "true", "yes", "on"}
+    hold_sector = os.getenv("DSR_HOLD_SECTOR", "").strip().lower() in {"1", "true", "yes", "on"}
 
     for source_name, path, fmt in SOURCES:
         metadata = SOURCE_METADATA.get(source_name, {})
-        if source_name == "VYUS holdings" and hold_vyus:
+        source_on_hold = (
+            (source_name == "VYUS holdings" and hold_vyus)
+            or (source_name == "Sector Top Tickers" and hold_sector)
+        )
+        if source_on_hold:
             detail = "ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd."
             source_warnings[source_name] = detail
             if include_status:

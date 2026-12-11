@@ -176,14 +176,15 @@ class EntryRiskTests(unittest.TestCase):
                 "PASS,OK,4,0,90,95,104,100,2026-11-27\n"
                 "AT5,OK,4,0,90,95,105,100,2026-11-27\n"
                 "BELOW,OK,4,0,90,95,99,100,2026-11-27\n"
+                "ROUND5,OK,4,0,90,95,105.0004,100,2026-11-27\n"
                 "HAFAIL,OK,4,0,90,95,104,100,2026-11-27\n", encoding="utf-8")
             long_sw.write_text(
                 "ticker,fundamental_status,sw_status\nPASS,PASS,PASS\nAT5,PASS,PASS\n"
-                "BELOW,PASS,PASS\nHAFAIL,PASS,PASS\n", encoding="utf-8")
+                "BELOW,PASS,PASS\nROUND5,PASS,PASS\nHAFAIL,PASS,PASS\n", encoding="utf-8")
             ha_signals.write_text(
                 "ticker,ha_day_type,ha_open_equals_low,ha_strong_signal\n"
                 "PASS,UP,True,True\nAT5,UP,True,True\nBELOW,UP,True,True\n"
-                "HAFAIL,DOWN,False,False\n", encoding="utf-8")
+                "ROUND5,UP,True,True\nHAFAIL,DOWN,False,False\n", encoding="utf-8")
             with patch.object(er, "TECHNICAL", technical), patch.object(er, "LONG_SW", long_sw), patch.object(er, "HA_SIGNALS", ha_signals), patch.object(er, "BORROW", root / "missing_borrow.csv"), patch.object(er, "RISK_NEWS", root / "missing_news.csv"):
                 rows = er.build_rows()
         by_ticker = {row["ticker"]: row for row in rows}
@@ -191,8 +192,10 @@ class EntryRiskTests(unittest.TestCase):
         self.assertEqual(by_ticker["PASS"]["ema8_distance_pct"], 4.0)
         self.assertEqual(by_ticker["AT5"]["entry_eligibility"], "WATCHLIST_EMA8")
         self.assertEqual(by_ticker["BELOW"]["entry_eligibility"], "WATCHLIST_EMA8")
+        self.assertEqual(by_ticker["ROUND5"]["ema8_distance_pct"], 5.0)
+        self.assertEqual(by_ticker["ROUND5"]["entry_eligibility"], "WATCHLIST_EMA8")
         self.assertEqual(by_ticker["HAFAIL"]["entry_eligibility"], "WATCHLIST_HA")
-        self.assertEqual(len(rows), 4)
+        self.assertEqual(len(rows), 5)
 
     def test_entry_risk_build_rows_does_not_require_optional_borrow_file(self):
         with tempfile.TemporaryDirectory() as folder:

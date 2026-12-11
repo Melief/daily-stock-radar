@@ -1,36 +1,5 @@
 source,ticker,ha_row_present,ha_status
-Sector Top Tickers,ACN,True,OK
-Sector Top Tickers,ANF,True,OK
-Sector Top Tickers,BNO,True,OK
-Sector Top Tickers,CCI,True,OK
-Sector Top Tickers,CEG,True,OK
-Sector Top Tickers,COP,True,OK
-Sector Top Tickers,CSGP,True,OK
-Sector Top Tickers,CTVA,True,OK
-Sector Top Tickers,DHT,True,OK
-Sector Top Tickers,DINO,True,OK
-Sector Top Tickers,ECO,True,OK
-Sector Top Tickers,EQT,True,OK
-Sector Top Tickers,FIGS,True,OK
-Sector Top Tickers,FRO,True,OK
-Sector Top Tickers,HNGE,True,OK
-Sector Top Tickers,HPE,True,OK
-Sector Top Tickers,INSW,True,OK
-Sector Top Tickers,MCK,True,OK
-Sector Top Tickers,MPC,True,OK
-Sector Top Tickers,NXT,True,OK
-Sector Top Tickers,OSCR,True,OK
-Sector Top Tickers,OXY,True,OK
-Sector Top Tickers,P,True,OK
-Sector Top Tickers,PARR,True,OK
-Sector Top Tickers,PBF,True,OK
-Sector Top Tickers,PLTR,True,OK
-Sector Top Tickers,PSX,True,OK
-Sector Top Tickers,RELY,True,OK
-Sector Top Tickers,SBAC,True,OK
-Sector Top Tickers,TRMD,True,OK
-Sector Top Tickers,VLO,True,OK
-Sector Top Tickers,VST,True,OK
+Sector Top Tickers,,False,ON HOLD: tijdelijk uitgesloten op verzoek
 FV Momentum Darvas,ANF,True,OK
 FV Momentum Darvas,DGX,True,OK
 FV Momentum Darvas,ICE,True,OK

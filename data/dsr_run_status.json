@@ -7,7 +7,7 @@
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
     "Entry, EMA8-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
   ],
-  "generated_at": "2026-12-11T10:27:18+00:00",
+  "generated_at": "2026-12-11T10:49:43+00:00",
   "unique_tickers": 75,
   "unknown_market_data_tickers": 0,
   "source_count": 6,
@@ -23,7 +23,7 @@
     "technical_scores": "FULL",
     "long_fundamentals": "FULL",
     "sw_financial_health": "PARTIAL",
-    "short_borrow": "PARTIAL",
+    "short_borrow": "FULL",
     "candidate_risk_news": "FULL",
     "entry_risk": "PARTIAL"
   },
@@ -50,8 +50,8 @@
       ]
     },
     "data_coverage": {
-      "score": 71.6,
-      "band": "BEPERKT BRUIKBAAR",
+      "score": 75.5,
+      "band": "GOED BRUIKBAAR",
       "components": [
         {
           "name": "Long fundamentals",
@@ -66,7 +66,7 @@
         {
           "name": "Short borrow",
           "weight": 10,
-          "coverage_pct": 84.2
+          "coverage_pct": 100.0
         },
         {
           "name": "Risico- en nieuwsdata",
@@ -78,7 +78,6 @@
   },
   "non_blocking_components": [
     "Simply Wall St: status=PARTIAL, PASS=6, excluded=2, UNKNOWN=13.",
-    "IBKR borrow: status=PARTIAL, unknown=3.",
     "News/event review en risicoverrijking: risk UNKNOWN=18, news UNKNOWN=0, REVIEW=1; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]
 }

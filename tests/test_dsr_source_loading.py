@@ -59,6 +59,28 @@ class ReadSourceTests(unittest.TestCase):
         path = self.write("darvas_empty.csv", "Ticker\n")
         self.assertEqual(ha_signals.read_source(path, "csv", allow_empty=True), [])
 
+    def test_valid_empty_simply_monsters_source_is_not_a_file_error(self):
+        with tempfile.TemporaryDirectory(dir=ha_signals.ROOT) as temp:
+            root = Path(temp)
+            source = root / "simpel_monsters.csv"
+            source.write_text("Ticker\\n", encoding="utf-8")
+            with (
+                patch.object(ha_signals, "SOURCES", [("Simpel Monsters", source, "csv")]),
+                patch.object(ha_signals, "SOURCE_METADATA", {
+                    "Simpel Monsters": {
+                        "id": "simpel_monsters", "refresh_mode": "manual", "allow_empty": True
+                    }
+                }),
+            ):
+                tickers, counts, errors, warnings, status_rows = ha_signals.load_universe(include_status=True)
+
+        self.assertEqual(tickers, {})
+        self.assertEqual(counts, {"Simpel Monsters": 0})
+        self.assertFalse(errors)
+        self.assertFalse(warnings)
+        self.assertEqual(status_rows[0]["status"], "MANUAL")
+        self.assertTrue(status_rows[0]["included"])
+
     def test_empty_non_ticker_csv_is_still_rejected(self):
         path = self.write("empty_symbols.csv", "Symbol\n")
         with self.assertRaisesRegex(ValueError, "geen tickers"):

@@ -4,7 +4,7 @@
 
 ## DSR-kwaliteit
 - **Kernkwaliteit:** 91.7/100 — ZEER GOED BRUIKBAAR
-- **Datadekking:** 77.2/100 — GOED BRUIKBAAR
+- **Datadekking:** 78.8/100 — GOED BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -16,11 +16,11 @@
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
 | Sector Top Tickers | ON_HOLD | 0 | ONBEKEND | ONBEKEND | ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd. |
-| FV Momentum Darvas | CURRENT | 8 | 2026-12-11T07:21:09+00:00 | 11.4 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 1 | 2026-12-11T10:23:52+00:00 | 8.3 | 1 gevalideerde TradingView-tickers opgehaald. |
-| Follow Thrue | STALE_FALLBACK | 2 | 2026-12-10T14:21:45+00:00 | 28.4 | Follow Thrue: TradingView retourneerde 17 records maar geen herkenbare tickers; bestaand CSV-bestand blijft behouden. / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
-| VYUS holdings | CURRENT | 25 | 2026-12-11T18:42:27+00:00 | 0.0 | 25 gevalideerde VYUS-tickers opgehaald. |
-| Blue Sky | CURRENT | 15 | 2026-12-11T07:21:09+00:00 | 11.4 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 8 | 2026-12-11T07:21:09+00:00 | 11.5 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 1 | 2026-12-11T10:23:52+00:00 | 8.5 | 1 gevalideerde TradingView-tickers opgehaald. |
+| Follow Thrue | STALE_FALLBACK | 2 | 2026-12-10T14:21:45+00:00 | 28.5 | Follow Thrue: TradingView retourneerde 17 records maar geen herkenbare tickers; bestaand CSV-bestand blijft behouden. / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
+| VYUS holdings | CURRENT | 25 | 2026-12-11T18:42:27+00:00 | 0.2 | 25 gevalideerde VYUS-tickers opgehaald. |
+| Blue Sky | CURRENT | 15 | 2026-12-11T07:21:09+00:00 | 11.5 | Blue Sky fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **22**. Fundamenteel PASS: **19**; FAIL: **3**; onbekend: **0**; data: **CURRENT**. SW PASS: **6**; SW uitgesloten: **2**; onbekend: **11**. Goedgekeurd voor verdere Long-beoordeling: **6**. Externe financiële gegevens zijn aanvullend; ONBEKEND blijft ONBEKEND en geeft geen Long-goedkeuring.
@@ -30,7 +30,7 @@ Technisch gekwalificeerd: **22**. Fundamenteel PASS: **19**; FAIL: **3**; onbeke
 | CBOE | Blue Sky | Financial Services | Financial Data & Stock Exchanges | DOWN | 3 | 375.23/365.13 · BEAR-TRAP +2.77% NARROWING | 6/6 | WATCHLIST_HA | -0.44 | 373.58 | 375.2281 | ONBEKEND | ONBEKEND | NVT_WACHTEN_OP_EMA8 | 376.74 | 2026-12-04 | OK | BREAKOUT_TERUGGEVALLEN | 2026-12-07 | 383.52 | 379.47 | 794900 | NOT_BROKEN | 391.37 | 🟠 95.5% ██████████ | 391.37 | 🟢 95.5% ██████████ | 0.824 | CHECKED | WATCHLIST: HA-signaal ontbreekt |
 | EXPD | Blue Sky | Industrials | Integrated Freight & Logistics | DOWN | 4 | 203.49/200.54 · BEAR-TRAP +1.48% NARROWING | 6/6 | WATCHLIST_HA | -1.43 | 200.59 | 203.4942 | ONBEKEND | ONBEKEND | NVT_WACHTEN_OP_EMA8 | 204.2 | 2026-12-01 | OK | BREAKOUT_TERUGGEVALLEN | 2026-12-02 | 207.4 | 205.92 | 1423200 | NOT_BROKEN | 209.38 | 🟠 95.8% ██████████ | 209.38 | 🟢 95.8% ██████████ | 0.716 | CHECKED | WATCHLIST: HA-signaal ontbreekt |
 | GCT | Blue Sky | Technology | Software - Infrastructure | UP | 4 | 69.39/66.52 · BEAR-TRAP +4.32% NARROWING | 6/6 | WATCHLIST_HA | -0.91 | 68.76 | 69.3899 | ONBEKEND | ONBEKEND | NVT_WACHTEN_OP_EMA8 | 70.0 | 2026-12-01 | OK | BREAKOUT_TERUGGEVALLEN | 2026-12-04 | 71.71 | 71.065 | 574100 | NOT_BROKEN | 73.106 | 🔴 94.1% █████████░ | 73.106 | 🟢 94.1% █████████░ | 0.748 | CHECKED | WATCHLIST: HA-signaal ontbreekt |
-| KNSA | Blue Sky;FV Momentum Darvas | Healthcare | Drug Manufacturers - Specialty & Generic | DOWN | 5 | 105.51/101.32 · BEAR-TRAP +4.13% NARROWING | 6/6 | WATCHLIST_HA | -4.11 | 101.17 | 105.5088 | ONBEKEND | ONBEKEND | NVT_WACHTEN_OP_EMA8 | 106.195 | 2026-12-03 | OK | BREAKOUT_TERUGGEVALLEN | 2026-12-04 | 108.905 | 107.3892 | 1016400 | NOT_BROKEN | 111.376 | 🔴 90.8% █████████░ | 111.376 | 🟢 90.8% █████████░ | 1.543 | UNKNOWN | WATCHLIST: HA-signaal ontbreekt |
+| KNSA | Blue Sky;FV Momentum Darvas | Healthcare | Drug Manufacturers - Specialty & Generic | DOWN | 5 | 105.51/101.32 · BEAR-TRAP +4.13% NARROWING | 6/6 | WATCHLIST_HA | -4.11 | 101.17 | 105.5088 | ONBEKEND | ONBEKEND | NVT_WACHTEN_OP_EMA8 | 106.195 | 2026-12-03 | OK | BREAKOUT_TERUGGEVALLEN | 2026-12-04 | 108.905 | 107.3892 | 1016400 | NOT_BROKEN | 111.376 | 🔴 90.8% █████████░ | 111.376 | 🟢 90.8% █████████░ | 1.543 | CHECKED | WATCHLIST: HA-signaal ontbreekt |
 | OSW | Blue Sky | Consumer Cyclical | Leisure | DOWN | 4 | 32.45/31.55 · BEAR-TRAP +2.84% NARROWING | 6/6 | WATCHLIST_HA | -0.39 | 32.32 | 32.446 | ONBEKEND | ONBEKEND | NVT_WACHTEN_OP_EMA8 | 33.215 | 2026-12-04 | OK | GEEN_BREAKOUT | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | NOT_BROKEN | 33.215 | 🟠 97.3% ██████████ | 33.215 | 🟢 97.3% ██████████ | 0.784 | CHECKED | WATCHLIST: HA-signaal ontbreekt |
 
 ## 4. Short
@@ -39,29 +39,29 @@ Technisch gekwalificeerd: **9**. IBKR beschikbaar: **9**; IBKR onbekend: **0**.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ADBE | VYUS holdings | Technology | Software - Application | DOWN | 5 | 215.32/224.49 · BEARISH -4.09% WIDENING |  | 204.02 | 215.3209 | 5.54 | 181.4182 | 2R_DOEL_ONDER_STEUN | 213.38 | 2026-12-03 | OK | DOORBRAAK_BEVESTIGD | 2026-12-09 | 208.1 | 212.7875 | 12876100 | AVAILABLE | 0.2782 | 6100000 | 5.12 | 4.44 | 362.71 | 🔴 56.2% ██████░░░░ | 699.54 | 🔴 29.2% ███░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 | CRM | VYUS holdings | Technology | Software - Application | DOWN | 4 | 180.64/192.36 · BEARISH -6.09% WIDENING |  | 169.42 | 180.6387 | 6.62 | 146.9826 | 2R_DOEL_ONDER_STEUN | 167.88 | 2026-12-03 | OK | GEEN_DOORBRAAK | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | AVAILABLE | 0.4173 | 6200000 | 3.29 | 3.08 | 269.11 | 🔴 63.0% ██████░░░░ | 369.0 | 🔴 45.9% █████░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
-| GDDY | VYUS holdings | Technology | Software - Infrastructure | UP | 5 | 101.06/103.42 · BEARISH -2.29% WIDENING |  | 99.5 | 101.0587 | 1.57 | 96.3826 | 2R_DOEL_ONDER_STEUN | 96.97 | 2026-12-03 | OK | GEEN_DOORBRAAK | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | AVAILABLE | 0.25 | 1800000 | ONBEKEND | ONBEKEND | 129.12 | 🔴 77.1% ████████░░ | 216.0 | 🔴 46.1% █████░░░░░ | REVIEW | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
+| GDDY | VYUS holdings | Technology | Software - Infrastructure | UP | 5 | 101.06/103.42 · BEARISH -2.29% WIDENING |  | 99.5 | 101.0587 | 1.57 | 96.3826 | 2R_DOEL_ONDER_STEUN | 96.97 | 2026-12-03 | OK | GEEN_DOORBRAAK | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | AVAILABLE | 0.25 | 1800000 | 5.48 | 3.09 | 129.12 | 🔴 77.1% ████████░░ | 216.0 | 🔴 46.1% █████░░░░░ | REVIEW | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 | HUBS | VYUS holdings | Technology | Software - Application | DOWN | 4 | 187.03/198.53 · BEARISH -5.79% WIDENING |  | 173.48 | 187.0279 | 7.81 | 146.3842 | 2R_DOEL_ONDER_STEUN | 184.7 | 2026-12-08 | OK | DOORBRAAK_BEVESTIGD | 2026-12-09 | 179.16 | 182.9575 | 1078100 | AVAILABLE | 0.4081 | 1100000 | 8.46 | 1.88 | 406.94 | 🔴 42.6% ████░░░░░░ | 881.13 | 🔴 19.7% ██░░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 | INTU | VYUS holdings | Technology | Software - Application | DOWN | 4 | 279.86/291.18 · BULL-TRAP -3.89% NARROWING |  | 279.31 | 279.8602 | 0.2 | 278.2096 | 2R_DOEL_ONDER_STEUN | 263.13 | 2026-12-03 | OK | GEEN_DOORBRAAK | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | AVAILABLE | 0.25 | 3900000 | 3.09 | 2.3 | 681.2 | 🔴 41.0% ████░░░░░░ | 813.7 | 🔴 34.3% ███░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
-| REXR | VYUS holdings | Real Estate | REIT - Industrial | DOWN | 5 | 36.05/36.53 · BEARISH -1.30% WIDENING |  | 34.8 | 36.0529 | 3.6 | 32.2942 | 2R_DOEL_ONDER_STEUN | 35.51 | 2026-12-09 | OK | DOORBRAAK_BEVESTIGD | 2026-12-10 | 34.8 | 35.325 | 758770 | AVAILABLE | 0.3122 | 2500000 | 6.85 | 5.42 | 41.96 | 🔴 82.9% ████████░░ | 84.68 | 🔴 41.1% ████░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
-| SWKS | VYUS holdings | Technology | Semiconductors | DOWN | 3 | 78.66/80.74 · BEARISH -2.58% WIDENING |  | 75.41 | 78.6554 | 4.3 | 68.9192 | 2R_DOEL_ONDER_STEUN | 74.56 | 2026-12-02 | OK | GEEN_DOORBRAAK | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | AVAILABLE | 0.3985 | 700000 | ONBEKEND | ONBEKEND | 93.24 | 🔴 80.9% ████████░░ | 204.0 | 🔴 37.0% ████░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
-| TEAM | VYUS holdings | Technology | Software - Application | DOWN | 4 | 136.43/145.96 · BEARISH -6.53% WIDENING |  | 128.5 | 136.4297 | 6.17 | 112.6406 | 2R_DOEL_BOVEN_STEUN | 132.13 | 2026-12-09 | OK | DOORBRAAK_BEVESTIGD | 2026-12-10 | 128.5 | 130.14 | 1057108 | AVAILABLE | 0.4081 | 4800000 | ONBEKEND | ONBEKEND | 229.96 | 🔴 55.9% ██████░░░░ | 483.13 | 🔴 26.6% ███░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
+| REXR | VYUS holdings | Real Estate | REIT - Industrial | DOWN | 5 | 36.05/36.53 · BEARISH -1.30% WIDENING |  | 34.8 | 36.0529 | 3.6 | 32.2942 | 2R_DOEL_ONDER_STEUN | 35.51 | 2026-12-09 | OK | DOORBRAAK_BEVESTIGD | 2026-12-10 | 34.8 | 35.325 | 774269 | AVAILABLE | 0.3122 | 2500000 | 6.85 | 5.42 | 41.96 | 🔴 82.9% ████████░░ | 84.68 | 🔴 41.1% ████░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
+| SWKS | VYUS holdings | Technology | Semiconductors | DOWN | 3 | 78.66/80.74 · BEARISH -2.58% WIDENING |  | 75.41 | 78.6554 | 4.3 | 68.9192 | 2R_DOEL_ONDER_STEUN | 74.56 | 2026-12-02 | OK | GEEN_DOORBRAAK | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | AVAILABLE | 0.3985 | 700000 | 11.83 | 4.95 | 93.24 | 🔴 80.9% ████████░░ | 204.0 | 🔴 37.0% ████░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
+| TEAM | VYUS holdings | Technology | Software - Application | DOWN | 4 | 136.43/145.96 · BEARISH -6.53% WIDENING |  | 128.5 | 136.4297 | 6.17 | 112.6406 | 2R_DOEL_BOVEN_STEUN | 132.13 | 2026-12-09 | OK | DOORBRAAK_BEVESTIGD | 2026-12-10 | 128.5 | 130.14 | 1095757 | AVAILABLE | 0.4081 | 4800000 | 3.0 | 1.27 | 229.96 | 🔴 55.9% ██████░░░░ | 483.13 | 🔴 26.6% ███░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 | WDAY | VYUS holdings | Technology | Software - Application | DOWN | 4 | 172.68/178.39 · BEARISH -3.20% WIDENING |  | 166.35 | 172.6777 | 3.8 | 153.6946 | 2R_DOEL_ONDER_STEUN | 166.0 | 2026-12-03 | OK | GEEN_DOORBRAAK | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | AVAILABLE | 0.4135 | 1500000 | 7.35 | 5.3 | 227.49 | 🔴 73.1% ███████░░░ | 311.28 | 🔴 53.4% █████░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 
 ## 5. HA-signalen
 Long-signalen volgens HA 21/8 (HA Low=Open; slotkoers boven SMA20 en SMA50): **1**.
 | Ticker | Sector | Industry | Close | Afstand HA Low % | Leeftijd | RVOL 5/21 |
 | --- | --- | --- | --- | --- | --- | --- |
-| HCA | Healthcare | Medical Care Facilities | 483.88 | 2.6 | 6 | 0.997 |
+| HCA | Healthcare | Medical Care Facilities | 483.43 | 2.5 | 6 | 0.997 |
 Short-signalen volgens HA 21/8 (HA High=Open; slotkoers onder SMA20 en SMA50): **4**.
 | Ticker | Sector | Industry | Close | Afstand HA High % | Leeftijd | RVOL 5/21 |
 | --- | --- | --- | --- | --- | --- | --- |
-| ZBRA | Technology | Communication Equipment | 309.38 | 2.7 | 7 | 0.767 |
-| PAYC | Technology | Software - Application | 244.14 | 5.3 | 2 | 0.977 |
-| HPQ | Technology | Computer Hardware | 28.56 | 6.4 | 5 | 0.843 |
-| DELL | Technology | Computer Hardware | 304.51 | 11.2 | 6 | 0.664 |
+| ZBRA | Technology | Communication Equipment | 308.2975 | 3.0 | 7 | 0.767 |
+| PAYC | Technology | Software - Application | 244.25 | 5.2 | 2 | 0.977 |
+| HPQ | Technology | Computer Hardware | 28.62 | 6.2 | 5 | 0.843 |
+| DELL | Technology | Computer Hardware | 304.405 | 11.2 | 6 | 0.664 |
 
 ## 6. Nieuws-/eventsignalen
-Historische koers-/pivotcontrole: **FULL**; historie/pivot UNKNOWN: 0; risk UNKNOWN: 9; news UNKNOWN: 1; review vereist: 2.
+Historische koers-/pivotcontrole: **FULL**; historie/pivot UNKNOWN: 0; risk UNKNOWN: 8; news UNKNOWN: 0; review vereist: 2.
 Long fundamentals: **CURRENT**; SW Financial Health: **PARTIAL**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
 - **ANF (LONG):** [Is ANF Worth Buying as Its Valuation Discount Meets Earnings Risks? - TradingView](https://news.google.com/rss/articles/CBMivwFBVV95cUxPNVB5bmd4M2dzelJYck9NRnR5UXYxYjlGZ0NCSTkyWkN2RW93UC1iTjRXN2FYWC1MRjZrdjVNYmpIWmRZYmlyOTdYa0I1RU1uQ1ZyU1ZNOFRDNTBJS0FCUjhHTnFPSEJzOFFHdm5fdktmeHAzMmduSnFjbjRIckxNNzlic1h4OFRyblBrREtaUkRRcHpzNU42eVBsaUZiY1V0SlJPd2VrSEE1ckZxaXJVOU9sLUVUeHZ0S1AxUThlYw?oc=5) — TradingView, 2026-12-09T14:23:00+00:00; signalen: earnings
 - **GDDY (SHORT):** [GoDaddy (GDDY) Completes $2.53 Billion Convertible Notes Offering, Repurchases $750 Million in Stock - GuruFocus](https://news.google.com/rss/articles/CBMizgFBVV95cUxQQmtIdGVhSEk5M1c3dzA0a1VFNkJmV2s5MlhvMnVlYWhnV1hmWG9GcGpPbnpkczZNYlNkSVo0a1drWnNJUW9hY0Z0TDRmVGpYUlpyU3FoVHJ4VlJkLWhJaFNwQjhVSy1kN2doeUllejRteUZ4ZXhnNG8tTWFaQkVjRFlVSlc0LUw2eGxEdlRCMUpXZGtkeDg2NkQ0QmNqQndfeG1pRWNmVVB0WnpvclFSNjNLTjFDWnpWYldiNzdsTWROdHNFLWZxNkdaUDRlUQ?oc=5) — GuruFocus, 2026-12-11T12:46:09+00:00; signalen: offering

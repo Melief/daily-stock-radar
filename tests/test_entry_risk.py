@@ -90,7 +90,9 @@ class EntryRiskTests(unittest.TestCase):
 
     def test_invalid_stop_is_not_used(self):
         result = er.calculate_entry_risk("LONG", 100, 105, 110, "2026-11-20", 1000)
-        self.assertEqual(result["entry_status"], "ONGELDIGE_STOP")
+        self.assertEqual(result["entry_status"], "WACHTEN_OP_EMA8")
+        self.assertEqual(result["action"], "WACHTEN OP EMA8-BEVESTIGING")
+        self.assertEqual(result["risk_per_share"], "")
         self.assertEqual(result["target_2r"], "")
 
     def test_missing_stop_remains_unknown(self):
@@ -187,7 +189,9 @@ class EntryRiskTests(unittest.TestCase):
             consolidation_pivot_date="2026-11-10",
             current_ha_close=96, current_close=96,
         )
-        self.assertEqual(result["entry_status"], "ONGELDIGE_STOP")
+        self.assertEqual(result["entry_status"], "WACHTEN_OP_EMA8")
+        self.assertEqual(result["action"], "WACHTEN OP EMA8-BEVESTIGING")
+        self.assertEqual(result["risk_per_share"], "")
         self.assertEqual(result["consolidation_pivot_status"], "OK")
         self.assertEqual(result["breakout_reference_status"], "BREAKOUT_BEVESTIGD")
         self.assertEqual(result["breakout_reference_date"], "2026-11-20")

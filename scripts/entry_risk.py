@@ -131,9 +131,9 @@ def calculate_entry_risk(candidate_type: str, entry, stop, pivot, score_date: st
         }
 
     risk = entry - stop if side == "LONG" else stop - entry
-    if risk <= 0 and side == "SHORT":
-        # EMA8 is only a valid initial Short stop when it is above the entry.
-        # Keep the technical candidate visible, but wait for price to move below EMA8.
+    if risk <= 0:
+        # EMA8 is not a valid initial stop while it is on the wrong side
+        # of entry. Keep the candidate visible and wait for confirmation.
         return {
             "entry": entry, "stop": stop, "risk_per_share": "",
             "risk_pct": "", "target_2r": "", **pivot_result,

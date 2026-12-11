@@ -14,6 +14,7 @@ TECHNICAL = DATA / "technical_scores.csv"
 LONG_SW = DATA / "long_sw_status.csv"
 BORROW = DATA / "short_borrow.csv"
 RISK_NEWS = DATA / "candidate_risk_news.csv"
+HA_SIGNALS = DATA / "ha_signals.csv"
 OUTPUT = DATA / "entry_risk.csv"
 STATUS_OUTPUT = DATA / "entry_risk_status.json"
 
@@ -183,8 +184,10 @@ def build_rows() -> list[dict]:
     sw = pd.read_csv(LONG_SW, dtype={"ticker": str})
     borrow = pd.read_csv(BORROW, dtype={"ticker": str}) if BORROW.exists() else pd.DataFrame(columns=["ticker", "status"])
     news = pd.read_csv(RISK_NEWS, dtype={"ticker": str}) if RISK_NEWS.exists() else pd.DataFrame()
+    ha = pd.read_csv(HA_SIGNALS, dtype={"ticker": str}) if HA_SIGNALS.exists() else pd.DataFrame()
     tech_map = {str(row["ticker"]).upper(): row for _, row in technical.iterrows()}
     borrow_map = {str(row["ticker"]).upper(): row for _, row in borrow.iterrows()}
+    ha_map = {str(row["ticker"]).upper(): row for _, row in ha.iterrows()}
     news_map = {
         (str(row["ticker"]).upper(), str(row.get("candidate_type", "")).upper()): row
         for _, row in news.iterrows()
@@ -207,6 +210,7 @@ def build_rows() -> list[dict]:
     for ticker, side in sorted(set(candidates)):
         tech = tech_map.get(ticker, {})
         borrow_row = borrow_map.get(ticker, {})
+        ha_row = ha_map.get(ticker, {})
         news_row = news_map.get((ticker, side), {})
         # The agreed DSR stop is the regular-session EMA8, mirrored by
         # calculate_entry_risk for LONG and SHORT. HA stop levels remain
@@ -232,6 +236,29 @@ def build_rows() -> list[dict]:
             risk_row.get("current_ha_close"), risk_row.get("prior_breakout_ha_close"),
             risk_row.get("current_close"),
         )
+        # Hard Long entry gate; non-eligible fundamental candidates remain watchlist rows.
+        eligibility = ""
+        ha_equal = ha_row.get("ha_open_equals_low", "")
+        ha_positive = ha_row.get("ha_strong_signal", "")
+        ema_distance = ""
+        if side == "LONG":
+            close_value, ema_value = number(tech.get("close_completed")), number(tech.get("ema8"))
+            ema_pass = None
+            if close_value is not None and ema_value is not None and ema_value > 0:
+                ema_distance = round((close_value / ema_value - 1) * 100, 2)
+                ema_pass = close_value >= ema_value and ema_distance < 5
+            ha_equal_bool = str(ha_equal).strip().lower() in {"true", "1"}
+            ha_positive_bool = str(ha_positive).strip().lower() in {"true", "1"}
+            ha_known = (str(ha_equal).strip().lower() in {"true", "false", "1", "0"}
+                        and str(ha_positive).strip().lower() in {"true", "false", "1", "0"})
+            if ema_pass is None or not ha_known:
+                eligibility = "ONBEKEND"
+            elif ha_equal_bool and ha_positive_bool and ema_pass:
+                eligibility = "ENTRYWAARDIG"
+            elif not ha_equal_bool or not ha_positive_bool:
+                eligibility = "WATCHLIST_HA"
+            else:
+                eligibility = "WATCHLIST_EMA8"
         output.append({
             "ticker": ticker,
             "candidate_type": side,
@@ -239,7 +266,11 @@ def build_rows() -> list[dict]:
             "industry": tech.get("industry", ""),
             "sources": tech.get("sources", ""),
             "technical_score": tech.get("long_score" if side == "LONG" else "short_score", ""),
-            "ha_day_type": tech.get("ha_day_type", ""),
+            "ha_day_type": ha_row.get("ha_day_type", tech.get("ha_day_type", "")),
+            "ha_open_equals_low": ha_equal,
+            "ha_positive": ha_positive,
+            "ema8_distance_pct": ema_distance,
+            "entry_eligibility": eligibility,
             "stop_date": tech.get("score_date", ""),
             "borrow_status": borrow_row.get("status", "") if side == "SHORT" else "",
             "nearest_support": news_row.get("nearest_support", ""),
@@ -268,7 +299,8 @@ def main() -> int:
         return 1
     columns = [
         "ticker", "candidate_type", "sector", "industry", "sources", "technical_score",
-        "ha_day_type", "stop_date", "entry", "stop", "risk_per_share", "risk_pct",
+        "ha_day_type", "ha_open_equals_low", "ha_positive", "ema8_distance_pct", "entry_eligibility",
+        "stop_date", "entry", "stop", "risk_per_share", "risk_pct",
         "target_2r", "pivot_reference_20d", "consolidation_pivot",
         "consolidation_pivot_date", "consolidation_pivot_status", "distance_to_pivot_pct",
         "long_buy_zone_status", "breakout_reference_status", "breakout_reference_date",

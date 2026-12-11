@@ -352,7 +352,7 @@ class DsrReportTests(unittest.TestCase):
             with patch.object(report, "DATA", data), patch.object(report, "ROOT", root):
                 _, details = report.build_report()
             self.assertEqual(details["status"], "PARTIAL")
-            self.assertTrue(any("Entry, HA-stop, risico%" in item for item in details["pending_components"]))
+            self.assertTrue(any("Entry, EMA8-stop, risico%" in item for item in details["pending_components"]))
             self.assertTrue(details["non_blocking_components"])
 
 

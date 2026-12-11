@@ -125,10 +125,10 @@ class LoadUniverseTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(dir=ha_signals.ROOT) as temp:
             root = Path(temp)
             sector = root / "tickers.txt"
-            original = "AAPL\\nMSFT\\n"
+            original = "AAPL\nMSFT\n"
             sector.write_text(original, encoding="utf-8")
             valid = root / "valid.csv"
-            valid.write_text("Ticker\\nNVDA\\n", encoding="utf-8")
+            valid.write_text("Ticker\nNVDA\n", encoding="utf-8")
             configured_sources = [
                 ("Sector Top Tickers", sector, "text"),
                 ("Valid source", valid, "csv"),

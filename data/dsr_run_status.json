@@ -6,7 +6,7 @@
   "pending_components": [
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
   ],
-  "generated_at": "2026-12-11T11:50:16+00:00",
+  "generated_at": "2026-12-11T12:07:48+00:00",
   "unique_tickers": 45,
   "unknown_market_data_tickers": 0,
   "source_count": 6,
@@ -50,7 +50,7 @@
       ]
     },
     "data_coverage": {
-      "score": 78.0,
+      "score": 78.8,
       "band": "GOED BRUIKBAAR",
       "components": [
         {
@@ -71,13 +71,13 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 70.0
+          "coverage_pct": 73.3
         }
       ]
     }
   },
   "non_blocking_components": [
     "Simply Wall St: status=PARTIAL, PASS=6, excluded=2, UNKNOWN=11.",
-    "News/event review en risicoverrijking: risk UNKNOWN=9, news UNKNOWN=0, REVIEW=0; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
+    "News/event review en risicoverrijking: risk UNKNOWN=8, news UNKNOWN=0, REVIEW=1; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]
 }

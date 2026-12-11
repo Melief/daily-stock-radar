@@ -437,7 +437,7 @@ class QualityScoreTests(unittest.TestCase):
         self.assertIsNone(scores["data_coverage"]["score"])
 
     def test_missing_core_statuses_score_zero_and_candidate_groups_are_not_applicable(self):
-        scores = report.calculate_quality_scores({}, {}, [], {}, {}, {}, [], {})
+        scores = report.calculate_quality_scores({}, {}, [], {}, {}, {}, {}, {})
         self.assertEqual(scores["core_quality"]["score"], 0.0)
         self.assertIsNone(scores["data_coverage"]["score"])
         self.assertEqual(scores["core_quality"]["band"], "ONVOLDOENDE BASIS")

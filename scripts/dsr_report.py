@@ -158,8 +158,13 @@ def calculate_quality_scores(
     )
     risk_total = as_float(risk_status.get("candidate_count"))
     if risk_total is not None and risk_total > 0:
-        risk_unknown = (as_float(risk_status.get("risk_unknown")) or 0.0)
-        news_unknown = (as_float(risk_status.get("news_unknown")) or 0.0)
+        risk_unknown = as_float(risk_status.get("risk_unknown"))
+        news_unknown = as_float(risk_status.get("news_unknown"))
+        # A missing status count means that entire enrichment group is unknown.
+        if risk_unknown is None:
+            risk_unknown = risk_total
+        if news_unknown is None:
+            news_unknown = risk_total
         add_coverage(
             "Risico- en nieuwsdata", 10,
             risk_total * 2,

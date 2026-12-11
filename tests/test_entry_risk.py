@@ -195,7 +195,7 @@ class EntryRiskTests(unittest.TestCase):
         self.assertEqual(by_ticker["ROUND5"]["ema8_distance_pct"], 5.0)
         self.assertEqual(by_ticker["ROUND5"]["entry_eligibility"], "WATCHLIST_EMA8")
         self.assertEqual(by_ticker["HAFAIL"]["entry_eligibility"], "WATCHLIST_HA")
-        self.assertEqual(len(rows), 4)
+        self.assertEqual(len(rows), 5)
 
     def test_entry_risk_build_rows_does_not_require_optional_borrow_file(self):
         with tempfile.TemporaryDirectory() as folder:

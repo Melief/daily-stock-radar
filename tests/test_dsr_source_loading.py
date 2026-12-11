@@ -121,6 +121,39 @@ class LoadUniverseTests(unittest.TestCase):
             self.assertEqual(vyus_status["ticker_count"], 0)
             self.assertFalse(vyus_missing.exists())
 
+    def test_sector_top_tickers_hold_skips_source_without_reading_or_changing_file(self):
+        with tempfile.TemporaryDirectory(dir=ha_signals.ROOT) as temp:
+            root = Path(temp)
+            sector = root / "tickers.txt"
+            original = "AAPL\nMSFT\n"
+            sector.write_text(original, encoding="utf-8")
+            valid = root / "valid.csv"
+            valid.write_text("Ticker\nNVDA\n", encoding="utf-8")
+            configured_sources = [
+                ("Sector Top Tickers", sector, "text"),
+                ("Valid source", valid, "csv"),
+            ]
+            metadata = {
+                "Sector Top Tickers": {"id": "sector_top_tickers", "refresh_mode": "manual"},
+                "Valid source": {"id": "valid", "refresh_mode": "manual"},
+            }
+            with (
+                patch.object(ha_signals, "SOURCES", configured_sources),
+                patch.object(ha_signals, "SOURCE_METADATA", metadata),
+                patch.dict("os.environ", {"DSR_HOLD_SECTOR": "true"}, clear=True),
+            ):
+                tickers, counts, errors, warnings, status_rows = ha_signals.load_universe(include_status=True)
+
+            self.assertEqual(set(tickers), {"NVDA"})
+            self.assertEqual(counts, {"Valid source": 1})
+            self.assertNotIn("Sector Top Tickers", errors)
+            self.assertTrue(warnings["Sector Top Tickers"].startswith("ON_HOLD:"))
+            sector_status = next(row for row in status_rows if row["source"] == "Sector Top Tickers")
+            self.assertEqual(sector_status["status"], "ON_HOLD")
+            self.assertFalse(sector_status["included"])
+            self.assertEqual(sector_status["ticker_count"], 0)
+            self.assertEqual(sector.read_text(encoding="utf-8"), original)
+
     def test_bad_source_does_not_block_valid_source(self):
         with tempfile.TemporaryDirectory(dir=ha_signals.ROOT) as temp:
             root = Path(temp)

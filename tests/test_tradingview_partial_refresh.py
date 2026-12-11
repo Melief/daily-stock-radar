@@ -88,7 +88,7 @@ class TradingViewPartialRefreshTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             output = root / "simpel_monsters_tickers.csv"
-            previous = "ticker,exchange,symbol,description,retrieved_at\\nEPAM,NYSE,NYSE:EPAM,Technology services,2026-11-08T08:45:45+01:00\\n"
+            previous = "ticker,exchange,symbol,description,retrieved_at\nEPAM,NYSE,NYSE:EPAM,Technology services,2026-11-08T08:45:45+01:00\n"
             output.write_text(previous, encoding="utf-8")
             with patch.object(tv, "DATA_DIR", root):
                 with self.assertRaisesRegex(RuntimeError, "geen herkenbare tickers"):

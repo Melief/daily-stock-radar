@@ -404,11 +404,21 @@ class QualityScoreTests(unittest.TestCase):
             [{"status": "CURRENT"} for _ in range(5)] + [{"status": "MANUAL"}],
             {"candidate_count": 36, "passed": 26, "failed": 8, "unknown": 2},
             {"long_candidates": 36, "passed": 6, "excluded_sw": 3, "unknown": 19},
+            (
+                [{"fundamental_status": "PASS", "sw_status": "PASS"} for _ in range(6)]
+                + [{"fundamental_status": "PASS", "sw_status": "EXCLUDED"} for _ in range(3)]
+                + [{"fundamental_status": "PASS", "sw_status": "ONBEKEND"} for _ in range(17)]
+                + [{"fundamental_status": "FAIL", "sw_status": "NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN"} for _ in range(8)]
+                + [{"fundamental_status": "UNKNOWN", "sw_status": "ONBEKEND_FUNDAMENTALS"} for _ in range(2)]
+            ),
             {"candidate_count": 19, "checked": 18, "unknown": 1},
             {"candidate_count": 25, "risk_unknown": 16, "news_unknown": 0},
         )
         self.assertEqual(scores["core_quality"]["score"], 100.0)
-        self.assertEqual(scores["data_coverage"]["score"], 76.1)
+        self.assertEqual(scores["data_coverage"]["score"], 72.9)
+        sw_component = next(item for item in scores["data_coverage"]["components"]
+                            if item["name"] == "Long Simply Wall St")
+        self.assertEqual(sw_component["coverage_pct"], 34.6)
         self.assertEqual(scores["core_quality"]["band"], "ZEER GOED BRUIKBAAR")
         self.assertEqual(scores["data_coverage"]["band"], "GOED BRUIKBAAR")
 
@@ -419,6 +429,7 @@ class QualityScoreTests(unittest.TestCase):
             [{"status": "CURRENT"}] * 5 + [{"status": "FILE_ERROR"}],
             {"candidate_count": 0, "unknown": 0},
             {"long_candidates": 0, "unknown": 0},
+            [],
             {"candidate_count": 0, "unknown": 0},
             {"candidate_count": 0, "risk_unknown": 0, "news_unknown": 0},
         )

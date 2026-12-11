@@ -1,12 +1,12 @@
 {
-  "status": "PARTIAL",
+  "status": "FULL",
   "data_status": "CURRENT",
   "candidate_count": 24,
-  "passed": 19,
+  "passed": 20,
   "failed": 4,
-  "unknown": 1,
-  "checked_at": "2026-12-11T07:00:49+00:00",
-  "last_success_at": "2026-12-11T07:00:49+00:00",
+  "unknown": 0,
+  "checked_at": "2026-12-11T10:25:12+00:00",
+  "last_success_at": "2026-12-11T10:25:12+00:00",
   "fallback_used": false,
   "errors": []
 }

@@ -5,10 +5,10 @@
   "analysis_status": "FULL",
   "pending_components": [
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
-    "Entry, HA-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
+    "Entry, EMA8-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
   ],
-  "generated_at": "2026-12-11T07:00:10+00:00",
-  "unique_tickers": 84,
+  "generated_at": "2026-12-11T10:24:34+00:00",
+  "unique_tickers": 74,
   "unknown_market_data_tickers": 0,
   "source_count": 6,
   "source_errors": {
@@ -21,16 +21,64 @@
   "report_status": "PARTIAL",
   "component_status": {
     "technical_scores": "FULL",
-    "long_fundamentals": "PARTIAL",
+    "long_fundamentals": "FULL",
     "sw_financial_health": "PARTIAL",
     "short_borrow": "PARTIAL",
     "candidate_risk_news": "FULL",
     "entry_risk": "PARTIAL"
   },
+  "quality_scores": {
+    "core_quality": {
+      "score": 95.8,
+      "band": "ZEER GOED BRUIKBAAR",
+      "components": [
+        {
+          "name": "Marktcontext",
+          "weight": 20,
+          "coverage_pct": 100.0
+        },
+        {
+          "name": "Technische analyse",
+          "weight": 25,
+          "coverage_pct": 100.0
+        },
+        {
+          "name": "Bronintegriteit",
+          "weight": 15,
+          "coverage_pct": 83.33333333333334
+        }
+      ]
+    },
+    "data_coverage": {
+      "score": 72.0,
+      "band": "BEPERKT BRUIKBAAR",
+      "components": [
+        {
+          "name": "Long fundamentals",
+          "weight": 10,
+          "coverage_pct": 100.0
+        },
+        {
+          "name": "Long Simply Wall St",
+          "weight": 10,
+          "coverage_pct": 40.0
+        },
+        {
+          "name": "Short borrow",
+          "weight": 10,
+          "coverage_pct": 84.2
+        },
+        {
+          "name": "Risico- en nieuwsdata",
+          "weight": 10,
+          "coverage_pct": 64.0
+        }
+      ]
+    }
+  },
   "non_blocking_components": [
-    "Long fundamentals: CURRENT; PASS=19, FAIL=4, UNKNOWN=1.",
-    "Simply Wall St: status=PARTIAL, PASS=3, excluded=2, UNKNOWN=15.",
+    "Simply Wall St: status=PARTIAL, PASS=6, excluded=2, UNKNOWN=12.",
     "IBKR borrow: status=PARTIAL, unknown=3.",
-    "News/event review en risicoverrijking: risk UNKNOWN=21, news UNKNOWN=5, REVIEW=1; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
+    "News/event review en risicoverrijking: risk UNKNOWN=18, news UNKNOWN=0, REVIEW=1; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]
 }

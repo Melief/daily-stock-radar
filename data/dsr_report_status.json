@@ -1,35 +1,81 @@
 {
   "status": "PARTIAL",
   "session_date": "2026-12-10",
+  "quality_scores": {
+    "core_quality": {
+      "score": 95.8,
+      "band": "ZEER GOED BRUIKBAAR",
+      "components": [
+        {
+          "name": "Marktcontext",
+          "weight": 20,
+          "coverage_pct": 100.0
+        },
+        {
+          "name": "Technische analyse",
+          "weight": 25,
+          "coverage_pct": 100.0
+        },
+        {
+          "name": "Bronintegriteit",
+          "weight": 15,
+          "coverage_pct": 83.33333333333334
+        }
+      ]
+    },
+    "data_coverage": {
+      "score": 72.0,
+      "band": "BEPERKT BRUIKBAAR",
+      "components": [
+        {
+          "name": "Long fundamentals",
+          "weight": 10,
+          "coverage_pct": 100.0
+        },
+        {
+          "name": "Long Simply Wall St",
+          "weight": 10,
+          "coverage_pct": 40.0
+        },
+        {
+          "name": "Short borrow",
+          "weight": 10,
+          "coverage_pct": 84.2
+        },
+        {
+          "name": "Risico- en nieuwsdata",
+          "weight": 10,
+          "coverage_pct": 64.0
+        }
+      ]
+    }
+  },
   "technical_score_status": "FULL",
-  "long_fundamental_status": "PARTIAL",
+  "long_fundamental_status": "FULL",
   "long_fundamental_data_status": "CURRENT",
   "fundamental_unknown_excluded_by_sw": [],
-  "unresolved_fundamental_unknown": [
-    "FNV"
-  ],
+  "unresolved_fundamental_unknown": [],
   "sw_financial_health_status": "PARTIAL",
   "short_borrow_status": "PARTIAL",
   "candidate_risk_news_status": "FULL",
-  "candidate_risk_unknown": 21,
-  "candidate_news_unknown": 5,
+  "candidate_risk_unknown": 18,
+  "candidate_news_unknown": 0,
   "history_pivot_unknown": 0,
   "entry_risk_status": "PARTIAL",
   "long_technical_candidates": 24,
-  "long_approved_candidates": 3,
-  "short_technical_candidates": 21,
-  "short_borrow_available": 18,
+  "long_approved_candidates": 6,
+  "short_technical_candidates": 19,
+  "short_borrow_available": 16,
   "short_borrow_unknown": 3,
   "ha_long_signals": 0,
   "ha_short_signals": 3,
   "pending_components": [
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
-    "Entry, HA-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
+    "Entry, EMA8-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
   ],
   "non_blocking_components": [
-    "Long fundamentals: CURRENT; PASS=19, FAIL=4, UNKNOWN=1.",
-    "Simply Wall St: status=PARTIAL, PASS=3, excluded=2, UNKNOWN=15.",
+    "Simply Wall St: status=PARTIAL, PASS=6, excluded=2, UNKNOWN=12.",
     "IBKR borrow: status=PARTIAL, unknown=3.",
-    "News/event review en risicoverrijking: risk UNKNOWN=21, news UNKNOWN=5, REVIEW=1; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
+    "News/event review en risicoverrijking: risk UNKNOWN=18, news UNKNOWN=0, REVIEW=1; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]
 }

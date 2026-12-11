@@ -396,5 +396,41 @@ class DsrReportTests(unittest.TestCase):
                                 for item in details["pending_components"]))
 
 
+class QualityScoreTests(unittest.TestCase):
+    def test_core_and_coverage_scores_are_separate_and_unknown_is_not_pass(self):
+        scores = report.calculate_quality_scores(
+            {"status": "FULL", "data_status": "FULL"},
+            {"status": "FULL", "total_tickers": 84, "scored": 84, "unknown": 0},
+            [{"status": "CURRENT"} for _ in range(5)] + [{"status": "MANUAL"}],
+            {"candidate_count": 36, "passed": 26, "failed": 8, "unknown": 2},
+            {"long_candidates": 36, "passed": 6, "excluded_sw": 3, "unknown": 19},
+            {"candidate_count": 19, "checked": 18, "unknown": 1},
+            {"candidate_count": 25, "risk_unknown": 16, "news_unknown": 0},
+        )
+        self.assertEqual(scores["core_quality"]["score"], 100.0)
+        self.assertEqual(scores["data_coverage"]["score"], 76.1)
+        self.assertEqual(scores["core_quality"]["band"], "ZEER GOED BRUIKBAAR")
+        self.assertEqual(scores["data_coverage"]["band"], "GOED BRUIKBAAR")
+
+    def test_core_score_is_reduced_by_source_failure_not_masked_by_coverage(self):
+        scores = report.calculate_quality_scores(
+            {"status": "FULL", "data_status": "FULL"},
+            {"status": "FULL", "total_tickers": 10, "scored": 10, "unknown": 0},
+            [{"status": "CURRENT"}] * 5 + [{"status": "FILE_ERROR"}],
+            {"candidate_count": 0, "unknown": 0},
+            {"long_candidates": 0, "unknown": 0},
+            {"candidate_count": 0, "unknown": 0},
+            {"candidate_count": 0, "risk_unknown": 0, "news_unknown": 0},
+        )
+        self.assertEqual(scores["core_quality"]["score"], 95.8)
+        self.assertIsNone(scores["data_coverage"]["score"])
+
+    def test_missing_core_statuses_score_zero_and_candidate_groups_are_not_applicable(self):
+        scores = report.calculate_quality_scores({}, {}, [], {}, {}, {}, {})
+        self.assertEqual(scores["core_quality"]["score"], 0.0)
+        self.assertIsNone(scores["data_coverage"]["score"])
+        self.assertEqual(scores["core_quality"]["band"], "ONVOLDOENDE BASIS")
+
+
 if __name__ == "__main__":
     unittest.main()

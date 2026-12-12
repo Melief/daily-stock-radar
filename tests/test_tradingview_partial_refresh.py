@@ -84,16 +84,34 @@ class TradingViewPartialRefreshTests(unittest.TestCase):
             self.assertEqual(rows[1]["description"], "Palomar Holdings, Inc.")
 
 
-    def test_zero_result_payload_does_not_overwrite_last_valid_csv(self):
+    def test_valid_zero_result_payload_overwrites_old_csv_with_header_only(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            output = root / "simpel_monsters_tickers.csv"
-            previous = "ticker,exchange,symbol,description,retrieved_at\nEPAM,NYSE,NYSE:EPAM,Technology services,2026-11-08T08:45:45+01:00\n"
-            output.write_text(previous, encoding="utf-8")
+            output = root / "follow_thrue_tickers.csv"
+            output.write_text(
+                "ticker,exchange,symbol,description,retrieved_at\nEPAM,NYSE,NYSE:EPAM,Old result,2026-11-08T08:45:45+01:00\n",
+                encoding="utf-8",
+            )
+            payload = {
+                "totalCount": 0,
+                "symbols": [],
+                "data": [{"id": "TickerUniversal", "rawValues": [], "formatterArgs": [], "viewPropsArgs": []}],
+            }
+            with patch.object(tv, "DATA_DIR", root), patch.object(tv, "ROOT", root):
+                saved = tv.save_rows("Follow Thrue", payload)
+            self.assertEqual(
+                saved.read_text(encoding="utf-8-sig"),
+                "ticker,exchange,symbol,description,retrieved_at\n",
+            )
+
+    def test_zero_count_payload_with_invalid_data_is_rejected(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            payload = {"totalCount": 0, "symbols": [], "data": [{"unexpected": []}]}
             with patch.object(tv, "DATA_DIR", root):
                 with self.assertRaisesRegex(RuntimeError, "geen herkenbare tickers"):
-                    tv.save_rows("Simpel Monsters", {"totalCount": 0, "symbols": [], "data": []})
-            self.assertEqual(output.read_text(encoding="utf-8"), previous)
+                    tv.save_rows("Follow Thrue", payload)
+            self.assertFalse((root / "follow_thrue_tickers.csv").exists())
 
 
     def test_login_restricted_screen_is_not_marked_as_success(self):

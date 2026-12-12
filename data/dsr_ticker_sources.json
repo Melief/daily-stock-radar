@@ -22,7 +22,8 @@
       "format": "csv",
       "id": "simpel_monsters",
       "refresh_mode": "automatic",
-      "max_age_hours": 96
+      "max_age_hours": 96,
+      "allow_empty": true
     },
     {
       "name": "Follow Thrue",
@@ -30,7 +31,8 @@
       "format": "csv",
       "id": "follow_thrue",
       "refresh_mode": "automatic",
-      "max_age_hours": 96
+      "max_age_hours": 96,
+      "allow_empty": true
     },
     {
       "name": "VYUS holdings",

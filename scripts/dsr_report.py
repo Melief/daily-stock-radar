@@ -557,14 +557,15 @@ def build_report() -> tuple[str, dict]:
         _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Score", "EMA8/21", "SW", "Entry", "Stop", "Risk %", "2R", "2R haalbaarheid", "Consolidatiepivot", "Pivotdatum", "Pivotstatus", "Doorbraakstatus", "Doorbraakdatum", "Officieel slot", "HA-slot", "Volume", "Borrow", "Fee %", "Shares", "Short float %", "DTC", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "Nieuws", "Actie"], short_table),
         "",
         "## 5. HA-signalen",
-        f"Long-signalen volgens HA 21/8 (HA Low=Open; slotkoers boven SMA20 en SMA50): **{len(ha_long)}**.",
-        _table(["Ticker", "Sector", "Industry", "Close", "Afstand HA Low %", "Leeftijd", "RVOL 5/21"], [
+        "De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.",
+        f"Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **{len(ha_long)}**.",
+        _table(["Ticker", "Sector", "Industry", "Close", "Afstand HA Low %", "Pivotleeftijd (dagen)", "RVOL 5/21"], [
             [row.get("ticker"), row.get("sector"), row.get("industry"), row.get("close"),
              row.get("ha_pivot_distance_pct"), row.get("ha_pivot_low_age"), row.get("rvol_5_21")]
             for row in ha_long
         ]),
-        f"Short-signalen volgens HA 21/8 (HA High=Open; slotkoers onder SMA20 en SMA50): **{len(ha_short)}**.",
-        _table(["Ticker", "Sector", "Industry", "Close", "Afstand HA High %", "Leeftijd", "RVOL 5/21"], [
+        f"Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en SMA50): **{len(ha_short)}**.",
+        _table(["Ticker", "Sector", "Industry", "Close", "Afstand HA High %", "Pivotleeftijd (dagen)", "RVOL 5/21"], [
             [row.get("ticker"), row.get("sector"), row.get("industry"), row.get("close"),
              row.get("ha_pivot_distance_pct"), row.get("ha_pivot_high_age"), row.get("rvol_5_21")]
             for row in ha_short

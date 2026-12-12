@@ -1,6 +1,6 @@
 {
   "status": "PARTIAL",
-  "session_date": "2026-12-10",
+  "session_date": "2026-12-11",
   "quality_scores": {
     "core_quality": {
       "score": 91.7,
@@ -24,7 +24,7 @@
       ]
     },
     "data_coverage": {
-      "score": 78.8,
+      "score": 77.7,
       "band": "GOED BRUIKBAAR",
       "components": [
         {
@@ -35,7 +35,7 @@
         {
           "name": "Long Simply Wall St",
           "weight": 10,
-          "coverage_pct": 42.1
+          "coverage_pct": 41.2
         },
         {
           "name": "Short borrow",
@@ -45,7 +45,7 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 73.3
+          "coverage_pct": 69.4
         }
       ]
     }
@@ -58,22 +58,23 @@
   "sw_financial_health_status": "PARTIAL",
   "short_borrow_status": "FULL",
   "candidate_risk_news_status": "FULL",
-  "candidate_risk_unknown": 8,
+  "candidate_risk_unknown": 11,
   "candidate_news_unknown": 0,
   "history_pivot_unknown": 0,
-  "entry_risk_status": "FULL",
-  "long_technical_candidates": 22,
-  "long_approved_candidates": 6,
-  "short_technical_candidates": 9,
-  "short_borrow_available": 9,
+  "entry_risk_status": "PARTIAL",
+  "long_technical_candidates": 19,
+  "long_approved_candidates": 5,
+  "short_technical_candidates": 13,
+  "short_borrow_available": 13,
   "short_borrow_unknown": 0,
   "ha_long_signals": 1,
   "ha_short_signals": 4,
   "pending_components": [
-    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
+    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
+    "Entry, EMA8-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
   ],
   "non_blocking_components": [
-    "Simply Wall St: status=PARTIAL, PASS=6, excluded=2, UNKNOWN=11.",
-    "News/event review en risicoverrijking: risk UNKNOWN=8, news UNKNOWN=0, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
+    "Simply Wall St: status=PARTIAL, PASS=5, excluded=2, UNKNOWN=10.",
+    "News/event review en risicoverrijking: risk UNKNOWN=11, news UNKNOWN=0, REVIEW=1; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]
 }

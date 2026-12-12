@@ -1,7 +1,7 @@
 source,source_id,status,last_attempt_at,last_success_at,age_hours,included,ticker_count,detail
 Sector Top Tickers,sector_top_tickers,ON_HOLD,,,,False,0,ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd.
-FV Momentum Darvas,fv_momentum_darvas,CURRENT,2026-12-11T07:21:09+00:00,2026-12-11T07:21:09+00:00,11.5,True,8,Finviz fetch step
-Simpel Monsters,simpel_monsters,CURRENT,2026-12-11T10:23:52+00:00,2026-12-11T10:23:52+00:00,8.5,True,1,1 gevalideerde TradingView-tickers opgehaald.
-Follow Thrue,follow_thrue,STALE_FALLBACK,2026-12-11T10:24:11+00:00,2026-12-10T14:21:45+00:00,28.5,True,2,Follow Thrue: TradingView retourneerde 17 records maar geen herkenbare tickers; bestaand CSV-bestand blijft behouden. | Laatste refresh mislukte; vorige succesvolle data gebruikt.
-VYUS holdings,vyus_holdings,CURRENT,2026-12-11T18:42:27+00:00,2026-12-11T18:42:27+00:00,0.2,True,25,25 gevalideerde VYUS-tickers opgehaald.
-Blue Sky,blue_sky,CURRENT,2026-12-11T07:21:09+00:00,2026-12-11T07:21:09+00:00,11.5,True,15,Blue Sky fetch step
+FV Momentum Darvas,fv_momentum_darvas,CURRENT,2026-12-11T07:21:09+00:00,2026-12-11T07:21:09+00:00,23.6,True,8,Finviz fetch step
+Simpel Monsters,simpel_monsters,CURRENT,2026-12-11T10:23:52+00:00,2026-12-11T10:23:52+00:00,20.6,True,1,1 gevalideerde TradingView-tickers opgehaald.
+Follow Thrue,follow_thrue,STALE_FALLBACK,2026-12-11T10:24:11+00:00,2026-12-10T14:21:45+00:00,40.6,True,2,Follow Thrue: TradingView retourneerde 17 records maar geen herkenbare tickers; bestaand CSV-bestand blijft behouden. | Laatste refresh mislukte; vorige succesvolle data gebruikt.
+VYUS holdings,vyus_holdings,CURRENT,2026-12-11T18:42:27+00:00,2026-12-11T18:42:27+00:00,12.2,True,25,25 gevalideerde VYUS-tickers opgehaald.
+Blue Sky,blue_sky,CURRENT,2026-12-11T07:21:09+00:00,2026-12-11T07:21:09+00:00,23.6,True,15,Blue Sky fetch step

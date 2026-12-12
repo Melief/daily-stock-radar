@@ -1,10 +1,10 @@
 ticker,sources,sector,industry,technical_score,fundamental_status,financial_health_score,checked_at,source_url,sw_status
 ANF,Blue Sky;FV Momentum Darvas,Consumer Cyclical,Apparel Retail,4,PASS,6,2026-11-30,https://simplywall.st/stocks/us/retail/nyse-anf/abercrombie-fitch,PASS
 ATEN,Blue Sky,Technology,Software - Infrastructure,5,PASS,,,,ONBEKEND
-CBOE,Blue Sky,Financial Services,Financial Data & Stock Exchanges,3,PASS,6,2026-11-21,https://simplywall.st/stocks/us/diversified-financials/bats-cboe/cboe-global-markets,PASS
+CBOE,Blue Sky,Financial Services,Financial Data & Stock Exchanges,4,PASS,6,2026-11-21,https://simplywall.st/stocks/us/diversified-financials/bats-cboe/cboe-global-markets,PASS
 CDNA,Simpel Monsters,Healthcare,Diagnostics & Research,4,PASS,,,,ONBEKEND
 DGX,Blue Sky;FV Momentum Darvas,Healthcare,Diagnostics & Research,4,PASS,3,2026-11-21,https://simplywall.st/stocks/us/healthcare/nyse-dgx/quest-diagnostics,EXCLUDED
-DOCU,VYUS holdings,Technology,Software - Application,5,PASS,,,,ONBEKEND
+DOCU,VYUS holdings,Technology,Software - Application,4,PASS,,,,ONBEKEND
 EXPD,Blue Sky,Industrials,Integrated Freight & Logistics,4,PASS,6,2026-11-30,https://simplywall.st/stocks/us/transportation/nyse-expd/expeditors-international-of-washington,PASS
 GCT,Blue Sky,Technology,Software - Infrastructure,4,PASS,6,2026-11-30,https://simplywall.st/stocks/us/retail/nasdaq-gct/gigacloud-technology,PASS
 GEN,VYUS holdings,Technology,Software - Infrastructure,4,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
@@ -14,10 +14,7 @@ KNSA,Blue Sky;FV Momentum Darvas,Healthcare,Drug Manufacturers - Specialty & Gen
 LH,Blue Sky;FV Momentum Darvas,Healthcare,Diagnostics & Research,4,PASS,3,2026-11-21,https://simplywall.st/stocks/us/healthcare/nyse-lh/labcorp-holdings,EXCLUDED
 MGNI,Follow Thrue,Communication Services,Advertising Agencies,5,PASS,,,,ONBEKEND
 MTCH,VYUS holdings,Communication Services,Internet Content & Information,4,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
-NDAQ,Follow Thrue,Financial Services,Financial Data & Stock Exchanges,4,PASS,,,,ONBEKEND
-OSW,Blue Sky,Consumer Cyclical,Leisure,4,PASS,6,2026-11-30,https://simplywall.st/stocks/us/consumer-services/nasdaq-osw/onespaworld-holdings,PASS
-PAYC,VYUS holdings,Technology,Software - Application,3,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
-PBA,Blue Sky,Energy,Oil & Gas Midstream,4,PASS,,,,ONBEKEND
+NDAQ,Follow Thrue,Financial Services,Financial Data & Stock Exchanges,5,PASS,,,,ONBEKEND
 SN,Blue Sky;FV Momentum Darvas,Consumer Cyclical,"Furnishings, Fixtures & Appliances",4,PASS,,,,ONBEKEND
 V,Blue Sky,Financial Services,Credit Services,4,PASS,,,,ONBEKEND
 WTW,FV Momentum Darvas,Financial Services,Insurance Brokers,4,PASS,,,,ONBEKEND

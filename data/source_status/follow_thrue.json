@@ -1,7 +1,7 @@
 {
   "source_id": "follow_thrue",
-  "last_attempt_status": "failure",
-  "last_attempt_at": "2026-12-11T10:24:11+00:00",
-  "last_success_at": "2026-12-10T14:21:45+00:00",
-  "detail": "Follow Thrue: TradingView retourneerde 17 records maar geen herkenbare tickers; bestaand CSV-bestand blijft behouden."
+  "last_attempt_status": "success",
+  "last_attempt_at": "2026-12-12T10:27:54+00:00",
+  "last_success_at": "2026-12-12T10:27:54+00:00",
+  "detail": "3 gevalideerde TradingView-tickers opgehaald."
 }

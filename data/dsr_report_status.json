@@ -24,8 +24,8 @@
       ]
     },
     "data_coverage": {
-      "score": 77.1,
-      "band": "GOED BRUIKBAAR",
+      "score": 59.7,
+      "band": "ONVOLDOENDE BASIS",
       "components": [
         {
           "name": "Long fundamentals",
@@ -45,7 +45,7 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 69.4
+          "coverage_pct": 0.0
         }
       ]
     }
@@ -58,8 +58,8 @@
   "sw_financial_health_status": "PARTIAL",
   "short_borrow_status": "FULL",
   "candidate_risk_news_status": "FULL",
-  "candidate_risk_unknown": 11,
-  "candidate_news_unknown": 0,
+  "candidate_risk_unknown": 18,
+  "candidate_news_unknown": 18,
   "history_pivot_unknown": 0,
   "entry_risk_status": "PARTIAL",
   "long_technical_candidates": 21,
@@ -75,6 +75,6 @@
   ],
   "non_blocking_components": [
     "Simply Wall St: status=PARTIAL, PASS=5, excluded=2, UNKNOWN=11.",
-    "News/event review en risicoverrijking: risk UNKNOWN=11, news UNKNOWN=0, REVIEW=1; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
+    "News/event review en risicoverrijking: risk UNKNOWN=18, news UNKNOWN=18, REVIEW=0; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]
 }

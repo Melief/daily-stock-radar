@@ -59,16 +59,16 @@ class ReadSourceTests(unittest.TestCase):
         path = self.write("darvas_empty.csv", "Ticker\n")
         self.assertEqual(ha_signals.read_source(path, "csv", allow_empty=True), [])
 
-    def test_empty_simply_monsters_source_is_reported_as_file_error(self):
+    def test_configured_empty_tradingview_source_is_included_with_zero_tickers(self):
         with tempfile.TemporaryDirectory(dir=ha_signals.ROOT) as temp:
             root = Path(temp)
-            source = root / "simpel_monsters.csv"
-            source.write_text("Ticker\n", encoding="utf-8")
+            source = root / "follow_thrue.csv"
+            source.write_text("ticker,exchange,symbol,description,retrieved_at\n", encoding="utf-8")
             with (
-                patch.object(ha_signals, "SOURCES", [("Simpel Monsters", source, "csv")]),
+                patch.object(ha_signals, "SOURCES", [("Follow Thrue", source, "csv")]),
                 patch.object(ha_signals, "SOURCE_METADATA", {
-                    "Simpel Monsters": {
-                        "id": "simpel_monsters", "refresh_mode": "manual"
+                    "Follow Thrue": {
+                        "id": "follow_thrue", "refresh_mode": "manual", "allow_empty": True
                     }
                 }),
             ):
@@ -76,10 +76,11 @@ class ReadSourceTests(unittest.TestCase):
 
         self.assertEqual(tickers, {})
         self.assertEqual(counts, {})
-        self.assertIn("Simpel Monsters", errors)
+        self.assertFalse(errors)
         self.assertFalse(warnings)
-        self.assertEqual(status_rows[0]["status"], "FILE_ERROR")
-        self.assertFalse(status_rows[0]["included"])
+        self.assertEqual(status_rows[0]["status"], "MANUAL")
+        self.assertTrue(status_rows[0]["included"])
+        self.assertEqual(status_rows[0]["ticker_count"], 0)
 
     def test_empty_non_ticker_csv_is_still_rejected(self):
         path = self.write("empty_symbols.csv", "Symbol\n")

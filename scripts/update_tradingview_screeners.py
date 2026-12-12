@@ -47,6 +47,20 @@ def ensure_results_visible(label, visible_text, has_results=False):
 
 
 def save_rows(label, rows):
+    valid_empty_payload = (
+        isinstance(rows, dict)
+        and type(rows.get("totalCount")) is int
+        and rows.get("totalCount") == 0
+        and isinstance(rows.get("symbols"), list)
+        and not rows.get("symbols")
+        and isinstance(rows.get("data"), list)
+        and all(
+            isinstance(row, dict)
+            and isinstance(row.get("rawValues"), list)
+            and not row.get("rawValues")
+            for row in rows.get("data")
+        )
+    )
     if isinstance(rows, dict):
         rows = rows.get("symbols") or rows.get("data") or []
     slug = re.sub(r"[^a-z0-9]+", "_", label.lower()).strip("_")
@@ -95,7 +109,7 @@ def save_rows(label, rows):
         if key not in seen:
             seen.add(key)
             unique.append(item)
-    if not unique:
+    if not unique and not valid_empty_payload:
         raise RuntimeError(f"{label}: TradingView retourneerde {len(rows)} records maar geen herkenbare tickers; bestaand CSV-bestand blijft behouden.")
     with output.open("w", newline="", encoding="utf-8-sig") as f:
         writer = csv.writer(f)

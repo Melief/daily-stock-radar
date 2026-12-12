@@ -220,10 +220,23 @@ def proximity_bar(distance_to_high, kind: str) -> str:
     return f"{marker} {percent:.1f}% {bar}"
 
 
-def select_long_candidates(sw_rows: list[dict]) -> list[dict]:
+def select_long_candidates(
+    sw_rows: list[dict], ha_rows: list[dict]
+) -> list[dict]:
+    """Only approve Long candidates with HA UP and HA Open equal to HA Low."""
+    ha_by_ticker = {
+        str(row.get("ticker", "")).strip().upper(): row
+        for row in ha_rows
+    }
     return [
         row for row in sw_rows
-        if row.get("fundamental_status") == "PASS" and row.get("sw_status") == "PASS"
+        if row.get("fundamental_status") == "PASS"
+        and row.get("sw_status") == "PASS"
+        and (
+            ha := ha_by_ticker.get(str(row.get("ticker", "")).strip().upper())
+        ) is not None
+        and str(ha.get("ha_day_type", "")).strip().upper() == "UP"
+        and as_bool(ha.get("ha_open_equals_low")) is True
     ]
 
 
@@ -315,7 +328,7 @@ def build_report() -> tuple[str, dict]:
         for row in entry_risk_rows
     }
 
-    long_candidates = select_long_candidates(sw_rows)
+    long_candidates = select_long_candidates(sw_rows, ha_rows)
     short_candidates = select_short_candidates(technical)
     session = (market.get("session_date") or
                (technical[0].get("score_date") if technical else "ONBEKEND"))

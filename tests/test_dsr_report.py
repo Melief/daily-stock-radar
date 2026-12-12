@@ -10,13 +10,26 @@ from scripts import dsr_report as report
 
 
 class DsrReportTests(unittest.TestCase):
-    def test_long_requires_fundamental_and_sw_pass(self):
+    def test_long_requires_fundamental_sw_and_ha_up_open_equals_low(self):
         rows = [
             {"ticker": "AAA", "fundamental_status": "PASS", "sw_status": "PASS"},
             {"ticker": "BBB", "fundamental_status": "PASS", "sw_status": "EXCLUDED"},
             {"ticker": "CCC", "fundamental_status": "UNKNOWN", "sw_status": "ONBEKEND"},
+            {"ticker": "DOWN", "fundamental_status": "PASS", "sw_status": "PASS"},
+            {"ticker": "UP_NO_WICK", "fundamental_status": "PASS", "sw_status": "PASS"},
+            {"ticker": "NO_HA", "fundamental_status": "PASS", "sw_status": "PASS"},
         ]
-        self.assertEqual([r["ticker"] for r in report.select_long_candidates(rows)], ["AAA"])
+        ha_rows = [
+            {"ticker": "AAA", "ha_day_type": "UP", "ha_open_equals_low": "True"},
+            {"ticker": "BBB", "ha_day_type": "UP", "ha_open_equals_low": "True"},
+            {"ticker": "CCC", "ha_day_type": "UP", "ha_open_equals_low": "True"},
+            {"ticker": "DOWN", "ha_day_type": "DOWN", "ha_open_equals_low": "False"},
+            {"ticker": "UP_NO_WICK", "ha_day_type": "UP", "ha_open_equals_low": "False"},
+        ]
+        self.assertEqual(
+            [r["ticker"] for r in report.select_long_candidates(rows, ha_rows)],
+            ["AAA"],
+        )
 
     def test_short_requires_technical_score_and_existing_sma_alignment(self):
         rows = [

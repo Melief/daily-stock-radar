@@ -12,8 +12,10 @@ FV Momentum Darvas,TPC,True,OK
 FV Momentum Darvas,V,True,OK
 FV Momentum Darvas,WTW,True,OK
 Simpel Monsters,CDNA,True,OK
+Simpel Monsters,FIGS,True,OK
+Follow Thrue,DRH,True,OK
 Follow Thrue,MGNI,True,OK
-Follow Thrue,NDAQ,True,OK
+Follow Thrue,SPOT,True,OK
 VYUS holdings,ADBE,True,OK
 VYUS holdings,CART,True,OK
 VYUS holdings,COKE,True,OK

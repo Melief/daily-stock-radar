@@ -75,7 +75,7 @@ class ReadSourceTests(unittest.TestCase):
                 tickers, counts, errors, warnings, status_rows = ha_signals.load_universe(include_status=True)
 
         self.assertEqual(tickers, {})
-        self.assertEqual(counts, {})
+        self.assertEqual(counts, {"Follow Thrue": 0})
         self.assertFalse(errors)
         self.assertFalse(warnings)
         self.assertEqual(status_rows[0]["status"], "MANUAL")

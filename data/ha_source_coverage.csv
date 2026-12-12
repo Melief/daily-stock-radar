@@ -2,11 +2,14 @@ source,ticker,ha_row_present,ha_status
 Sector Top Tickers,,False,ON HOLD: tijdelijk uitgesloten op verzoek
 FV Momentum Darvas,ANF,True,OK
 FV Momentum Darvas,DGX,True,OK
-FV Momentum Darvas,ICE,True,OK
+FV Momentum Darvas,GCT,True,OK
+FV Momentum Darvas,HNGE,True,OK
 FV Momentum Darvas,KNSA,True,OK
 FV Momentum Darvas,LH,True,OK
-FV Momentum Darvas,SN,True,OK
+FV Momentum Darvas,PTGX,True,OK
+FV Momentum Darvas,QLYS,True,OK
 FV Momentum Darvas,TPC,True,OK
+FV Momentum Darvas,V,True,OK
 FV Momentum Darvas,WTW,True,OK
 Simpel Monsters,CDNA,True,OK
 Follow Thrue,MGNI,True,OK
@@ -39,15 +42,14 @@ VYUS holdings,ZM,True,OK
 Blue Sky,ANF,True,OK
 Blue Sky,ATEN,True,OK
 Blue Sky,CBOE,True,OK
+Blue Sky,CSCO,True,OK
 Blue Sky,DGX,True,OK
-Blue Sky,EXEL,True,OK
 Blue Sky,EXPD,True,OK
 Blue Sky,GCT,True,OK
 Blue Sky,HNGE,True,OK
 Blue Sky,KNSA,True,OK
 Blue Sky,LH,True,OK
-Blue Sky,OSW,True,OK
-Blue Sky,PBA,True,OK
-Blue Sky,SN,True,OK
+Blue Sky,PTGX,True,OK
+Blue Sky,QLYS,True,OK
+Blue Sky,SXT,True,OK
 Blue Sky,TPC,True,OK
-Blue Sky,V,True,OK

@@ -5,20 +5,13 @@
   "checked": 19,
   "unknown": 0,
   "history_pivot_unknown": 0,
-  "risk_unknown": 14,
-  "news_unknown": 8,
-  "review_required": 1,
+  "risk_unknown": 10,
+  "news_unknown": 1,
+  "review_required": 2,
   "long_candidates": 6,
   "short_candidates": 13,
   "errors": [
-    "CBOE: HTTP Error 429: Too Many Requests",
-    "EXPD: HTTP Error 429: Too Many Requests",
-    "FIGS: HTTP Error 429: Too Many Requests",
-    "DELL: HTTP Error 429: Too Many Requests",
-    "HUBS: HTTP Error 429: Too Many Requests",
-    "REXR: HTTP Error 429: Too Many Requests",
-    "WDAY: HTTP Error 429: Too Many Requests",
-    "ZM: HTTP Error 429: Too Many Requests"
+    "WDAY: HTTP Error 429: Too Many Requests"
   ],
   "limitations": [
     "NO_RESULTS betekent geen geïndexeerde Google News RSS-resultaten binnen 7 dagen; het bewijst niet dat er geen nieuws of gebeurtenisrisico bestaat.",

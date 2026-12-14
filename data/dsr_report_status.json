@@ -24,8 +24,8 @@
       ]
     },
     "data_coverage": {
-      "score": 70.5,
-      "band": "BEPERKT BRUIKBAAR",
+      "score": 77.8,
+      "band": "GOED BRUIKBAAR",
       "components": [
         {
           "name": "Long fundamentals",
@@ -45,7 +45,7 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 42.1
+          "coverage_pct": 71.1
         }
       ]
     }
@@ -58,23 +58,23 @@
   "sw_financial_health_status": "PARTIAL",
   "short_borrow_status": "FULL",
   "candidate_risk_news_status": "FULL",
-  "candidate_risk_unknown": 14,
-  "candidate_news_unknown": 8,
+  "candidate_risk_unknown": 10,
+  "candidate_news_unknown": 1,
   "history_pivot_unknown": 0,
   "entry_risk_status": "PARTIAL",
   "long_technical_candidates": 23,
   "long_approved_candidates": 1,
   "short_technical_candidates": 13,
-  "short_borrow_available": 13,
+  "short_borrow_available": 12,
   "short_borrow_unknown": 0,
-  "ha_long_signals": 1,
-  "ha_short_signals": 4,
+  "ha_long_signals": 0,
+  "ha_short_signals": 3,
   "pending_components": [
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
     "Entry, EMA8-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
   ],
   "non_blocking_components": [
     "Simply Wall St: status=PARTIAL, PASS=6, excluded=2, UNKNOWN=12.",
-    "News/event review en risicoverrijking: risk UNKNOWN=14, news UNKNOWN=8, REVIEW=1; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
+    "News/event review en risicoverrijking: risk UNKNOWN=10, news UNKNOWN=1, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]
 }

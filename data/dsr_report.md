@@ -16,11 +16,11 @@
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
 | Sector Top Tickers | ON_HOLD | 0 | ONBEKEND | ONBEKEND | ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd. |
-| FV Momentum Darvas | CURRENT | 0 | 2026-12-15T11:44:30+00:00 | 10.4 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 2 | 2026-12-12T10:27:35+00:00 | 83.7 | 2 gevalideerde TradingView-tickers opgehaald. |
-| Follow Thrue | CURRENT | 3 | 2026-12-12T10:27:54+00:00 | 83.7 | 3 gevalideerde TradingView-tickers opgehaald. |
-| VYUS holdings | CURRENT | 25 | 2026-12-15T22:10:37+00:00 | 0.0 | 25 gevalideerde VYUS-tickers opgehaald. |
-| Blue Sky | CURRENT | 13 | 2026-12-15T11:44:30+00:00 | 10.4 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 0 | 2026-12-15T11:44:30+00:00 | 10.6 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 2 | 2026-12-12T10:27:35+00:00 | 83.9 | 2 gevalideerde TradingView-tickers opgehaald. |
+| Follow Thrue | CURRENT | 3 | 2026-12-12T10:27:54+00:00 | 83.9 | 3 gevalideerde TradingView-tickers opgehaald. |
+| VYUS holdings | CURRENT | 25 | 2026-12-15T22:10:37+00:00 | 0.2 | 25 gevalideerde VYUS-tickers opgehaald. |
+| Blue Sky | CURRENT | 13 | 2026-12-15T11:44:30+00:00 | 10.6 | Blue Sky fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **14**. Fundamenteel PASS: **10**; FAIL: **4**; onbekend: **0**; data: **CURRENT**. SW PASS: **4**; SW uitgesloten: **0**; onbekend: **6**. Goedgekeurd voor verdere Long-beoordeling: **0**. Externe financiële gegevens zijn aanvullend; ONBEKEND blijft ONBEKEND en geeft geen Long-goedkeuring.
@@ -39,10 +39,10 @@ Technisch gekwalificeerd: **13**. IBKR beschikbaar: **12**; IBKR onbekend: **0**
 | HUBS | VYUS holdings | Technology | Software - Application | DOWN | 4 | 176.32/190.71 · BEARISH -7.54% WIDENING |  | 162.92 | 176.3234 | 8.23 | 136.1132 | ONBEKEND | 166.71 | 2026-12-11 | OK | DOORBRAAK_BEVESTIGD | 2026-12-15 | 162.92 | 166.0588 | 2187482 | AVAILABLE | 0.4081 | 1000000 | 8.46 | 1.88 | 406.94 | 🔴 40.0% ████░░░░░░ | 881.13 | 🔴 18.5% ██░░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 | INTU | VYUS holdings | Technology | Software - Application | DOWN | 4 | 277.36/287.25 · BULL-TRAP -3.44% NARROWING |  | 273.0 | 277.3603 | 1.6 | 264.2794 | 2R_DOEL_ONDER_STEUN | 272.51 | 2026-12-10 | OK | GEEN_DOORBRAAK | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | AVAILABLE | 0.25 | 3600000 | 3.09 | 2.3 | 681.2 | 🔴 40.1% ████░░░░░░ | 813.7 | 🔴 33.5% ███░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 | IT | VYUS holdings | Technology | Information Technology Services | DOWN | 3 | 179.20/184.10 · BEARISH -2.66% WIDENING |  | 168.97 | 179.2001 | 6.05 | 148.5098 | 2R_DOEL_ONDER_STEUN | 178.05 | 2026-12-11 | OK | DOORBRAAK_BEVESTIGD | 2026-12-14 | 176.02 | 177.2375 | 928400 | AVAILABLE | 0.2787 | 1000000 | 14.17 | 5.59 | 256.9 | 🔴 65.8% ███████░░░ | 584.01 | 🔴 28.9% ███░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
-| SNDK | VYUS holdings | Technology | Computer Hardware | DOWN | 3 | 87.61/95.76 · BEARISH -8.51% WIDENING |  | 82.25 | 87.6075 | 6.51 | 71.535 | 2R_DOEL_BOVEN_STEUN | 82.62 | 2026-12-11 | OK | DOORBRAAK_BEVESTIGD | 2026-12-15 | 82.25 | 85.2237 | 94553600 | NOT_AVAILABLE | ONBEKEND | 0 | 5.12 | 0.49 | 294.2987 | 🔴 28.0% ███░░░░░░░ | 294.2987 | 🔴 28.0% ███░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
+| SNDK | VYUS holdings | Technology | Computer Hardware | DOWN | 3 | 87.61/95.76 · BEARISH -8.51% WIDENING |  | 82.25 | 87.6075 | 6.51 | 71.535 | 2R_DOEL_BOVEN_STEUN | 82.62 | 2026-12-11 | OK | DOORBRAAK_BEVESTIGD | 2026-12-15 | 82.25 | 85.2388 | 94553600 | NOT_AVAILABLE | ONBEKEND | 0 | 5.12 | 0.49 | 294.2987 | 🔴 28.0% ███░░░░░░░ | 294.2987 | 🔴 28.0% ███░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 | TEAM | VYUS holdings | Technology | Software - Application | DOWN | 4 | 129.53/140.33 · BEARISH -7.70% WIDENING |  | 123.56 | 129.5333 | 4.83 | 111.6134 | 2R_DOEL_BOVEN_STEUN | 132.13 | 2026-12-09 | OK | DOORBRAAK_BEVESTIGD | 2026-12-10 | 128.5 | 130.14 | 2835100 | AVAILABLE | 0.4081 | 5200000 | 3.0 | 1.27 | 229.96 | 🔴 53.7% █████░░░░░ | 483.13 | 🔴 25.6% ███░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 | WDAY | VYUS holdings | Technology | Software - Application | DOWN | 4 | 167.32/174.49 · BEARISH -4.11% WIDENING |  | 161.22 | 167.3152 | 3.78 | 149.0296 | 2R_DOEL_ONDER_STEUN | 165.22 | 2026-12-10 | OK | DOORBRAAK_BEVESTIGD | 2026-12-11 | 163.99 | 165.1775 | 2464200 | AVAILABLE | 0.25 | 1700000 | 7.35 | 5.3 | 227.49 | 🔴 70.9% ███████░░░ | 311.28 | 🔴 51.8% █████░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
-| ZM | VYUS holdings | Technology | Software - Application | DOWN | 3 | 88.87/89.91 · BULL-TRAP -1.16% NARROWING |  | 88.72 | 88.873 | 0.17 | 88.414 | 2R_DOEL_BOVEN_STEUN | 85.73 | 2026-12-14 | OK | GEEN_DOORBRAAK | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | AVAILABLE | 0.25 | 7700000 | ONBEKEND | ONBEKEND | 114.74 | 🔴 77.3% ████████░░ | 588.84 | 🔴 15.1% ██░░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
+| ZM | VYUS holdings | Technology | Software - Application | DOWN | 3 | 88.87/89.91 · BULL-TRAP -1.16% NARROWING |  | 88.72 | 88.873 | 0.17 | 88.414 | 2R_DOEL_BOVEN_STEUN | 85.73 | 2026-12-14 | OK | GEEN_DOORBRAAK | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | AVAILABLE | 0.25 | 7700000 | 2.37 | 1.57 | 114.74 | 🔴 77.3% ████████░░ | 588.84 | 🔴 15.1% ██░░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 
 ## 5. HA-signalen
 De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.

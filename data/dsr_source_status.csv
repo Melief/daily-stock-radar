@@ -1,7 +1,7 @@
 source,source_id,status,last_attempt_at,last_success_at,age_hours,included,ticker_count,detail
 Sector Top Tickers,sector_top_tickers,ON_HOLD,,,,False,0,ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd.
-FV Momentum Darvas,fv_momentum_darvas,CURRENT,2026-12-12T07:17:01+00:00,2026-12-12T07:17:01+00:00,73.3,True,11,Finviz fetch step
-Simpel Monsters,simpel_monsters,CURRENT,2026-12-12T10:27:35+00:00,2026-12-12T10:27:35+00:00,70.1,True,2,2 gevalideerde TradingView-tickers opgehaald.
-Follow Thrue,follow_thrue,CURRENT,2026-12-12T10:27:54+00:00,2026-12-12T10:27:54+00:00,70.1,True,3,3 gevalideerde TradingView-tickers opgehaald.
-VYUS holdings,vyus_holdings,ON_HOLD,,,,False,0,ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd.
-Blue Sky,blue_sky,CURRENT,2026-12-12T07:17:02+00:00,2026-12-12T07:17:02+00:00,73.3,True,14,Blue Sky fetch step
+FV Momentum Darvas,fv_momentum_darvas,CURRENT,2026-12-12T07:17:01+00:00,2026-12-12T07:17:01+00:00,75.9,True,11,Finviz fetch step
+Simpel Monsters,simpel_monsters,CURRENT,2026-12-12T10:27:35+00:00,2026-12-12T10:27:35+00:00,72.8,True,2,2 gevalideerde TradingView-tickers opgehaald.
+Follow Thrue,follow_thrue,CURRENT,2026-12-12T10:27:54+00:00,2026-12-12T10:27:54+00:00,72.8,True,3,3 gevalideerde TradingView-tickers opgehaald.
+VYUS holdings,vyus_holdings,CURRENT,2026-12-14T18:00:04+00:00,2026-12-14T18:00:04+00:00,17.2,True,25,25 gevalideerde VYUS-tickers opgehaald.
+Blue Sky,blue_sky,CURRENT,2026-12-12T07:17:02+00:00,2026-12-12T07:17:02+00:00,75.9,True,14,Blue Sky fetch step

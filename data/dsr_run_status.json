@@ -4,9 +4,10 @@
   "source_status": "PARTIAL",
   "analysis_status": "FULL",
   "pending_components": [
-    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
+    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
+    "Entry, EMA8-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
   ],
-  "generated_at": "2026-12-15T20:56:13+00:00",
+  "generated_at": "2026-12-15T22:12:08+00:00",
   "unique_tickers": 43,
   "unknown_market_data_tickers": 0,
   "source_count": 6,
@@ -24,7 +25,7 @@
     "sw_financial_health": "PARTIAL",
     "short_borrow": "FULL",
     "candidate_risk_news": "FULL",
-    "entry_risk": "FULL"
+    "entry_risk": "PARTIAL"
   },
   "quality_scores": {
     "core_quality": {
@@ -49,7 +50,7 @@
       ]
     },
     "data_coverage": {
-      "score": 76.7,
+      "score": 77.6,
       "band": "GOED BRUIKBAAR",
       "components": [
         {
@@ -60,7 +61,7 @@
         {
           "name": "Long Simply Wall St",
           "weight": 10,
-          "coverage_pct": 33.3
+          "coverage_pct": 40.0
         },
         {
           "name": "Short borrow",
@@ -70,13 +71,13 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 73.5
+          "coverage_pct": 70.6
         }
       ]
     }
   },
   "non_blocking_components": [
-    "Simply Wall St: status=PARTIAL, PASS=4, excluded=1, UNKNOWN=10.",
-    "News/event review en risicoverrijking: risk UNKNOWN=9, news UNKNOWN=0, REVIEW=5; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
+    "Simply Wall St: status=PARTIAL, PASS=4, excluded=0, UNKNOWN=6.",
+    "News/event review en risicoverrijking: risk UNKNOWN=10, news UNKNOWN=0, REVIEW=4; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]
 }

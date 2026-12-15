@@ -1,12 +1,12 @@
 {
   "status": "FULL",
   "data_status": "CURRENT",
-  "candidate_count": 22,
-  "passed": 17,
-  "failed": 5,
+  "candidate_count": 21,
+  "passed": 15,
+  "failed": 6,
   "unknown": 0,
-  "checked_at": "2026-12-15T11:14:10+00:00",
-  "last_success_at": "2026-12-15T11:14:10+00:00",
+  "checked_at": "2026-12-15T20:56:35+00:00",
+  "last_success_at": "2026-12-15T20:56:35+00:00",
   "fallback_used": false,
   "errors": []
 }

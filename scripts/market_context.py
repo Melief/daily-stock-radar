@@ -195,7 +195,9 @@ def fetch_symbol(symbol: str, expected_session: date) -> dict:
                 f"{exc}; gerichte aanvraag voor {expected_session} leverde geen koersdata"
             ) from exc
 
-        combined = pd.concat([frame, latest])
+        # Normalize each response before concatenation: Yahoo's long-range
+        # download and date-scoped history can use different timezone indexes.
+        combined = pd.concat([_normalise_frame(frame), _normalise_frame(latest)])
         result = analyse_symbol(combined, symbol, expected_session)
         print(f"{symbol}: laatste sessie hersteld via gerichte Yahoo-aanvraag ({expected_session})")
         return result

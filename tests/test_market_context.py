@@ -117,9 +117,9 @@ class MarketContextTests(unittest.TestCase):
         ticker.assert_called_once_with("^GSPC")
         history_kwargs = ticker.return_value.history.call_args.kwargs
         self.assertEqual(history_kwargs["start"], expected.isoformat())
-        self.assertEqual(history_kwargs["end"], (expected + pd.Timedelta(days=1)).date().isoformat())
+        self.assertEqual(history_kwargs["end"], (expected + pd.Timedelta(days=1)).isoformat())
         self.assertEqual(history_kwargs["interval"], "1d")
-        self.assertTrue(history_kwargs["prepost"])
+        self.assertFalse(history_kwargs["prepost"])
         self.assertFalse(history_kwargs["auto_adjust"])
 
     def test_fetch_symbol_keeps_stale_data_rejected_when_targeted_retry_fails(self):

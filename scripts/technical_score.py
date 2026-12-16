@@ -159,11 +159,40 @@ def score_components(ha_row: dict, price: dict, spx_momentum: float, qqq_momentu
     }
 
 
-def download_history(ticker: str) -> pd.DataFrame:
-    return yf.download(
+def download_history(ticker: str, expected_date: str | None = None) -> pd.DataFrame:
+    frame = yf.download(
         ticker, period=HISTORY_PERIOD, interval="1d", auto_adjust=False,
         progress=False, threads=False, timeout=25,
     )
+    if expected_date is None:
+        return frame
+
+    try:
+        analyse_price_history(frame, expected_date)
+        return frame
+    except ValueError as exc:
+        if "koersdata loopt achter" not in str(exc):
+            raise
+
+    start = expected_date
+    end = (pd.Timestamp(expected_date) + pd.Timedelta(days=1)).strftime("%Y-%m-%d")
+    latest = yf.Ticker(ticker).history(
+        start=start, end=end, interval="1d", auto_adjust=False,
+        prepost=False, actions=False, repair=False, keepna=False,
+        timeout=25, raise_errors=True,
+    )
+    if latest is None or latest.empty:
+        raise ValueError(
+            f"koersdata loopt achter: verwacht {expected_date}; "
+            "gerichte Yahoo-aanvraag leverde geen koersdata"
+        )
+    combined = pd.concat([_normalise(frame), _normalise(latest)]).sort_index()
+    combined = combined[~combined.index.duplicated(keep="last")]
+    if expected_date not in combined.index.strftime("%Y-%m-%d"):
+        raise ValueError(
+            f"gerichte Yahoo-aanvraag bevat niet de vereiste sessie {expected_date}"
+        )
+    return combined
 
 
 def write_status(payload: dict):
@@ -203,7 +232,7 @@ def main() -> int:
         try:
             if not ticker or str(ha_row.get("status", "")).startswith("ONBEKEND"):
                 raise ValueError("HA-marktdata ontbreekt")
-            price = analyse_price_history(download_history(ticker), session)
+            price = analyse_price_history(download_history(ticker, session), session)
             scores = score_components(ha_row.to_dict(), price, spx, qqq)
             row = {
                 **base,

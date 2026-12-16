@@ -344,6 +344,39 @@ def unknown_row(ticker: str, sources: set[str], reason: str) -> dict:
     }
 
 
+def _normalise_daily_index(frame: pd.DataFrame) -> pd.DataFrame:
+    """Flatten Yahoo columns and normalize daily bars to New York calendar dates."""
+    data = frame.copy()
+    if isinstance(data.columns, pd.MultiIndex):
+        data.columns = data.columns.get_level_values(0)
+    index = pd.DatetimeIndex(data.index)
+    if index.tz is not None:
+        index = index.tz_convert("America/New_York").tz_localize(None)
+    data.index = index.normalize()
+    return data
+
+
+def _merge_targeted_daily_bar(
+    daily: pd.DataFrame, targeted: pd.DataFrame, expected_date
+) -> pd.DataFrame:
+    """Merge a date-scoped Yahoo response without mixing timezone-aware indexes."""
+    needed = ["Open", "High", "Low", "Close", "Volume"]
+    base = _normalise_daily_index(daily)
+    extra = _normalise_daily_index(targeted)
+    if not all(column in extra.columns for column in needed):
+        raise ValueError("gerichte Yahoo-aanvraag mist OHLCV-kolommen")
+    extra = extra[needed].dropna(subset=["Open", "High", "Low", "Close"])
+    extra = extra[extra["Volume"].notna()]
+    combined = pd.concat([base, extra]).sort_index()
+    combined = combined[~combined.index.duplicated(keep="last")]
+    expected = pd.Timestamp(expected_date)
+    if expected not in combined.index:
+        raise ValueError(
+            f"gerichte Yahoo-aanvraag bevat niet de vereiste sessie {expected_date}"
+        )
+    return combined
+
+
 def calculate(ticker: str, sources: set[str]) -> dict:
     try:
         daily = yf.download(
@@ -453,6 +486,55 @@ def calculate(ticker: str, sources: set[str]) -> dict:
         if completed_index.tzinfo is not None:
             completed_index = completed_index.tz_convert("America/New_York").tz_localize(None)
         actual_completed_date = completed_index.date()
+        if actual_completed_date < expected_completed_date:
+            # Yahoo can omit the latest completed session from a one-year
+            # download. Retry only that session, then rebuild the completed
+            # and signal frames without changing the HA/volume calculations.
+            start = expected_completed_date.isoformat()
+            end = (expected_completed_date + timedelta(days=1)).isoformat()
+            targeted = yf.Ticker(ticker).history(
+                start=start, end=end, interval="1d", auto_adjust=False,
+                prepost=False, actions=False, repair=False, keepna=False,
+                timeout=25, raise_errors=True,
+            )
+            if targeted is None or targeted.empty:
+                raise ValueError(
+                    "dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: "
+                    f"verwacht {expected_completed_date}, ontvangen {actual_completed_date}; "
+                    "gerichte Yahoo-aanvraag leverde geen koersdata"
+                )
+            daily = _merge_targeted_daily_bar(daily, targeted, expected_completed_date)
+            daily_dates = pd.DatetimeIndex(daily.index)
+            daily_dates_only = [d.date() for d in daily_dates]
+            has_today_daily = bool(daily_dates_only and daily_dates_only[-1] == today_et)
+
+            if session_is_open:
+                completed = daily.iloc[:-1].copy() if has_today_daily else daily.copy()
+                if not current.empty:
+                    session = pd.DataFrame([{
+                        "Open": float(current["Open"].iloc[0]),
+                        "High": float(current["High"].max()),
+                        "Low": float(current["Low"].min()),
+                        "Close": float(current["Close"].iloc[-1]),
+                        "Volume": float(current["Volume"].sum()),
+                    }], index=[pd.Timestamp(today_et)])
+                    latest = session.iloc[0]
+                    signal_frame = pd.concat([completed.tail(HA_LOOKBACK), session])
+                elif has_today_daily:
+                    latest = daily.iloc[-1]
+                    signal_frame = pd.concat([completed.tail(HA_LOOKBACK), daily.tail(1)])
+                else:
+                    raise ValueError(
+                        "lopende NYSE-sessie, maar geen actuele intraday- of dagbalk"
+                    )
+            else:
+                completed = daily.copy()
+                latest = completed.iloc[-1]
+                signal_frame = completed.tail(HA_LOOKBACK)
+
+            completed_index = pd.Timestamp(completed.index[-1])
+            actual_completed_date = completed_index.date()
+
         if actual_completed_date != expected_completed_date:
             raise ValueError(
                 "dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: "

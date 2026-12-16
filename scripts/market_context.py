@@ -183,7 +183,7 @@ def fetch_symbol(symbol: str, expected_session: date) -> dict:
             end=end,
             interval="1d",
             auto_adjust=False,
-            prepost=True,
+            prepost=False,
             actions=False,
             repair=False,
             keepna=False,

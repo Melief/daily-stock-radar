@@ -158,6 +158,7 @@ def analyse_symbol(frame: pd.DataFrame, symbol: str, expected_session: date) -> 
 
 
 def fetch_symbol(symbol: str, expected_session: date) -> dict:
+    """Fetch a year of daily data, then retry only the required session if Yahoo omits it."""
     frame = yf.download(
         symbol,
         period=HISTORY_PERIOD,
@@ -167,7 +168,37 @@ def fetch_symbol(symbol: str, expected_session: date) -> dict:
         threads=False,
         timeout=25,
     )
-    return analyse_symbol(frame, symbol, expected_session)
+    try:
+        return analyse_symbol(frame, symbol, expected_session)
+    except ValueError as exc:
+        # Yahoo sometimes omits the latest completed session from a long-range
+        # daily response. A date-scoped request has been observed to return it.
+        if "koersdata loopt achter" not in str(exc):
+            raise
+
+        start = expected_session.isoformat()
+        end = (expected_session + timedelta(days=1)).isoformat()
+        latest = yf.Ticker(symbol).history(
+            start=start,
+            end=end,
+            interval="1d",
+            auto_adjust=False,
+            prepost=True,
+            actions=False,
+            repair=False,
+            keepna=False,
+            timeout=25,
+            raise_errors=True,
+        )
+        if latest is None or latest.empty:
+            raise ValueError(
+                f"{exc}; gerichte aanvraag voor {expected_session} leverde geen koersdata"
+            ) from exc
+
+        combined = pd.concat([frame, latest])
+        result = analyse_symbol(combined, symbol, expected_session)
+        print(f"{symbol}: laatste sessie hersteld via gerichte Yahoo-aanvraag ({expected_session})")
+        return result
 
 
 def build_context(expected_session: date, results: dict[str, dict], errors: dict[str, str]) -> dict:

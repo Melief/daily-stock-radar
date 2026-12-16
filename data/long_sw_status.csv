@@ -1,1 +1,14 @@
 ticker,sources,sector,industry,technical_score,fundamental_status,financial_health_score,checked_at,source_url,sw_status
+ARGX,Blue Sky,Healthcare,Biotechnology,4,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
+ATEN,Blue Sky,Technology,Software - Infrastructure,4,PASS,,,,ONBEKEND
+CBOE,Blue Sky,Financial Services,Financial Data & Stock Exchanges,3,PASS,6,2026-11-21,https://simplywall.st/stocks/us/diversified-financials/bats-cboe/cboe-global-markets,PASS
+CSCO,Blue Sky,Technology,Communication Equipment,4,PASS,,,,ONBEKEND
+CVLT,VYUS holdings,Technology,Software - Application,4,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
+GCT,Blue Sky,Technology,Software - Infrastructure,4,PASS,6,2026-11-30,https://simplywall.st/stocks/us/retail/nasdaq-gct/gigacloud-technology,PASS
+HNGE,Blue Sky,Healthcare,Health Information Services,4,PASS,,,,ONBEKEND
+KNSA,Blue Sky,Healthcare,Drug Manufacturers - Specialty & Generic,5,PASS,6,2026-11-21,https://simplywall.st/stocks/us/pharmaceuticals-biotech/nasdaq-knsa/kiniksa-pharmaceuticals-international,PASS
+OC,VYUS holdings,Industrials,Building Products & Equipment,5,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
+QLYS,Blue Sky;FV Momentum Darvas,Technology,Software - Infrastructure,4,PASS,,,,ONBEKEND
+SHOP,FV Momentum Darvas,Technology,Software - Application,5,PASS,,,,ONBEKEND
+SN,Blue Sky,Consumer Cyclical,"Furnishings, Fixtures & Appliances",4,PASS,,,,ONBEKEND
+SXT,Blue Sky,Basic Materials,Specialty Chemicals,5,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN

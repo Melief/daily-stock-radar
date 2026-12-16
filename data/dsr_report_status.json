@@ -47,7 +47,7 @@
   "short_borrow_available": 0,
   "short_borrow_unknown": 0,
   "ha_long_signals": 0,
-  "ha_short_signals": 0,
+  "ha_short_signals": 5,
   "pending_components": [
     "Technische Long/Short-scores zijn niet volledig berekend.",
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",

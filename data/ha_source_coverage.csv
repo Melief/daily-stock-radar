@@ -1,43 +1,43 @@
 source,ticker,ha_row_present,ha_status
 Sector Top Tickers,,False,ON HOLD: tijdelijk uitgesloten op verzoek
-FV Momentum Darvas,QLYS,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-FV Momentum Darvas,SHOP,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-FV Momentum Darvas,SLDE,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
+FV Momentum Darvas,QLYS,True,OK
+FV Momentum Darvas,SHOP,True,OK
+FV Momentum Darvas,SLDE,True,OK
 Simpel Monsters,,False,BRONFOUT: STALE: 2 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.
 Follow Thrue,,False,BRONFOUT: STALE: 3 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.
-VYUS holdings,ACN,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,ADBE,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,CRM,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,CTSH,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,CVLT,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,DELL,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,DOCU,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,EPAM,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,FICO,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,GDDY,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,GEN,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,HPQ,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,HUBS,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,INTU,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,IT,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,OC,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,ROP,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,SANM,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,SNDK,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,TEAM,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,TRMB,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,TYL,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,WDAY,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,ZBRA,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-VYUS holdings,ZM,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Blue Sky,ARGX,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Blue Sky,ATEN,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Blue Sky,CBOE,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Blue Sky,CSCO,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Blue Sky,GCT,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Blue Sky,HNGE,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Blue Sky,KNSA,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Blue Sky,QLYS,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Blue Sky,SLDE,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Blue Sky,SN,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Blue Sky,SXT,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
+VYUS holdings,ACN,True,OK
+VYUS holdings,ADBE,True,OK
+VYUS holdings,CRM,True,OK
+VYUS holdings,CTSH,True,OK
+VYUS holdings,CVLT,True,OK
+VYUS holdings,DELL,True,OK
+VYUS holdings,DOCU,True,OK
+VYUS holdings,EPAM,True,OK
+VYUS holdings,FICO,True,OK
+VYUS holdings,GDDY,True,OK
+VYUS holdings,GEN,True,OK
+VYUS holdings,HPQ,True,OK
+VYUS holdings,HUBS,True,OK
+VYUS holdings,INTU,True,OK
+VYUS holdings,IT,True,OK
+VYUS holdings,OC,True,OK
+VYUS holdings,ROP,True,OK
+VYUS holdings,SANM,True,OK
+VYUS holdings,SNDK,True,OK
+VYUS holdings,TEAM,True,OK
+VYUS holdings,TRMB,True,OK
+VYUS holdings,TYL,True,OK
+VYUS holdings,WDAY,True,OK
+VYUS holdings,ZBRA,True,OK
+VYUS holdings,ZM,True,OK
+Blue Sky,ARGX,True,OK
+Blue Sky,ATEN,True,OK
+Blue Sky,CBOE,True,OK
+Blue Sky,CSCO,True,OK
+Blue Sky,GCT,True,OK
+Blue Sky,HNGE,True,OK
+Blue Sky,KNSA,True,OK
+Blue Sky,QLYS,True,OK
+Blue Sky,SLDE,True,OK
+Blue Sky,SN,True,OK
+Blue Sky,SXT,True,OK

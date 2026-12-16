@@ -16,11 +16,11 @@
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
 | Sector Top Tickers | ON_HOLD | 0 | ONBEKEND | ONBEKEND | ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd. |
-| FV Momentum Darvas | CURRENT | 3 | 2026-12-16T07:12:29+00:00 | 4.3 | Finviz fetch step |
-| Simpel Monsters | STALE | 0 | 2026-12-12T10:27:35+00:00 | 97.0 | 2 gevalideerde TradingView-tickers opgehaald. / Laatste succesvolle refresh ouder dan 96 uur. |
-| Follow Thrue | STALE | 0 | 2026-12-12T10:27:54+00:00 | 97.0 | 3 gevalideerde TradingView-tickers opgehaald. / Laatste succesvolle refresh ouder dan 96 uur. |
-| VYUS holdings | CURRENT | 25 | 2026-12-15T22:10:37+00:00 | 13.3 | 25 gevalideerde VYUS-tickers opgehaald. |
-| Blue Sky | CURRENT | 11 | 2026-12-16T07:12:29+00:00 | 4.3 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 3 | 2026-12-16T07:12:29+00:00 | 5.2 | Finviz fetch step |
+| Simpel Monsters | STALE | 0 | 2026-12-12T10:27:35+00:00 | 98.0 | 2 gevalideerde TradingView-tickers opgehaald. / Laatste succesvolle refresh ouder dan 96 uur. |
+| Follow Thrue | STALE | 0 | 2026-12-12T10:27:54+00:00 | 98.0 | 3 gevalideerde TradingView-tickers opgehaald. / Laatste succesvolle refresh ouder dan 96 uur. |
+| VYUS holdings | CURRENT | 25 | 2026-12-15T22:10:37+00:00 | 14.3 | 25 gevalideerde VYUS-tickers opgehaald. |
+| Blue Sky | CURRENT | 11 | 2026-12-16T07:12:29+00:00 | 5.2 | Blue Sky fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **0**. Fundamenteel PASS: **0**; FAIL: **0**; onbekend: **0**; data: **CURRENT**. SW PASS: **0**; SW uitgesloten: **0**; onbekend: **0**. Goedgekeurd voor verdere Long-beoordeling: **0**. Externe financiële gegevens zijn aanvullend; ONBEKEND blijft ONBEKEND en geeft geen Long-goedkeuring.
@@ -34,8 +34,14 @@ _Geen kandidaten._
 De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.
 Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **0**.
 _Geen kandidaten._
-Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en SMA50): **0**.
-_Geen kandidaten._
+Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en SMA50): **5**.
+| Ticker | Sector | Industry | Close | Afstand HA High % | Pivotleeftijd (dagen) | RVOL 5/21 |
+| --- | --- | --- | --- | --- | --- | --- |
+| CTSH | Technology | Information Technology Services | 59.21 | 4.5 | 7 | 0.959 |
+| ACN | Technology | Information Technology Services | 227.78 | 4.6 | 7 | 0.982 |
+| DOCU | Technology | Software - Application | 79.08 | 4.7 | 7 | 0.795 |
+| HPQ | Technology | Computer Hardware | 27.34 | 4.8 | 7 | 0.826 |
+| ROP | Technology | Software - Application | 446.61 | 4.9 | 6 | 0.928 |
 
 ## 6. Nieuws-/eventsignalen
 Historische koers-/pivotcontrole: **FULL**; historie/pivot UNKNOWN: 0; risk UNKNOWN: 0; news UNKNOWN: 0; review vereist: ONBEKEND.

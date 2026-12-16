@@ -2,15 +2,15 @@
   "status": "PARTIAL",
   "ha_pipeline_status": "PARTIAL",
   "source_status": "PARTIAL",
-  "analysis_status": "PARTIAL",
+  "analysis_status": "FULL",
   "pending_components": [
     "Technische Long/Short-scores zijn niet volledig berekend.",
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
     "Entry, EMA8-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
   ],
-  "generated_at": "2026-12-16T11:29:58+00:00",
+  "generated_at": "2026-12-16T12:26:56+00:00",
   "unique_tickers": 37,
-  "unknown_market_data_tickers": 37,
+  "unknown_market_data_tickers": 0,
   "source_count": 6,
   "source_errors": {
     "Simpel Monsters": "STALE: 2 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.",

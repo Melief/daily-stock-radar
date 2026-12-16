@@ -6,8 +6,8 @@
   "qqq_minus_spx_momentum_21d_pct": null,
   "market_regime": "ONBEKEND",
   "errors": {
-    "SPX": "koersdata loopt achter: verwacht 2026-12-15, ontvangen 2026-12-14",
-    "QQQ": "koersdata loopt achter: verwacht 2026-12-15, ontvangen 2026-12-14"
+    "SPX": "Tz-aware datetime.datetime cannot be converted to datetime64 unless utc=True, at position 251",
+    "QQQ": "Tz-aware datetime.datetime cannot be converted to datetime64 unless utc=True, at position 251"
   },
   "limitations": [
     "Steun en weerstand zijn afgeleid van bevestigde vijf-sessie swing-pivots; het zijn referentieniveaus, geen automatische entrysignalen.",

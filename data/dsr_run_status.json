@@ -11,9 +11,9 @@
     "News and event checks",
     "Consolidated daily Long/Short report"
   ],
-  "generated_at": "2026-12-16T11:08:21+00:00",
-  "unique_tickers": 38,
-  "unknown_market_data_tickers": 38,
+  "generated_at": "2026-12-16T11:17:53+00:00",
+  "unique_tickers": 37,
+  "unknown_market_data_tickers": 37,
   "source_count": 6,
   "source_errors": {
     "Simpel Monsters": "STALE: 2 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.",

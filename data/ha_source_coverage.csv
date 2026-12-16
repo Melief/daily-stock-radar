@@ -1,5 +1,8 @@
 source,ticker,ha_row_present,ha_status
 Sector Top Tickers,,False,ON HOLD: tijdelijk uitgesloten op verzoek
+FV Momentum Darvas,QLYS,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
+FV Momentum Darvas,SHOP,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
+FV Momentum Darvas,SLDE,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
 Simpel Monsters,,False,BRONFOUT: STALE: 2 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.
 Follow Thrue,,False,BRONFOUT: STALE: 3 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.
 VYUS holdings,ACN,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
@@ -27,7 +30,6 @@ VYUS holdings,TYL,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeron
 VYUS holdings,WDAY,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
 VYUS holdings,ZBRA,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
 VYUS holdings,ZM,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Blue Sky,ANF,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
 Blue Sky,ARGX,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
 Blue Sky,ATEN,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
 Blue Sky,CBOE,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
@@ -35,8 +37,7 @@ Blue Sky,CSCO,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde N
 Blue Sky,GCT,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
 Blue Sky,HNGE,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
 Blue Sky,KNSA,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Blue Sky,LH,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
 Blue Sky,QLYS,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
 Blue Sky,SLDE,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
+Blue Sky,SN,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
 Blue Sky,SXT,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Blue Sky,TPC,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"

@@ -4,14 +4,11 @@
   "source_status": "PARTIAL",
   "analysis_status": "PARTIAL",
   "pending_components": [
-    "SPX/QQQ market context",
-    "Long technical and fundamental selection",
-    "Simply Wall St Financial Health verification for Long",
-    "Short technical selection and borrow/locate risk checks",
-    "News and event checks",
-    "Consolidated daily Long/Short report"
+    "Technische Long/Short-scores zijn niet volledig berekend.",
+    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
+    "Entry, EMA8-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
   ],
-  "generated_at": "2026-12-16T11:17:53+00:00",
+  "generated_at": "2026-12-16T11:29:58+00:00",
   "unique_tickers": 37,
   "unknown_market_data_tickers": 37,
   "source_count": 6,
@@ -25,6 +22,44 @@
     "Follow Thrue": "STALE: 3 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur."
   },
   "missing_ha_rows": 0,
-  "market_context_status": "PARTIAL",
-  "market_context_data_status": "PARTIAL"
+  "market_context_status": "FULL",
+  "market_context_data_status": "FULL",
+  "report_status": "PARTIAL",
+  "component_status": {
+    "technical_scores": "PARTIAL",
+    "long_fundamentals": "FULL",
+    "sw_financial_health": "FULL",
+    "short_borrow": "FULL",
+    "candidate_risk_news": "FULL",
+    "entry_risk": "PARTIAL"
+  },
+  "quality_scores": {
+    "core_quality": {
+      "score": 45.8,
+      "band": "ONVOLDOENDE BASIS",
+      "components": [
+        {
+          "name": "Marktcontext",
+          "weight": 20,
+          "coverage_pct": 100.0
+        },
+        {
+          "name": "Technische analyse",
+          "weight": 25,
+          "coverage_pct": 0.0
+        },
+        {
+          "name": "Bronintegriteit",
+          "weight": 15,
+          "coverage_pct": 50.0
+        }
+      ]
+    },
+    "data_coverage": {
+      "score": null,
+      "band": "ONBEKEND",
+      "components": []
+    }
+  },
+  "non_blocking_components": []
 }

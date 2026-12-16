@@ -1,7 +1,7 @@
 source,source_id,status,last_attempt_at,last_success_at,age_hours,included,ticker_count,detail
 Sector Top Tickers,sector_top_tickers,ON_HOLD,,,,False,0,ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd.
-FV Momentum Darvas,fv_momentum_darvas,CURRENT,2026-12-16T07:12:29+00:00,2026-12-16T07:12:29+00:00,4.1,True,3,Finviz fetch step
-Simpel Monsters,simpel_monsters,STALE,2026-12-12T10:27:35+00:00,2026-12-12T10:27:35+00:00,96.8,False,0,2 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.
-Follow Thrue,follow_thrue,STALE,2026-12-12T10:27:54+00:00,2026-12-12T10:27:54+00:00,96.8,False,0,3 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.
-VYUS holdings,vyus_holdings,CURRENT,2026-12-15T22:10:37+00:00,2026-12-15T22:10:37+00:00,13.1,True,25,25 gevalideerde VYUS-tickers opgehaald.
-Blue Sky,blue_sky,CURRENT,2026-12-16T07:12:29+00:00,2026-12-16T07:12:29+00:00,4.1,True,11,Blue Sky fetch step
+FV Momentum Darvas,fv_momentum_darvas,CURRENT,2026-12-16T07:12:29+00:00,2026-12-16T07:12:29+00:00,4.3,True,3,Finviz fetch step
+Simpel Monsters,simpel_monsters,STALE,2026-12-12T10:27:35+00:00,2026-12-12T10:27:35+00:00,97.0,False,0,2 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.
+Follow Thrue,follow_thrue,STALE,2026-12-12T10:27:54+00:00,2026-12-12T10:27:54+00:00,97.0,False,0,3 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.
+VYUS holdings,vyus_holdings,CURRENT,2026-12-15T22:10:37+00:00,2026-12-15T22:10:37+00:00,13.3,True,25,25 gevalideerde VYUS-tickers opgehaald.
+Blue Sky,blue_sky,CURRENT,2026-12-16T07:12:29+00:00,2026-12-16T07:12:29+00:00,4.3,True,11,Blue Sky fetch step

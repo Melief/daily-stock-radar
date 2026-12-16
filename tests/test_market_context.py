@@ -102,6 +102,37 @@ class MarketContextTests(unittest.TestCase):
             mc.fetch_symbol("^GSPC", date(2026, 11, 20))
         self.assertFalse(download.call_args.kwargs["auto_adjust"])
 
+    def test_fetch_symbol_retries_only_the_missing_latest_session(self):
+        expected = date(2026, 11, 20)
+        stale = self.frame(end=date(2026, 11, 19))
+        latest = self.frame(end=expected).tail(1)
+        ticker = patch.object(mc.yf, "Ticker").start()
+        self.addCleanup(patch.stopall)
+        ticker.return_value.history.return_value = latest
+
+        with patch.object(mc.yf, "download", return_value=stale):
+            result = mc.fetch_symbol("^GSPC", expected)
+
+        self.assertEqual(result["date"], expected.isoformat())
+        ticker.assert_called_once_with("^GSPC")
+        history_kwargs = ticker.return_value.history.call_args.kwargs
+        self.assertEqual(history_kwargs["start"], expected.isoformat())
+        self.assertEqual(history_kwargs["end"], (expected + pd.Timedelta(days=1)).isoformat())
+        self.assertEqual(history_kwargs["interval"], "1d")
+        self.assertFalse(history_kwargs["prepost"])
+        self.assertFalse(history_kwargs["auto_adjust"])
+
+    def test_fetch_symbol_keeps_stale_data_rejected_when_targeted_retry_fails(self):
+        expected = date(2026, 11, 20)
+        stale = self.frame(end=date(2026, 11, 19))
+        ticker = patch.object(mc.yf, "Ticker").start()
+        self.addCleanup(patch.stopall)
+        ticker.return_value.history.return_value = self.frame(end=date(2026, 11, 19)).tail(1)
+
+        with patch.object(mc.yf, "download", return_value=stale):
+            with self.assertRaisesRegex(ValueError, "koersdata loopt achter"):
+                mc.fetch_symbol("^GSPC", expected)
+
     def test_json_output_has_real_newline_and_preserves_dsr_status(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

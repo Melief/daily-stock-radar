@@ -11,13 +11,18 @@
     "News and event checks",
     "Consolidated daily Long/Short report"
   ],
-  "generated_at": "2026-12-16T06:54:57+00:00",
-  "unique_tickers": 43,
-  "unknown_market_data_tickers": 43,
+  "generated_at": "2026-12-16T11:08:21+00:00",
+  "unique_tickers": 38,
+  "unknown_market_data_tickers": 38,
   "source_count": 6,
-  "source_errors": {},
+  "source_errors": {
+    "Simpel Monsters": "STALE: 2 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.",
+    "Follow Thrue": "STALE: 3 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur."
+  },
   "source_warnings": {
-    "Sector Top Tickers": "ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd."
+    "Sector Top Tickers": "ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd.",
+    "Simpel Monsters": "STALE: 2 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.",
+    "Follow Thrue": "STALE: 3 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur."
   },
   "missing_ha_rows": 0,
   "market_context_status": "PARTIAL",

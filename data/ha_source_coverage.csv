@@ -1,10 +1,7 @@
 source,ticker,ha_row_present,ha_status
 Sector Top Tickers,,False,ON HOLD: tijdelijk uitgesloten op verzoek
-Simpel Monsters,CDNA,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Simpel Monsters,FIGS,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Follow Thrue,DRH,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Follow Thrue,MGNI,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
-Follow Thrue,SPOT,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
+Simpel Monsters,,False,BRONFOUT: STALE: 2 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.
+Follow Thrue,,False,BRONFOUT: STALE: 3 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.
 VYUS holdings,ACN,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
 VYUS holdings,ADBE,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"
 VYUS holdings,CRM,True,"ONBEKEND: dagdata niet bijgewerkt tot de laatste afgeronde NYSE-sessie: verwacht 2026-12-15, ontvangen 2026-12-14"

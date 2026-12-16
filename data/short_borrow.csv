@@ -1,14 +1,12 @@
 ticker,available_shares,fee_rate_pct,rebate_rate_pct,feed_timestamp,status,detail
-ACN,3100000,0.2782,3.8518,2026-12-16T08:38:19-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-ADBE,6900000,1.7471,2.3829,2026-12-16T08:38:19-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-CRM,6300000,0.4135,3.7165,2026-12-16T08:38:19-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-DELL,4000000,0.4205,3.7095,2026-12-16T08:38:19-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-FICO,300000,0.25,3.88,2026-12-16T08:38:19-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-GDDY,2200000,0.25,3.88,2026-12-16T08:38:19-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-HUBS,1100000,0.4081,3.7219,2026-12-16T08:38:19-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-INTU,4000000,0.25,3.88,2026-12-16T08:38:19-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-IT,900000,0.2787,3.8513,2026-12-16T08:38:19-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-SNDK,0,,,2026-12-16T08:38:19-05:00,NOT_AVAILABLE,Geen inventarisrecord in de actuele IBKR-feed.
-TEAM,5100000,0.4081,3.7219,2026-12-16T08:38:19-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-WDAY,1700000,0.25,3.88,2026-12-16T08:38:19-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
-ZM,8800000,0.25,3.88,2026-12-16T08:38:19-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+ACN,2800000,0.2782,3.8518,2026-12-16T17:00:37-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+ADBE,6900000,0.2782,3.8518,2026-12-16T17:00:37-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+CRM,6100000,0.413,3.717,2026-12-16T17:00:37-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+CTSH,4600000,0.2692,3.8608,2026-12-16T17:00:37-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+FICO,300000,0.4081,3.7219,2026-12-16T17:00:37-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+GDDY,2100000,0.2653,3.8647,2026-12-16T17:00:37-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+HUBS,1100000,0.4081,3.7219,2026-12-16T17:00:37-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+INTU,4000000,0.25,3.88,2026-12-16T17:00:37-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+IT,900000,0.2782,3.8518,2026-12-16T17:00:37-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+TEAM,5200000,0.4081,3.7219,2026-12-16T17:00:37-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.
+WDAY,1600000,0.4081,3.7219,2026-12-16T17:00:37-05:00,AVAILABLE,Indicatieve IBKR-inventaris; geen garantie op persoonlijke locate.

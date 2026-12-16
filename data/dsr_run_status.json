@@ -2,82 +2,24 @@
   "status": "PARTIAL",
   "ha_pipeline_status": "PARTIAL",
   "source_status": "PARTIAL",
-  "analysis_status": "FULL",
+  "analysis_status": "PARTIAL",
   "pending_components": [
-    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
-    "Entry, EMA8-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
+    "SPX/QQQ market context",
+    "Long technical and fundamental selection",
+    "Simply Wall St Financial Health verification for Long",
+    "Short technical selection and borrow/locate risk checks",
+    "News and event checks",
+    "Consolidated daily Long/Short report"
   ],
-  "generated_at": "2026-12-15T22:23:52+00:00",
+  "generated_at": "2026-12-16T06:54:57+00:00",
   "unique_tickers": 43,
-  "unknown_market_data_tickers": 0,
+  "unknown_market_data_tickers": 43,
   "source_count": 6,
   "source_errors": {},
   "source_warnings": {
     "Sector Top Tickers": "ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd."
   },
   "missing_ha_rows": 0,
-  "market_context_status": "FULL",
-  "market_context_data_status": "FULL",
-  "report_status": "PARTIAL",
-  "component_status": {
-    "technical_scores": "FULL",
-    "long_fundamentals": "FULL",
-    "sw_financial_health": "PARTIAL",
-    "short_borrow": "FULL",
-    "candidate_risk_news": "FULL",
-    "entry_risk": "PARTIAL"
-  },
-  "quality_scores": {
-    "core_quality": {
-      "score": 95.8,
-      "band": "ZEER GOED BRUIKBAAR",
-      "components": [
-        {
-          "name": "Marktcontext",
-          "weight": 20,
-          "coverage_pct": 100.0
-        },
-        {
-          "name": "Technische analyse",
-          "weight": 25,
-          "coverage_pct": 100.0
-        },
-        {
-          "name": "Bronintegriteit",
-          "weight": 15,
-          "coverage_pct": 83.33333333333334
-        }
-      ]
-    },
-    "data_coverage": {
-      "score": 77.6,
-      "band": "GOED BRUIKBAAR",
-      "components": [
-        {
-          "name": "Long fundamentals",
-          "weight": 10,
-          "coverage_pct": 100.0
-        },
-        {
-          "name": "Long Simply Wall St",
-          "weight": 10,
-          "coverage_pct": 40.0
-        },
-        {
-          "name": "Short borrow",
-          "weight": 10,
-          "coverage_pct": 100.0
-        },
-        {
-          "name": "Risico- en nieuwsdata",
-          "weight": 10,
-          "coverage_pct": 70.6
-        }
-      ]
-    }
-  },
-  "non_blocking_components": [
-    "Simply Wall St: status=PARTIAL, PASS=4, excluded=0, UNKNOWN=6.",
-    "News/event review en risicoverrijking: risk UNKNOWN=10, news UNKNOWN=0, REVIEW=4; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
-  ]
+  "market_context_status": "PARTIAL",
+  "market_context_data_status": "PARTIAL"
 }

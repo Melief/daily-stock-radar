@@ -1,11 +1,29 @@
 source,ticker,ha_row_present,ha_status
 Sector Top Tickers,,False,ON HOLD: tijdelijk uitgesloten op verzoek
+FV Momentum Darvas,A,True,OK
+FV Momentum Darvas,ANF,True,OK
+FV Momentum Darvas,AVPT,True,OK
 FV Momentum Darvas,CTAS,True,OK
+FV Momentum Darvas,DGX,True,OK
+FV Momentum Darvas,ETON,True,OK
+FV Momentum Darvas,EXEL,True,OK
+FV Momentum Darvas,IBN,True,OK
+FV Momentum Darvas,LH,True,OK
 FV Momentum Darvas,NDAQ,True,OK
+FV Momentum Darvas,PLTR,True,OK
+FV Momentum Darvas,PTGX,True,OK
 FV Momentum Darvas,SHOP,True,OK
+FV Momentum Darvas,SLDE,True,OK
+FV Momentum Darvas,TMO,True,OK
 Simpel Monsters,281820,True,ONBEKEND: geen dagkoersen ontvangen
 Simpel Monsters,CDNA,True,OK
-Simpel Monsters,DTL,True,ONBEKEND: geen dagkoersen ontvangen
+Simpel Monsters,FIGS,True,OK
+Follow Thrue,008930,True,ONBEKEND: geen dagkoersen ontvangen
+Follow Thrue,ANF,True,OK
+Follow Thrue,AVPT,True,OK
+Follow Thrue,FIGS,True,OK
+Follow Thrue,MGNI,True,OK
+Follow Thrue,P,True,OK
 Follow Thrue,SHOP,True,OK
 Blue Sky,A,True,OK
 Blue Sky,ANF,True,OK
@@ -18,7 +36,6 @@ Blue Sky,ETON,True,OK
 Blue Sky,EXEL,True,OK
 Blue Sky,FFIV,True,OK
 Blue Sky,FTNT,True,OK
-Blue Sky,GCT,True,OK
 Blue Sky,ITT,True,OK
 Blue Sky,KNSA,True,OK
 Blue Sky,LH,True,OK
@@ -26,4 +43,3 @@ Blue Sky,PTGX,True,OK
 Blue Sky,SLDE,True,OK
 Blue Sky,SN,True,OK
 Blue Sky,SXT,True,OK
-Blue Sky,TPC,True,OK

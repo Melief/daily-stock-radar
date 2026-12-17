@@ -269,6 +269,36 @@ class CandidateRiskNewsTests(unittest.TestCase):
         self.assertEqual(status["history_pivot_unknown"], 1)
 
 
+    def test_long_candidates_use_fundamentals_without_any_sw_file_or_status(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            technical = root / "technical_scores.csv"
+            fundamentals = root / "long_fundamentals.csv"
+            technical.write_text(
+                "ticker,score_status,short_score,sma20,sma50,score_date,sector,industry\\n"
+                "SHORT,OK,3,90,100,2026-11-20,Technology,Software\\n",
+                encoding="utf-8",
+            )
+            fundamentals.write_text(
+                "ticker,sector,industry,technical_score,score_date,fundamental_status\\n"
+                "LONG_PASS,Technology,Software,4,2026-11-20,PASS\\n"
+                "LONG_FAIL,Technology,Software,4,2026-11-20,FAIL\\n"
+                "LONG_UNKNOWN,Technology,Software,4,2026-11-20,UNKNOWN\\n",
+                encoding="utf-8",
+            )
+            missing_borrow = root / "short_borrow.csv"
+            missing_sw = root / "long_sw_status.csv"
+            with patch.object(rn, "TECHNICAL", technical), \\
+                 patch.object(rn, "FUNDAMENTALS", fundamentals), \\
+                 patch.object(rn, "BORROW", missing_borrow):
+                candidates = rn.load_candidates()
+            longs = [row for row in candidates if row["candidate_type"] == "LONG"]
+            shorts = [row for row in candidates if row["candidate_type"] == "SHORT"]
+            self.assertEqual([row["ticker"] for row in longs], ["LONG_PASS"])
+            self.assertEqual(longs[0]["score_date"], "2026-11-20")
+            self.assertEqual([row["ticker"] for row in shorts], ["SHORT"])
+            self.assertFalse(missing_sw.exists())
+
     def test_short_score_three_is_checked_even_without_borrow_file(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

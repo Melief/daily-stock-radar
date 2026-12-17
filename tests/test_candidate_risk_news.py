@@ -303,15 +303,18 @@ class CandidateRiskNewsTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             technical = root / "technical_scores.csv"
-            long_sw = root / "long_sw_status.csv"
+            fundamentals = root / "long_fundamentals.csv"
             technical.write_text(
-                "ticker,score_status,short_score,sma20,sma50,score_date,sector,industry\n"
-                "ABC,OK,3,90,100,2026-11-20,Technology,Software\n",
+                "ticker,score_status,short_score,sma20,sma50,score_date,sector,industry\\n"
+                "ABC,OK,3,90,100,2026-11-20,Technology,Software\\n",
                 encoding="utf-8",
             )
-            long_sw.write_text("ticker,fundamental_status,sw_status\n", encoding="utf-8")
+            fundamentals.write_text(
+                "ticker,sector,industry,technical_score,score_date,fundamental_status\\n",
+                encoding="utf-8",
+            )
             missing_borrow = root / "short_borrow.csv"
-            with patch.object(rn, "TECHNICAL", technical), patch.object(rn, "LONG_SW", long_sw), patch.object(rn, "BORROW", missing_borrow):
+            with patch.object(rn, "TECHNICAL", technical), patch.object(rn, "FUNDAMENTALS", fundamentals), patch.object(rn, "BORROW", missing_borrow):
                 candidates = rn.load_candidates()
             self.assertEqual(len(candidates), 1)
             self.assertEqual(candidates[0]["ticker"], "ABC")

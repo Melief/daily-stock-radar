@@ -95,9 +95,8 @@ Gebruik voor HA-condities uitsluitend Heikin-Ashi-OHLC; gebruik gewone slotkoers
 - Toon in de HA-lijst uitsluitend signalen die aan alle voorwaarden voldoen.
 - Sorteer UP- en DOWN-signalen afzonderlijk oplopend op afstand tot HA Low/HA High volgens de bestaande afgesproken afstandsmaatstaf. Toon afstand op één decimaal en signaalleeftijd.
 - Maak HA UP/DOWN en HA Low=Open/HA High=Open expliciet zichtbaar. Verwar gewone candles niet met HA-candles.
-- HA Long krijgt binnen de Long-rapportage de hoogste prioriteit en wordt vóór de overige Long-kandidaten getoond.
-- Volume en RVOL spelen bij HA Long geen rol in selectie, score, rangschikking of uitsluiting. Een teruglopend volume tijdens consolidatie is geen negatief signaal en mag de HA-beoordeling niet verlagen; het kan passen bij opdrogende verkoopdruk.
-- De bestaande HA-voorwaarden, afstands- en leeftijdscriteria en verplichte fundamentele/SW-controles blijven ongewijzigd. De algemene technische volumescore voor overige Long- en Short-kandidaten blijft eveneens ongewijzigd.
+- De HA UP/DOWN-signaallijsten blijven een afzonderlijke technische observatie en bepalen niet langer de Long-selectie.
+- Volume en RVOL spelen bij de afzonderlijke HA-signaallijsten geen rol in selectie, score, rangschikking of uitsluiting. De algemene technische volumescore voor Long- en Short-kandidaten blijft ongewijzigd.
 - Een HA-signaal alleen is geen koop- of shortadvies.
 
 ## 5. Long-selectie — verplicht
@@ -120,6 +119,16 @@ Algemene screeningsrichtlijnen:
 Ontbrekende fundamentele gegevens worden niet als geslaagd beschouwd. Maak zichtbaar welke criteria daadwerkelijk zijn gecontroleerd.
 
 De automatische eerste controle gebruikt Yahoo Finance quoteSummary-velden: marketCap, averageVolume, operatingMargins, returnOnEquity, revenueGrowth en debtToEquity. Yahoo's debtToEquity wordt als percentage ontvangen en door 100 gedeeld om de afgesproken ratio (<1) te toetsen. Voor financiële instellingen wordt debt/equity als NVT vastgelegd in plaats van als een onbetrouwbare uitsluitingsgrond. Ontbrekende velden blijven ONBEKEND. Een biotech-industry wordt gemarkeerd voor afzonderlijke klinische-/nieuwscontrole, niet automatisch uitgesloten.
+
+### Aanvullende verplichte Long-entryvoorwaarden
+
+Een Long-kandidaat moet gelijktijdig aan alle onderstaande voorwaarden voldoen op basis van de laatst voltooide reguliere sessie en gewone OHLC-candles:
+- De hoogste High uit de volledige beschikbare koershistorie (ATH) is ten minste eenmaal bereikt in de laatste 21 voltooide handelsdagen.
+- Close > Open (up day).
+- Open = Low.
+- De bestaande technische gate blijft verplicht: technische score minimaal 3/5, slotkoers boven SMA20 én SMA50.
+- De bestaande fundamentele PASS- en SW PASS-controles blijven verplicht. De EMA8-entryregel blijft behouden: koers boven EMA8 en minder dan 5% erboven. EMA8- en EMA21-afstand worden afzonderlijk getoond als (Close / EMA) - 1.
+- Ontbrekende koersgegevens of onbekende voorwaarden leveren geen goedgekeurde Long op. De Short-selectie en Short-regels blijven ongewijzigd.
 
 ### Simply Wall St. (SW) — harde verplichte stap
 

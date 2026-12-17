@@ -190,6 +190,18 @@ def retrieve_screener(context, label, url):
             visible_text = f"body niet leesbaar: {exc}"
         print(f"TradingView page summary {label}: title={page.title()!r}; "
               f"url={urllib.parse.urlsplit(page.url).path}; body={visible_text[:1400]!r}")
+        # Temporary read-only diagnostics: compare the visible screener grid with the API payload.
+        for selector in ('[role="row"]', 'table tr'):
+            try:
+                row_locator = page.locator(selector)
+                row_count = row_locator.count()
+                row_texts = row_locator.all_inner_texts() if row_count else []
+                print(
+                    f"TradingView visible rows {label}: "
+                    f"{json.dumps({'selector': selector, 'count': row_count, 'rows': [text[:300] for text in row_texts[:50]]}, ensure_ascii=False)}"
+                )
+            except Exception as exc:
+                print(f"TradingView visible rows diagnostic failed {label} ({selector}): {str(exc)[:180]}")
         ensure_results_visible(label, visible_text, has_results=has_screener_results(captured))
         if not captured:
             try:

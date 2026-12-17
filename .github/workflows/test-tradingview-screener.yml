@@ -8,6 +8,10 @@ on:
       - ".github/workflows/test-tradingview-screener.yml"
       - "scripts/update_tradingview_screeners.py"
       - "tv_screener_urls.txt"
+  schedule:
+    # 21:45 Amsterdam; two UTC times with local-time check for summer/winter time.
+    - cron: '45 19 * * 1-5'
+    - cron: '45 20 * * 1-5'
 
 permissions:
   contents: write

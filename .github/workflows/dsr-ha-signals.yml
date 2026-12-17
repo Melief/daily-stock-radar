@@ -280,7 +280,6 @@ jobs:
           optional_failed=false
           for item in \
             "Long fundamentals:$LONG_FUNDAMENTALS_OUTCOME" \
-            "Simply Wall St:$SW_HEALTH_OUTCOME" \
             "Short borrow:$SHORT_BORROW_OUTCOME" \
             "News and candidate risk:$CANDIDATE_RISK_OUTCOME"; do
             name="${item%%:*}"

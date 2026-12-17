@@ -49,7 +49,7 @@ def load_source_config():
     names = {entry.get("name") for entry in entries}
     if len(entries) != 5 or names != EXPECTED_SOURCES:
         raise ValueError(
-            "DSR-bronconfiguratie moet exact de zes afgesproken bronnen bevatten; "
+            "DSR-bronconfiguratie moet exact de vijf afgesproken bronnen bevatten; "
             f"gevonden: {sorted(str(name) for name in names)}"
         )
     sources = []

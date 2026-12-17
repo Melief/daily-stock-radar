@@ -1,8 +1,14 @@
 source,ticker,ha_row_present,ha_status
 Sector Top Tickers,,False,ON HOLD: tijdelijk uitgesloten op verzoek
-FV Momentum Darvas,QLYS,True,OK
+FV Momentum Darvas,A,True,OK
+FV Momentum Darvas,AVPT,True,OK
+FV Momentum Darvas,DGX,True,OK
+FV Momentum Darvas,FOX,True,OK
+FV Momentum Darvas,HNGE,True,OK
+FV Momentum Darvas,LH,True,OK
 FV Momentum Darvas,SHOP,True,OK
 FV Momentum Darvas,SLDE,True,OK
+FV Momentum Darvas,TMO,True,OK
 Simpel Monsters,,False,BRONFOUT: STALE: 2 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.
 Follow Thrue,,False,BRONFOUT: STALE: 3 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.
 VYUS holdings,ACN,True,OK
@@ -30,14 +36,20 @@ VYUS holdings,TYL,True,OK
 VYUS holdings,WDAY,True,OK
 VYUS holdings,ZBRA,True,OK
 VYUS holdings,ZM,True,OK
+Blue Sky,A,True,OK
+Blue Sky,ANET,True,OK
+Blue Sky,ANF,True,OK
 Blue Sky,ARGX,True,OK
 Blue Sky,ATEN,True,OK
-Blue Sky,CBOE,True,OK
+Blue Sky,AVPT,True,OK
 Blue Sky,CSCO,True,OK
+Blue Sky,DGX,True,OK
+Blue Sky,FFIV,True,OK
 Blue Sky,GCT,True,OK
 Blue Sky,HNGE,True,OK
 Blue Sky,KNSA,True,OK
-Blue Sky,QLYS,True,OK
+Blue Sky,LH,True,OK
 Blue Sky,SLDE,True,OK
 Blue Sky,SN,True,OK
 Blue Sky,SXT,True,OK
+Blue Sky,TPC,True,OK

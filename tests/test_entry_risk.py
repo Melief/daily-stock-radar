@@ -186,7 +186,7 @@ class EntryRiskTests(unittest.TestCase):
                 "PASS,UP,True,True\nAT5,UP,True,True\nBELOW,UP,True,True\n"
                 "ROUND5,UP,True,True\nHAFAIL,DOWN,False,False\n", encoding="utf-8")
             risk_news.write_text(
-                "ticker,candidate_type,long_ath_within_21_sessions,long_up_day,long_open_equals_low\n"
+                "ticker,candidate_type,long_up_day,long_open_equals_low\n"
                 "PASS,LONG,True,True,True\nAT5,LONG,True,True,True\n"
                 "BELOW,LONG,True,True,True\nROUND5,LONG,True,True,True\n"
                 "HAFAIL,LONG,True,False,True\n", encoding="utf-8")

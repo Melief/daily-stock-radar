@@ -212,6 +212,8 @@ def build_rows() -> list[dict]:
         borrow_row = borrow_map.get(ticker, {})
         ha_row = ha_map.get(ticker, {})
         news_row = news_map.get((ticker, side), {})
+        ha_equal = ha_row.get("ha_open_equals_low", "")
+        ha_positive = ha_row.get("ha_strong_signal", "")
         # The agreed DSR stop is the regular-session EMA8, mirrored by
         # calculate_entry_risk for LONG and SHORT. HA stop levels remain
         # available as separate signal data but are not used for position risk.

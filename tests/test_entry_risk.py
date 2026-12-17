@@ -186,10 +186,10 @@ class EntryRiskTests(unittest.TestCase):
                 "PASS,UP,True,True\nAT5,UP,True,True\nBELOW,UP,True,True\n"
                 "ROUND5,UP,True,True\nHAFAIL,DOWN,False,False\n", encoding="utf-8")
             risk_news.write_text(
-                "ticker,candidate_type,long_ath_within_21_sessions,long_up_day,long_open_equals_low\\n"
-                "PASS,LONG,True,True,True\\nAT5,LONG,True,True,True\\n"
-                "BELOW,LONG,True,True,True\\nROUND5,LONG,True,True,True\\n"
-                "HAFAIL,LONG,True,False,True\\n", encoding="utf-8")
+                "ticker,candidate_type,long_ath_within_21_sessions,long_up_day,long_open_equals_low\n"
+                "PASS,LONG,True,True,True\nAT5,LONG,True,True,True\n"
+                "BELOW,LONG,True,True,True\nROUND5,LONG,True,True,True\n"
+                "HAFAIL,LONG,True,False,True\n", encoding="utf-8")
             with patch.object(er, "TECHNICAL", technical), patch.object(er, "LONG_SW", long_sw), patch.object(er, "HA_SIGNALS", ha_signals), patch.object(er, "BORROW", root / "missing_borrow.csv"), patch.object(er, "RISK_NEWS", risk_news):
                 rows = er.build_rows()
         by_ticker = {row["ticker"]: row for row in rows}

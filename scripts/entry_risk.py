@@ -212,6 +212,8 @@ def build_rows() -> list[dict]:
         borrow_row = borrow_map.get(ticker, {})
         ha_row = ha_map.get(ticker, {})
         news_row = news_map.get((ticker, side), {})
+        ha_equal = ha_row.get("ha_open_equals_low", "")
+        ha_positive = ha_row.get("ha_strong_signal", "")
         # The agreed DSR stop is the regular-session EMA8, mirrored by
         # calculate_entry_risk for LONG and SHORT. HA stop levels remain
         # available as separate signal data but are not used for position risk.
@@ -236,10 +238,8 @@ def build_rows() -> list[dict]:
             risk_row.get("current_ha_close"), risk_row.get("prior_breakout_ha_close"),
             risk_row.get("current_close"),
         )
-        # Hard Long entry gate; non-eligible fundamental candidates remain watchlist rows.
+        # Long entry eligibility uses ordinary candles; retain the existing EMA8 proximity gate.
         eligibility = ""
-        ha_equal = ha_row.get("ha_open_equals_low", "")
-        ha_positive = ha_row.get("ha_strong_signal", "")
         ema_distance = ""
         if side == "LONG":
             close_value, ema_value = number(tech.get("close_completed")), number(tech.get("ema8"))
@@ -248,23 +248,22 @@ def build_rows() -> list[dict]:
                 raw_ema_distance = (close_value / ema_value - 1) * 100
                 ema_distance = round(raw_ema_distance, 2)
                 ema_pass = close_value >= ema_value and raw_ema_distance < 5
-            ha_equal_bool = str(ha_equal).strip().lower() in {"true", "1"}
-            ha_positive_bool = str(ha_positive).strip().lower() in {"true", "1"}
-            ha_known = (str(ha_equal).strip().lower() in {"true", "false", "1", "0"}
-                        and str(ha_positive).strip().lower() in {"true", "false", "1", "0"})
-            if ema_pass is None or not ha_known:
+            flags = [news_row.get(key) for key in ("long_ath_within_21_sessions", "long_up_day", "long_open_equals_low")]
+            known = all(str(value).strip().lower() in {"true", "false", "1", "0"} for value in flags)
+            conditions_pass = all(str(value).strip().lower() in {"true", "1"} for value in flags)
+            if ema_pass is None or not known:
                 eligibility = "ONBEKEND"
-            elif ha_equal_bool and ha_positive_bool and ema_pass:
+            elif not conditions_pass:
+                eligibility = "WATCHLIST_LONG_CONDITIONS"
+            elif ema_pass:
                 eligibility = "ENTRYWAARDIG"
-            elif not ha_equal_bool or not ha_positive_bool:
-                eligibility = "WATCHLIST_HA"
             else:
                 eligibility = "WATCHLIST_EMA8"
         if side == "LONG" and eligibility != "ENTRYWAARDIG":
             result["action"] = (
-                "WATCHLIST: HA-signaal ontbreekt" if eligibility == "WATCHLIST_HA" else
+                "WATCHLIST: Long-voorwaarden ontbreken" if eligibility == "WATCHLIST_LONG_CONDITIONS" else
                 "WATCHLIST: EMA8-afstand buiten instapzone" if eligibility == "WATCHLIST_EMA8" else
-                "WATCHLIST: HA/EMA8-gegevens onbekend"
+                "WATCHLIST: Long/EMA8-gegevens onbekend"
             )
         output.append({
             "ticker": ticker,

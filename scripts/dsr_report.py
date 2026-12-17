@@ -221,23 +221,30 @@ def proximity_bar(distance_to_high, kind: str) -> str:
 
 
 def select_long_candidates(
-    sw_rows: list[dict], ha_rows: list[dict]
+    sw_rows: list[dict], technical_rows: list[dict], risk_rows: list[dict]
 ) -> list[dict]:
-    """Only approve Long candidates with HA UP and HA Open equal to HA Low."""
-    ha_by_ticker = {
+    """Require fundamentals, SW, technical score/SMA gate and ordinary-candle Long rules."""
+    tech_by_ticker = {str(row.get("ticker", "")).strip().upper(): row for row in technical_rows}
+    risk_by_ticker = {
         str(row.get("ticker", "")).strip().upper(): row
-        for row in ha_rows
+        for row in risk_rows if str(row.get("candidate_type", "")).strip().upper() == "LONG"
     }
-    return [
-        row for row in sw_rows
-        if row.get("fundamental_status") == "PASS"
-        and row.get("sw_status") == "PASS"
-        and (
-            ha := ha_by_ticker.get(str(row.get("ticker", "")).strip().upper())
-        ) is not None
-        and str(ha.get("ha_day_type", "")).strip().upper() == "UP"
-        and as_bool(ha.get("ha_open_equals_low")) is True
-    ]
+    approved = []
+    for row in sw_rows:
+        ticker = str(row.get("ticker", "")).strip().upper()
+        tech, risk = tech_by_ticker.get(ticker), risk_by_ticker.get(ticker)
+        score = as_float(tech.get("long_score")) if tech else None
+        if (row.get("fundamental_status") != "PASS" or row.get("sw_status") != "PASS"
+                or tech is None or tech.get("score_status") != "OK" or score is None or score < 3
+                or as_bool(tech.get("above_sma20_completed")) is not True
+                or as_bool(tech.get("above_sma50_completed")) is not True
+                or risk is None
+                or as_bool(risk.get("long_ath_within_21_sessions")) is not True
+                or as_bool(risk.get("long_up_day")) is not True
+                or as_bool(risk.get("long_open_equals_low")) is not True):
+            continue
+        approved.append(row)
+    return approved
 
 
 def select_short_candidates(technical_rows: list[dict]) -> list[dict]:
@@ -328,7 +335,7 @@ def build_report() -> tuple[str, dict]:
         for row in entry_risk_rows
     }
 
-    long_candidates = select_long_candidates(sw_rows, ha_rows)
+    long_candidates = select_long_candidates(sw_rows, technical, risk_rows)
     short_candidates = select_short_candidates(technical)
     session = (market.get("session_date") or
                (technical[0].get("score_date") if technical else "ONBEKEND"))
@@ -345,7 +352,7 @@ def build_report() -> tuple[str, dict]:
             candidate.get("industry", ""), ha.get("ha_day_type", tech.get("ha_day_type", "")),
             candidate.get("technical_score", ""), ema_summary(tech), f"{candidate.get('financial_health_score')}/6",
             entry.get("entry_eligibility", "ONBEKEND"), entry.get("ema8_distance_pct", ""),
-            entry.get("entry", tech.get("close_completed", "")), entry.get("stop", ""),
+            tech.get("ema21_distance_pct", ""), entry.get("entry", tech.get("close_completed", "")), entry.get("stop", ""),
             entry.get("risk_pct", ""), entry.get("target_2r", ""),
             entry.get("target_feasibility", ""), *pivot_audit_cells(entry), entry.get("long_buy_zone_status", ""),
             risk.get("high_52w", ""), proximity_bar(risk.get("distance_to_52w_high_pct"), "52w"),
@@ -549,7 +556,7 @@ def build_report() -> tuple[str, dict]:
         "",
         "## 3. Long",
         long_summary,
-        _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Score", "EMA8/21", "SW", "Entrystatus", "Afstand EMA8 %", "Entry", "Stop", "Risk %", "2R", "2R haalbaarheid", "Consolidatiepivot", "Pivotdatum", "Pivotstatus", "Breakoutstatus", "Breakoutdatum", "Officieel slot", "HA-slot", "Volume", "Koopzone", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "RVOL 5/21", "Nieuws", "Actie"], long_table),
+        _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Score", "EMA8/21", "SW", "Entrystatus", "Afstand EMA8 %", "Afstand EMA21 %", "Entry", "Stop", "Risk %", "2R", "2R haalbaarheid", "Consolidatiepivot", "Pivotdatum", "Pivotstatus", "Breakoutstatus", "Breakoutdatum", "Officieel slot", "HA-slot", "Volume", "Koopzone", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "RVOL 5/21", "Nieuws", "Actie"], long_table),
         "",
         "## 4. Short",
         f"Technisch gekwalificeerd: **{short_tech_count}**. IBKR beschikbaar: **{borrow_available}**; "

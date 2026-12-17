@@ -169,6 +169,13 @@ def calculate_history_extremes(frame: pd.DataFrame, expected_date: str) -> dict:
     if actual_date != expected_date:
         raise ValueError(f"koersdata loopt achter: verwacht {expected_date}, ontvangen {actual_date}")
     close = float(data["Close"].iloc[-1])
+    latest_high = float(data["High"].max())
+    latest_ath_positions = [i for i, value in enumerate(data["High"].to_numpy()) if value == latest_high]
+    latest_ath_position = latest_ath_positions[-1]
+    recent_21 = data.tail(21)
+    latest_open = float(data["Open"].iloc[-1])
+    latest_low = float(data["Low"].iloc[-1])
+    latest_close = float(data["Close"].iloc[-1])
     # Reference levels exclude the latest completed session so a breakout can
     # legitimately print above 100% of the prior 52-week high / prior ATH.
     prior = data.iloc[:-1]
@@ -204,6 +211,10 @@ def calculate_history_extremes(frame: pd.DataFrame, expected_date: str) -> dict:
         "distance_to_52w_high_pct": "",
         "all_time_high": round(ath, 4),
         "all_time_high_date": prior.index[ath_position].strftime("%Y-%m-%d"),
+        "long_ath_within_21_sessions": bool(float(recent_21["High"].max()) == latest_high),
+        "long_ath_date": data.index[latest_ath_position].strftime("%Y-%m-%d"),
+        "long_up_day": bool(latest_close > latest_open),
+        "long_open_equals_low": bool(abs(latest_open - latest_low) <= max(abs(latest_low), 1.0) * 1e-8),
         "distance_to_ath_pct": round((ath - close) / ath * 100.0, 2) if ath > 0 else "",
         "history_extremes_status": "PARTIAL",
     }

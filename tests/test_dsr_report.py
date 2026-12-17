@@ -10,26 +10,20 @@ from scripts import dsr_report as report
 
 
 class DsrReportTests(unittest.TestCase):
-    def test_long_requires_fundamental_sw_and_ha_up_open_equals_low(self):
-        rows = [
-            {"ticker": "AAA", "fundamental_status": "PASS", "sw_status": "PASS"},
-            {"ticker": "BBB", "fundamental_status": "PASS", "sw_status": "EXCLUDED"},
-            {"ticker": "CCC", "fundamental_status": "UNKNOWN", "sw_status": "ONBEKEND"},
-            {"ticker": "DOWN", "fundamental_status": "PASS", "sw_status": "PASS"},
-            {"ticker": "UP_NO_WICK", "fundamental_status": "PASS", "sw_status": "PASS"},
-            {"ticker": "NO_HA", "fundamental_status": "PASS", "sw_status": "PASS"},
-        ]
-        ha_rows = [
-            {"ticker": "AAA", "ha_day_type": "UP", "ha_open_equals_low": "True"},
-            {"ticker": "BBB", "ha_day_type": "UP", "ha_open_equals_low": "True"},
-            {"ticker": "CCC", "ha_day_type": "UP", "ha_open_equals_low": "True"},
-            {"ticker": "DOWN", "ha_day_type": "DOWN", "ha_open_equals_low": "False"},
-            {"ticker": "UP_NO_WICK", "ha_day_type": "UP", "ha_open_equals_low": "False"},
-        ]
-        self.assertEqual(
-            [r["ticker"] for r in report.select_long_candidates(rows, ha_rows)],
-            ["AAA"],
-        )
+    def test_long_requires_fundamental_sw_technical_gate_and_ordinary_candle_rules(self):
+        tickers = ("PASS", "NO_ATH", "DOWN_DAY", "NO_OPEN_LOW", "BELOW_SMA", "LOW_SCORE", "SW_FAIL")
+        sw_rows = [{"ticker": t, "fundamental_status": "PASS", "sw_status": "PASS"} for t in tickers]
+        sw_rows[-1]["sw_status"] = "EXCLUDED"
+        technical_rows = [{"ticker": t, "score_status": "OK", "long_score": "4",
+            "above_sma20_completed": "True", "above_sma50_completed": "True"} for t in tickers]
+        technical_rows[4]["above_sma20_completed"] = "False"
+        technical_rows[5]["long_score"] = "2"
+        risk_rows = [{"ticker": t, "candidate_type": "LONG", "long_ath_within_21_sessions": "True",
+            "long_up_day": "True", "long_open_equals_low": "True"} for t in tickers]
+        risk_rows[1]["long_ath_within_21_sessions"] = "False"
+        risk_rows[2]["long_up_day"] = "False"
+        risk_rows[3]["long_open_equals_low"] = "False"
+        self.assertEqual([r["ticker"] for r in report.select_long_candidates(sw_rows, technical_rows, risk_rows)], ["PASS"])
 
     def test_short_requires_technical_score_and_existing_sma_alignment(self):
         rows = [

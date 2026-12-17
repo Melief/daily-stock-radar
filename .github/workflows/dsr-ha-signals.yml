@@ -130,7 +130,7 @@ jobs:
         run: python scripts/short_borrow.py
       - name: Check candidate news, short interest and gap risk
         id: candidate_risk_news
-        if: always() && steps.schedule.outputs.run == 'true' && steps.sw_financial_health.outcome != 'skipped' && steps.short_borrow.outcome != 'skipped'
+        if: always() && steps.schedule.outputs.run == 'true' && steps.long_fundamentals.outcome != 'skipped' && steps.short_borrow.outcome != 'skipped'
         continue-on-error: true
         run: python scripts/candidate_risk_news.py
       - name: Calculate HA stop, risk percentage and 2R watchlist levels

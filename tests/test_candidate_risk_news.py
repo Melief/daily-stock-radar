@@ -305,12 +305,12 @@ class CandidateRiskNewsTests(unittest.TestCase):
             technical = root / "technical_scores.csv"
             fundamentals = root / "long_fundamentals.csv"
             technical.write_text(
-                "ticker,score_status,short_score,sma20,sma50,score_date,sector,industry\\n"
-                "ABC,OK,3,90,100,2026-11-20,Technology,Software\\n",
+                "ticker,score_status,short_score,sma20,sma50,score_date,sector,industry\n"
+                "ABC,OK,3,90,100,2026-11-20,Technology,Software\n",
                 encoding="utf-8",
             )
             fundamentals.write_text(
-                "ticker,sector,industry,technical_score,score_date,fundamental_status\\n",
+                "ticker,sector,industry,technical_score,score_date,fundamental_status\n",
                 encoding="utf-8",
             )
             missing_borrow = root / "short_borrow.csv"

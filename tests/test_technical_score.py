@@ -20,6 +20,8 @@ class TechnicalScoreTests(unittest.TestCase):
         result = ts.analyse_price_history(self.frame(), "2026-11-20")
         self.assertEqual(result["date"], "2026-11-20")
         self.assertGreater(result["momentum_21d_pct"], 0)
+        self.assertGreater(result["ema8_distance_pct"], 0)
+        self.assertGreater(result["ema21_distance_pct"], 0)
         self.assertTrue(result["higher_highs_higher_lows"])
         with self.assertRaisesRegex(ValueError, "loopt achter"):
             ts.analyse_price_history(self.frame(end="2026-11-19"), "2026-11-20")

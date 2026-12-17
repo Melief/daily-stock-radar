@@ -166,11 +166,11 @@ class EntryRiskTests(unittest.TestCase):
         self.assertEqual(by_side["LONG"]["stop_date"], "2026-11-27")
         self.assertEqual(by_side["SHORT"]["stop_date"], "2026-11-27")
 
-    def test_long_entry_gate_requires_positive_ha_no_lower_wick_and_ema8_under_five_percent(self):
+    def test_long_entry_gate_uses_ordinary_candle_rules_and_ema8_under_five_percent(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
-            technical, long_sw, ha_signals = (root / name for name in
-                                               ("technical.csv", "long_sw.csv", "ha.csv"))
+            technical, long_sw, ha_signals, risk_news = (root / name for name in
+                ("technical.csv", "long_sw.csv", "ha.csv", "risk_news.csv"))
             technical.write_text(
                 "ticker,score_status,long_score,short_score,sma20,sma50,close_completed,ema8,score_date\n"
                 "PASS,OK,4,0,90,95,104,100,2026-11-27\n"
@@ -185,7 +185,12 @@ class EntryRiskTests(unittest.TestCase):
                 "ticker,ha_day_type,ha_open_equals_low,ha_strong_signal\n"
                 "PASS,UP,True,True\nAT5,UP,True,True\nBELOW,UP,True,True\n"
                 "ROUND5,UP,True,True\nHAFAIL,DOWN,False,False\n", encoding="utf-8")
-            with patch.object(er, "TECHNICAL", technical), patch.object(er, "LONG_SW", long_sw), patch.object(er, "HA_SIGNALS", ha_signals), patch.object(er, "BORROW", root / "missing_borrow.csv"), patch.object(er, "RISK_NEWS", root / "missing_news.csv"):
+            risk_news.write_text(
+                "ticker,candidate_type,long_ath_within_21_sessions,long_up_day,long_open_equals_low\\n"
+                "PASS,LONG,True,True,True\\nAT5,LONG,True,True,True\\n"
+                "BELOW,LONG,True,True,True\\nROUND5,LONG,True,True,True\\n"
+                "HAFAIL,LONG,True,False,True\\n", encoding="utf-8")
+            with patch.object(er, "TECHNICAL", technical), patch.object(er, "LONG_SW", long_sw), patch.object(er, "HA_SIGNALS", ha_signals), patch.object(er, "BORROW", root / "missing_borrow.csv"), patch.object(er, "RISK_NEWS", risk_news):
                 rows = er.build_rows()
         by_ticker = {row["ticker"]: row for row in rows}
         self.assertEqual(by_ticker["PASS"]["entry_eligibility"], "ENTRYWAARDIG")
@@ -194,7 +199,7 @@ class EntryRiskTests(unittest.TestCase):
         self.assertEqual(by_ticker["BELOW"]["entry_eligibility"], "WATCHLIST_EMA8")
         self.assertEqual(by_ticker["ROUND5"]["ema8_distance_pct"], 5.0)
         self.assertEqual(by_ticker["ROUND5"]["entry_eligibility"], "WATCHLIST_EMA8")
-        self.assertEqual(by_ticker["HAFAIL"]["entry_eligibility"], "WATCHLIST_HA")
+        self.assertEqual(by_ticker["HAFAIL"]["entry_eligibility"], "WATCHLIST_LONG_CONDITIONS")
         self.assertEqual(len(rows), 5)
 
     def test_entry_risk_build_rows_does_not_require_optional_borrow_file(self):

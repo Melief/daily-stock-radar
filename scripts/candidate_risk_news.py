@@ -18,7 +18,7 @@ import yfinance as yf
 
 ROOT = Path(__file__).resolve().parents[1]
 TECHNICAL = ROOT / "data" / "technical_scores.csv"
-LONG_SW = ROOT / "data" / "long_sw_status.csv"
+FUNDAMENTALS = ROOT / "data" / "long_fundamentals.csv"
 BORROW = ROOT / "data" / "short_borrow.csv"
 OUTPUT = ROOT / "data" / "candidate_risk_news.csv"
 STATUS_OUTPUT = ROOT / "data" / "candidate_risk_news_status.json"
@@ -463,22 +463,18 @@ def _fetch_candidate(candidate: dict) -> dict:
 
 
 def load_candidates() -> list[dict]:
-    if not TECHNICAL.exists() or not LONG_SW.exists():
-        raise FileNotFoundError("technical_scores.csv of long_sw_status.csv ontbreekt")
+    if not TECHNICAL.exists() or not FUNDAMENTALS.exists():
+        raise FileNotFoundError("technical_scores.csv of long_fundamentals.csv ontbreekt")
     technical = pd.read_csv(TECHNICAL, dtype={"ticker": str})
-    long_sw = pd.read_csv(LONG_SW, dtype={"ticker": str})
+    fundamentals = pd.read_csv(FUNDAMENTALS, dtype={"ticker": str})
     borrow = pd.read_csv(BORROW, dtype={"ticker": str}) if BORROW.exists() else pd.DataFrame(columns=["ticker", "status", "available_shares", "fee_rate_pct"])
     candidates = []
-    technical_map = {
-        str(row["ticker"]).upper(): row for _, row in technical.iterrows()
-    }
 
-    for _, row in long_sw.iterrows():
-        if str(row.get("sw_status", "")) != "PASS" or str(row.get("fundamental_status", "")) != "PASS":
+    for _, row in fundamentals.iterrows():
+        if str(row.get("fundamental_status", "")).strip().upper() != "PASS":
             continue
         ticker = str(row["ticker"]).upper()
-        technical_row = technical_map.get(ticker, {})
-        score_date = str(technical_row.get("score_date", "")).strip()
+        score_date = str(row.get("score_date", "")).strip()
         if score_date.lower() in {"", "nan", "none"}:
             score_date = ""
         candidates.append({

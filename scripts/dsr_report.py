@@ -221,20 +221,26 @@ def proximity_bar(distance_to_high, kind: str) -> str:
 
 
 def select_long_candidates(
-    sw_rows: list[dict], technical_rows: list[dict], risk_rows: list[dict]
+    fundamental_rows: list[dict], sw_rows: list[dict],
+    technical_rows: list[dict], risk_rows: list[dict]
 ) -> list[dict]:
-    """Require fundamentals, SW, technical score/SMA gate and ordinary-candle Long rules."""
+    """Require fundamentals, technical score/SMA gate and ordinary-candle Long rules.
+
+    Simply Wall St is optional enrichment: missing, low or stale scores never
+    change Long eligibility.
+    """
     tech_by_ticker = {str(row.get("ticker", "")).strip().upper(): row for row in technical_rows}
+    sw_by_ticker = {str(row.get("ticker", "")).strip().upper(): row for row in sw_rows}
     risk_by_ticker = {
         str(row.get("ticker", "")).strip().upper(): row
         for row in risk_rows if str(row.get("candidate_type", "")).strip().upper() == "LONG"
     }
     approved = []
-    for row in sw_rows:
-        ticker = str(row.get("ticker", "")).strip().upper()
+    for fundamental in fundamental_rows:
+        ticker = str(fundamental.get("ticker", "")).strip().upper()
         tech, risk = tech_by_ticker.get(ticker), risk_by_ticker.get(ticker)
         score = as_float(tech.get("long_score")) if tech else None
-        if (row.get("fundamental_status") != "PASS" or row.get("sw_status") != "PASS"
+        if (fundamental.get("fundamental_status") != "PASS"
                 or tech is None or tech.get("score_status") != "OK" or score is None or score < 3
                 or as_bool(tech.get("above_sma20_completed")) is not True
                 or as_bool(tech.get("above_sma50_completed")) is not True
@@ -243,7 +249,13 @@ def select_long_candidates(
                 or as_bool(risk.get("long_up_day")) is not True
                 or as_bool(risk.get("long_open_equals_low")) is not True):
             continue
-        approved.append(row)
+        candidate = dict(fundamental)
+        sw = sw_by_ticker.get(ticker, {})
+        candidate["financial_health_score"] = sw.get("financial_health_score", "")
+        candidate["sw_status"] = sw.get("sw_status", "ONBEKEND")
+        candidate["sw_checked_at"] = sw.get("checked_at", "")
+        candidate["sw_source_url"] = sw.get("source_url", "")
+        approved.append(candidate)
     return approved
 
 
@@ -335,7 +347,7 @@ def build_report() -> tuple[str, dict]:
         for row in entry_risk_rows
     }
 
-    long_candidates = select_long_candidates(sw_rows, technical, risk_rows)
+    long_candidates = select_long_candidates(fundamentals, sw_rows, technical, risk_rows)
     short_candidates = select_short_candidates(technical)
     session = (market.get("session_date") or
                (technical[0].get("score_date") if technical else "ONBEKEND"))
@@ -350,7 +362,10 @@ def build_report() -> tuple[str, dict]:
         long_table.append([
             ticker, candidate.get("sources", ""), candidate.get("sector", ""),
             candidate.get("industry", ""), ha.get("ha_day_type", tech.get("ha_day_type", "")),
-            candidate.get("technical_score", ""), ema_summary(tech), f"{candidate.get('financial_health_score')}/6",
+            candidate.get("technical_score", ""), ema_summary(tech),
+            (f"{candidate.get('financial_health_score')}/6 ({candidate.get('sw_status', 'ONBEKEND')})"
+             if clean(candidate.get("financial_health_score")) != "ONBEKEND"
+             else candidate.get("sw_status", "ONBEKEND")),
             entry.get("entry_eligibility", "ONBEKEND"), entry.get("ema8_distance_pct", ""),
             tech.get("ema21_distance_pct", ""), entry.get("entry", tech.get("close_completed", "")), entry.get("stop", ""),
             entry.get("risk_pct", ""), entry.get("target_2r", ""),
@@ -464,8 +479,7 @@ def build_report() -> tuple[str, dict]:
         str(row.get("ticker", "")).strip().upper()
         for row in sw_rows if str(row.get("sw_status", "")).upper() == "EXCLUDED"
     }
-    nonblocking_fundamental_unknown = sorted(fundamental_unknown_tickers & sw_excluded_tickers)
-    unresolved_fundamental_unknown = sorted(fundamental_unknown_tickers - sw_excluded_tickers)
+    unresolved_fundamental_unknown = sorted(fundamental_unknown_tickers)
     # External financial, borrow and news data remain visible as non-blocking
     # enrichments. UNKNOWN never becomes PASS and therefore cannot approve a Long.
     non_blocking_components = []
@@ -509,7 +523,6 @@ def build_report() -> tuple[str, dict]:
         "technical_score_status": tech_status.get("status", "ONBEKEND"),
         "long_fundamental_status": fundamental_status.get("status", "ONBEKEND"),
         "long_fundamental_data_status": fundamental_status.get("data_status", "UNKNOWN"),
-        "fundamental_unknown_excluded_by_sw": nonblocking_fundamental_unknown,
         "unresolved_fundamental_unknown": unresolved_fundamental_unknown,
         "sw_financial_health_status": sw_status.get("status", "ONBEKEND"),
         "short_borrow_status": borrow_status.get("status", "ONBEKEND"),
@@ -535,9 +548,9 @@ def build_report() -> tuple[str, dict]:
         f"SW PASS: **{sw_status.get('passed', 0)}**; SW uitgesloten: **{sw_status.get('excluded_sw', 0)}**; "
         f"onbekend: **{sw_status.get('unknown', 0)}**. Goedgekeurd voor verdere Long-beoordeling: **{len(long_candidates)}**."
     )
-    if nonblocking_fundamental_unknown:
-        long_summary += " Fundamenteel ONBEKEND maar al uitgesloten door SW: " + ", ".join(nonblocking_fundamental_unknown) + "."
-    long_summary += " Externe financiële gegevens zijn aanvullend; ONBEKEND blijft ONBEKEND en geeft geen Long-goedkeuring."
+    if unresolved_fundamental_unknown:
+        long_summary += " Fundamenteel ONBEKEND (niet goedgekeurd): " + ", ".join(unresolved_fundamental_unknown) + "."
+    long_summary += " SW is aanvullende informatie en heeft geen invloed op Long-toelating."
     lines = [
         f"# DAILY STOCK RADAR — {'VOLLEDIGE DSR' if report_status == 'FULL' else 'GEDEELTELIJKE DSR'}",
         f"**Gegevensdatum:** {session}  ",

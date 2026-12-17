@@ -10,10 +10,14 @@ from scripts import dsr_report as report
 
 
 class DsrReportTests(unittest.TestCase):
-    def test_long_requires_fundamental_sw_technical_gate_and_ordinary_candle_rules(self):
-        tickers = ("PASS", "NO_ATH", "DOWN_DAY", "NO_OPEN_LOW", "BELOW_SMA", "LOW_SCORE", "SW_FAIL")
-        sw_rows = [{"ticker": t, "fundamental_status": "PASS", "sw_status": "PASS"} for t in tickers]
-        sw_rows[-1]["sw_status"] = "EXCLUDED"
+    def test_long_requires_fundamental_technical_gate_and_ordinary_candle_rules_but_not_sw(self):
+        tickers = ("PASS", "NO_ATH", "DOWN_DAY", "NO_OPEN_LOW", "BELOW_SMA", "LOW_SCORE",
+                   "SW_LOW", "SW_UNKNOWN", "FUND_FAIL")
+        fundamental_rows = [{"ticker": t, "fundamental_status": "PASS"} for t in tickers]
+        fundamental_rows[-1]["fundamental_status"] = "FAIL"
+        sw_rows = [{"ticker": t, "sw_status": "PASS", "financial_health_score": "5"} for t in tickers]
+        sw_rows[6].update({"sw_status": "EXCLUDED", "financial_health_score": "2"})
+        sw_rows.pop(7)  # No SW record is also non-blocking.
         technical_rows = [{"ticker": t, "score_status": "OK", "long_score": "4",
             "above_sma20_completed": "True", "above_sma50_completed": "True"} for t in tickers]
         technical_rows[4]["above_sma20_completed"] = "False"
@@ -23,7 +27,10 @@ class DsrReportTests(unittest.TestCase):
         risk_rows[1]["long_ath_within_21_sessions"] = "False"
         risk_rows[2]["long_up_day"] = "False"
         risk_rows[3]["long_open_equals_low"] = "False"
-        self.assertEqual([r["ticker"] for r in report.select_long_candidates(sw_rows, technical_rows, risk_rows)], ["PASS"])
+        selected = report.select_long_candidates(fundamental_rows, sw_rows, technical_rows, risk_rows)
+        self.assertEqual([r["ticker"] for r in selected], ["PASS", "SW_LOW", "SW_UNKNOWN"])
+        self.assertEqual(selected[1]["sw_status"], "EXCLUDED")
+        self.assertEqual(selected[2]["sw_status"], "ONBEKEND")
 
     def test_short_requires_technical_score_and_existing_sma_alignment(self):
         rows = [
@@ -185,7 +192,7 @@ class DsrReportTests(unittest.TestCase):
             self.assertTrue(any("News/event review" in item for item in details["non_blocking_components"]))
             self.assertIn("risk UNKNOWN", rendered)
 
-    def test_unknown_fundamentals_do_not_block_when_candidate_is_excluded_by_sw(self):
+    def test_unknown_fundamentals_remain_unapproved_regardless_of_sw_score(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             data = root / "data"
@@ -221,9 +228,8 @@ class DsrReportTests(unittest.TestCase):
             with patch.object(report, "DATA", data), patch.object(report, "ROOT", root):
                 rendered, details = report.build_report()
             self.assertEqual(details["status"], "FULL")
-            self.assertEqual(details["fundamental_unknown_excluded_by_sw"], ["MCK"])
-            self.assertEqual(details["unresolved_fundamental_unknown"], [])
-            self.assertIn("Fundamenteel ONBEKEND maar al uitgesloten door SW: MCK", rendered)
+            self.assertEqual(details["unresolved_fundamental_unknown"], ["MCK"])
+            self.assertIn("Fundamenteel ONBEKEND (niet goedgekeurd): MCK", rendered)
 
     def test_unknown_fundamentals_are_nonblocking_when_sw_does_not_exclude(self):
         with tempfile.TemporaryDirectory() as folder:

@@ -127,20 +127,21 @@ Een Long-kandidaat moet gelijktijdig aan alle onderstaande voorwaarden voldoen o
 - Close > Open (up day).
 - Open = Low.
 - De bestaande technische gate blijft verplicht: technische score minimaal 3/5, slotkoers boven SMA20 én SMA50.
-- De bestaande fundamentele PASS- en SW PASS-controles blijven verplicht. De EMA8-entryregel blijft behouden: koers boven EMA8 en minder dan 5% erboven. EMA8- en EMA21-afstand worden afzonderlijk getoond als (Close / EMA) - 1.
+- De fundamentele PASS-controle blijft verplicht. Simply Wall St is uitsluitend aanvullende informatie en mag een Long-kandidaat niet blokkeren. De EMA8-entryregel blijft behouden: koers boven EMA8 en minder dan 5% erboven. EMA8- en EMA21-afstand worden afzonderlijk getoond als (Close / EMA) - 1.
 - Ontbrekende koersgegevens of onbekende voorwaarden leveren geen goedgekeurde Long op. De Short-selectie en Short-regels blijven ongewijzigd.
 
-### Simply Wall St. (SW) — harde verplichte stap
+### Simply Wall St. (SW) — nice-to-know verrijking
 
-Iedere Long-kandidaat moet vóór verdere Long-beoordeling een SW Financial Health-score krijgen of expliciet als onbekend worden aangemerkt.
+SW Financial Health is uitsluitend aanvullende informatie voor Long-kandidaten. De controle is instabiel en is daarom geen harde selectievoorwaarde.
 
-- SW 4/6, 5/6 of 6/6: mag door naar de verdere Long-beoordeling.
-- Geverifieerde SW-score lager dan 4/6: uitsluiten van verdere Long-behandeling; vermeld de score als uitsluitingsreden.
-- SW onbekend/niet verifieerbaar: niet presenteren als goedgekeurde Long-kandidaat en geen positief koopadvies geven.
+- SW 4/6, 5/6 of 6/6: toon de score als positieve aanvullende context.
+- Geverifieerde SW-score lager dan 4/6: toon de score en markeer deze als aandachtspunt; sluit de kandidaat niet uit.
+- SW onbekend, ontbrekend, verouderd of niet verifieerbaar: toon ONBEKEND; dit blokkeert de Long-selectie of verdere beoordeling niet.
+- SW mag nooit een ontbrekende of afgekeurde fundamentele controle compenseren; de fundamentele PASS blijft verplicht.
 - VYUS: hergebruik een eerder vastgelegde, betrouwbare SW-beoordeling; voer niet dagelijks onnodig dezelfde controle opnieuw uit. Als er geen betrouwbare eerdere score is of een relevante aanleiding tot hercontrole bestaat, markeer de score als onbekend totdat deze is geverifieerd.
-- Leg score, controledatum en bron vast zodat hergebruik controleerbaar is.
-- De handmatig op de openbare Simply Wall St-website geverifieerde scores worden vastgelegd in `data/sw_financial_health.csv` met score 0–6, controledatum en de exacte bron-URL. De software scrapt Simply Wall St niet en gebruikt geen betaalde API. Ontbrekende of ongeldige registraties blijven ONBEKEND; 0–3/6 wordt uitgesloten en 4–6/6 mag door.
-- SW is uitsluitend verplicht voor Long. Haal geen SW-scores op voor Short.
+- Leg score, controledatum en bron vast zodat hergebruik controleerbaar is. Deze registratie is informatief en geen voorwaarde voor publicatie of toelating.
+- De handmatig op de openbare Simply Wall St-website geverifieerde scores worden vastgelegd in `data/sw_financial_health.csv` met score 0–6, controledatum en de exacte bron-URL. De software scrapt Simply Wall St niet en gebruikt geen betaalde API. Ontbrekende of ongeldige registraties blijven ONBEKEND; scores van 0–3/6 worden als aandachtspunt getoond en sluiten niet uit.
+- SW is alleen aanvullende informatie voor Long. Haal geen SW-scores op voor Short.
 
 ### Pivot en actieadvies
 
@@ -202,7 +203,7 @@ De Short-tabel toont een lege SW-kolom, uitsluitend om de kolommen uit te lijnen
 Controleer voor serieuze kandidaten relevante recente informatie, waaronder earnings, outlook/guidance, contracten/orders, M&A, regelgeving, sectorontwikkelingen en analistenwijzigingen. Gebruik betrouwbare bronnen. Scheid bevestigde feiten van speculatie. Geen X als nieuwsbron.
 
 De dagelijkse eerste nieuwscontrole gebruikt Google News RSS over de laatste 7 dagen en bewaart titel, uitgever, publicatiedatum en URL. Een lege RSS-uitkomst betekent uitsluitend dat geen geïndexeerde resultaten zijn gevonden; dit bewijst niet dat er geen nieuws of gebeurtenisrisico is.
-- Long: controleer alleen kandidaten die de fundamentele criteria en SW Financial Health-gate hebben gepasseerd.
+- Long: controleer kandidaten die de fundamentele criteria hebben gepasseerd; SW-status is alleen aanvullende context.
 - Short: controleer kandidaten met technische score >=4/5 en bevestigde IBKR-beschikbaarheid.
 - Voor Short worden short % of float, days-to-cover, shares short, earningsdatum, 5-daags momentum, ATR14% en maximale overnight gap over 20 sessies als ruwe risicogegevens vastgelegd. Ontbrekende gegevens blijven ONBEKEND. Pas geen niet-afgesproken squeeze- of gapdrempels toe.
 
@@ -236,7 +237,7 @@ Controleer vóór publicatie:
 - [ ] Bron, sector en industry voor iedere ticker vermeld of expliciet ONBEKEND.
 - [ ] Marktbeeld SPX/QQQ gecontroleerd.
 - [ ] Long technische selectie uitgevoerd.
-- [ ] SW voor iedere Long-kandidaat gecontroleerd of expliciet ONBEKEND; scores <4/6 uitgesloten.
+- [ ] SW-score/status waar beschikbaar vermeld als aanvullende informatie; ontbrekende SW-data blokkeert geen Long-kandidaat.
 - [ ] Long fundamentele criteria gecontroleerd.
 - [ ] Pivot, breakout, instap, stop en 2R gecontroleerd voor ieder concreet Long-advies.
 - [ ] Short technische selectie en afzonderlijke short-risicoanalyse uitgevoerd.

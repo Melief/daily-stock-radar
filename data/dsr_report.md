@@ -1,29 +1,31 @@
 # DAILY STOCK RADAR — GEDEELTELIJKE DSR
-**Gegevensdatum:** 2026-12-16  
+**Gegevensdatum:** 2026-12-17  
 **Status:** PARTIAL
 
 ## DSR-kwaliteit
 - **Kernkwaliteit:** 50.0/100 — ONVOLDOENDE BASIS
-- **Datadekking:** 74.8/100 — BEPERKT BRUIKBAAR
+- **Datadekking:** 74.1/100 — BEPERKT BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
-- **SPX:** close 6974.0801; SMA20 7194.2085; SMA50 7460.4066; positie ONDER_BEIDE; EMA8 7066.4725; EMA21 7209.6326; EMA-status BEARISH; momentum 5d -3.91%; 21d -5.97%; steun 6970.1099 (2026-11-25); weerstand 7287.5098 (2026-12-09)
-- **QQQ:** close 638.94; SMA20 646.303; SMA50 681.3334; positie ONDER_BEIDE; EMA8 639.815; EMA21 650.8314; EMA-status NEUTRAL; momentum 5d -2.26%; 21d -3.45%; steun 631.66 (2026-12-10); weerstand 657.43 (2026-12-10)
-- **Marktregime:** RISK-OFF
+- **SPX:** close 7196.6001; SMA20 7187.857; SMA50 7448.3032; positie GEMENGD; EMA8 7095.3897; EMA21 7208.4478; EMA-status NEUTRAL; momentum 5d 2.13%; 21d -1.96%; steun 6970.1099 (2026-11-25); weerstand 7287.5098 (2026-12-09)
+- **QQQ:** close 667.39; SMA20 646.697; SMA50 679.5266; positie GEMENGD; EMA8 645.9428; EMA21 652.3368; EMA-status NEUTRAL; momentum 5d 5.5%; 21d 1.59%; steun 661.14 (2026-07-29); weerstand 675.47 (2026-12-03)
+- **Marktregime:** NEUTRAAL
 
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
 | Sector Top Tickers | ON_HOLD | 0 | ONBEKEND | ONBEKEND | ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd. |
-| FV Momentum Darvas | CURRENT | 9 | 2026-12-17T02:52:57+00:00 | 16.0 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 3 | 2026-12-17T12:15:50+00:00 | 6.6 | 3 gevalideerde TradingView-tickers opgehaald. |
-| Follow Thrue | CURRENT | 1 | 2026-12-17T12:16:09+00:00 | 6.6 | 1 gevalideerde TradingView-tickers opgehaald. |
-| Blue Sky | CURRENT | 17 | 2026-12-17T02:52:57+00:00 | 16.0 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 3 | 2026-12-17T19:24:30+00:00 | 2.3 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 3 | 2026-12-17T12:15:50+00:00 | 9.4 | 3 gevalideerde TradingView-tickers opgehaald. |
+| Follow Thrue | CURRENT | 1 | 2026-12-17T12:16:09+00:00 | 9.4 | 1 gevalideerde TradingView-tickers opgehaald. |
+| Blue Sky | CURRENT | 20 | 2026-12-17T19:24:30+00:00 | 2.3 | Blue Sky fetch step |
 
 ## 3. Long
-Technisch gekwalificeerd: **20**. Fundamenteel PASS: **17**; FAIL: **2**; onbekend: **1**; data: **CURRENT**. SW PASS: **3**; SW uitgesloten: **2**; onbekend: **13**. Goedgekeurd voor verdere Long-beoordeling: **0**. Fundamenteel ONBEKEND (niet goedgekeurd): ANET. SW is aanvullende informatie en heeft geen invloed op Long-toelating.
-_Geen kandidaten._
+Technisch gekwalificeerd: **20**. Fundamenteel PASS: **18**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. SW PASS: **2**; SW uitgesloten: **2**; onbekend: **14**. Goedgekeurd voor verdere Long-beoordeling: **1**. SW is aanvullende informatie en heeft geen invloed op Long-toelating.
+| Ticker | Bron | Sector | Industry | HA | Score | EMA8/21 | SW | Entrystatus | Afstand EMA8 % | Afstand EMA21 % | Entry | Stop | Risk % | 2R | 2R haalbaarheid | Consolidatiepivot | Pivotdatum | Pivotstatus | Breakoutstatus | Breakoutdatum | Officieel slot | HA-slot | Volume | Koopzone | 52w high (prior) | Afstand % | ATH (prior) | Afstand % | RVOL 5/21 | Nieuws | Actie |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| NDAQ | FV Momentum Darvas | Financial Services | Financial Data & Stock Exchanges | UP | 4 | 110.58/109.80 · BEAR-TRAP +0.71% NARROWING | ONBEKEND | ONBEKEND | ONBEKEND | 0.6 | 110.45 | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | 117.92 | 🔴 93.7% █████████░ | 117.92 | 🟢 93.7% █████████░ | 1.125 | CHECKED | ONBEKEND |
 
 ## 4. Short
 Technisch gekwalificeerd: **0**. IBKR beschikbaar: **0**; IBKR onbekend: **0**.
@@ -31,20 +33,17 @@ _Geen kandidaten._
 
 ## 5. HA-signalen
 De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.
-Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **1**.
-| Ticker | Sector | Industry | Close | Afstand HA Low % | Pivotleeftijd (dagen) | RVOL 5/21 |
-| --- | --- | --- | --- | --- | --- | --- |
-| TMO | Healthcare | Diagnostics & Research | 706.095 | 4.4 | 1 | 1.068 |
+Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **0**.
+_Geen kandidaten._
 Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en SMA50): **0**.
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Historische koers-/pivotcontrole: **FULL**; historie/pivot UNKNOWN: 0; risk UNKNOWN: 0; news UNKNOWN: 0; review vereist: 4.
+Historische koers-/pivotcontrole: **FULL**; historie/pivot UNKNOWN: 0; risk UNKNOWN: 0; news UNKNOWN: 0; review vereist: 3.
 Long fundamentals: **CURRENT**; SW Financial Health: **PARTIAL**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
 - **A (LONG):** [S&P 500 Stock in Focus: Agilent (NYSE:A) Reports Its Fiscal Year and Sets New Guidance - Kalkine Media](https://news.google.com/rss/articles/CBMixgFBVV95cUxOd2ZFWGV4MWRKbjZuUERHX3hfYmRwRzVueVhWOU16OWRSc0w4VW9FTEtvWkd5bHBqVVh0Mmw0RTNSTVV4amhlMVRqV2FEaWZEaVlTQ09jdXE4RkEzbTFDcl9YOGpNYmt5SS05RDVXWHItYlBuVTJnS1BpcnRsTjhXUW4td0lZRUdFYXVkOGtOUmxqMU5RYzNnSmNOeVVNNHlsSUFfYjZXMEtEalRoLTZrM3NqZjYzM2tRM0E4TkZIN04tU2RoQ2c?oc=5) — Kalkine Media, 2026-12-16T03:54:00+00:00; signalen: guidance
 - **ANF (LONG):** [Abercrombie & Fitch Co. (NYSE:ANF) Cools Off As Twin Downgrades Trail Its Rally - Kalkine Media](https://news.google.com/rss/articles/CBMitgFBVV95cUxPcFU3dTlPLURrb2RGTXcza0hESFBLYkc2T1Fnei0wTm54dE5xM1BTWlpxZXJFcGF3bmx1OUFwSTRISkh4N1VGV1JrdEp4RjhFZURXYWdhWnFKQS1fbGowWGI0bDZyZ0owdlRzTWhxdTdubU1OcHpobDdKRlVzYmdESFFMWGFqenJPSnRRdjlMOExCVVBmUmY3QmpoODhJMHB4aWdPNHJUNGwzbmJ6RTZGaGNTLWhOdw?oc=5) — Kalkine Media, 2026-12-14T18:53:00+00:00; signalen: downgrade
-- **FOX (LONG):** [Fox Corporation Reports Acquisition of Roku, Inc. and Supplemental Segment Information - Nasdaq](https://news.google.com/rss/articles/CBMiswFBVV95cUxOUzZjS0JQbzBqNERBa3VQRWk4UE00cE5qaXRpeTV3VXo4TUppMklXOXVkYkdwalZ3V3hWc0E1ZGN5elFUa2hhdVpQcFVidkc4WWJmRFpYdllQMFUwaHV3UmxfR3BnVVd2c1Q2UTd6Mkx4azBRdnlqaHZzUnVFMWFPbmhnQzBFSnV5Tzdoa3RCX2JlLWNMWkt0ZU9RVTlPN3pEQkNkX2Z2alJlUzVsZk1rLTBVdw?oc=5) — Nasdaq, 2026-12-16T22:59:00+00:00; signalen: acquisition
-- **TMO (LONG):** [Thermo Fisher Scientific Stock: Session Move, Earnings and Momentum Readings - Kalkine India](https://news.google.com/rss/articles/CBMi7AFBVV95cUxQZkp6Nm1PWVFKbXNyUm5XNkRXLUMzVDJjdE1SQkxMbDM5Vzl5REs3SGZJbkpiTmhhcmxhQ3k0MmJtYWh6eXZFQXFoZVB0Mkp4enI2R1hWY3BacUw1ckRob2JwbmpBUE5LWnRySFdTaGtGc2dQNWludXZaU2pKZ3JTaVIzUFc2ZnJiZnVXc1llVXBaRVE5cmJCX2tyRWZlbTBFMFp3RVNjZ0cwODkxZDF0RjdZdno0ZGFqLUFWbWJTR2o4YnpmeExFRHl3U2NnZm5yRm00Sl9rbGVGZWwwMnhjdEVvWW9IMnlnY3ViLQ?oc=5) — Kalkine India, 2026-12-17T06:32:00+00:00; signalen: earnings
+- **FTNT (LONG):** [Fortinet Stock: Session Move, Earnings and Momentum Readings - Kalkine India](https://news.google.com/rss/articles/CBMi0gFBVV95cUxQQUhMc2ZaUkt1a2s0UkpORW1uNVEyNHoxcmM0azdKdllobXEtSnZucHp2NnVWT2RPd1RqU1kyV0E2aWZ4YTRrX1phVmZ6QTZkMFBYTG5maEh5V1RTTUtlSl9tQk9jX1ZIVlQ4MG4xdFRRLU15dWdOVlcxdmU1ODJCUnpWTWRmVllFZlJ6YzczYmxpRjB3Nl9BNnVKczBLNVU1WTNTaS1lZGdEOW1iXzRuaW1mREJ1U2h5dlZsSTVlUGc2ajl1TjI3VGZUeUlINXlWUlE?oc=5) — Kalkine India, 2026-12-17T11:48:00+00:00; signalen: earnings
 
 ## 7. Nog niet volledig uitgevoerd
 - Technische Long/Short-scores zijn niet volledig berekend.

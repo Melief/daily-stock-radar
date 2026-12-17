@@ -1,14 +1,14 @@
 {
   "status": "FULL",
   "status_scope": "HISTORICAL_PRICE_AND_PIVOT",
-  "candidate_count": 14,
-  "checked": 14,
+  "candidate_count": 29,
+  "checked": 29,
   "unknown": 0,
   "history_pivot_unknown": 0,
   "risk_unknown": 8,
   "news_unknown": 0,
-  "review_required": 4,
-  "long_candidates": 3,
+  "review_required": 7,
+  "long_candidates": 18,
   "short_candidates": 11,
   "errors": [],
   "limitations": [

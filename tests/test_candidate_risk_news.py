@@ -74,6 +74,22 @@ class CandidateRiskNewsTests(unittest.TestCase):
         self.assertGreater(result["max_overnight_gap_20d_pct"], 0)
         self.assertLess(result["momentum_5d_pct"], 0)
 
+    def test_long_rules_use_latest_completed_ordinary_candle_and_recent_ath(self):
+        dates = pd.bdate_range(end="2026-11-20", periods=40)
+        highs = [10.0] * 40
+        highs[-15] = 12.0
+        opens, lows, closes = [9.0] * 40, [8.0] * 40, [9.5] * 40
+        opens[-1], lows[-1], closes[-1] = 9.0, 9.0, 10.0
+        frame = pd.DataFrame({"Open": opens, "High": highs, "Low": lows, "Close": closes}, index=dates)
+        result = rn.calculate_history_extremes(frame, "2026-11-20")
+        self.assertTrue(result["long_ath_within_21_sessions"])
+        self.assertTrue(result["long_up_day"])
+        self.assertTrue(result["long_open_equals_low"])
+        highs[-22] = 13.0
+        frame["High"] = highs
+        result = rn.calculate_history_extremes(frame, "2026-11-20")
+        self.assertFalse(result["long_ath_within_21_sessions"])
+
     def test_history_extremes_require_252_sessions_for_52_week_high(self):
         dates = pd.bdate_range(end="2026-11-20", periods=260)
         frame = pd.DataFrame({

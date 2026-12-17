@@ -16,10 +16,10 @@
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
 | Sector Top Tickers | ON_HOLD | 0 | ONBEKEND | ONBEKEND | ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd. |
-| FV Momentum Darvas | CURRENT | 9 | 2026-12-17T02:52:57+00:00 | 9.4 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 3 | 2026-12-17T12:15:50+00:00 | 0.0 | 3 gevalideerde TradingView-tickers opgehaald. |
-| Follow Thrue | CURRENT | 1 | 2026-12-17T12:16:09+00:00 | 0.0 | 1 gevalideerde TradingView-tickers opgehaald. |
-| Blue Sky | CURRENT | 17 | 2026-12-17T02:52:57+00:00 | 9.4 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 9 | 2026-12-17T02:52:57+00:00 | 16.0 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 3 | 2026-12-17T12:15:50+00:00 | 6.6 | 3 gevalideerde TradingView-tickers opgehaald. |
+| Follow Thrue | CURRENT | 1 | 2026-12-17T12:16:09+00:00 | 6.6 | 1 gevalideerde TradingView-tickers opgehaald. |
+| Blue Sky | CURRENT | 17 | 2026-12-17T02:52:57+00:00 | 16.0 | Blue Sky fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **20**. Fundamenteel PASS: **17**; FAIL: **2**; onbekend: **1**; data: **CURRENT**. SW PASS: **3**; SW uitgesloten: **2**; onbekend: **13**. Goedgekeurd voor verdere Long-beoordeling: **0**. Fundamenteel ONBEKEND (niet goedgekeurd): ANET. SW is aanvullende informatie en heeft geen invloed op Long-toelating.
@@ -31,8 +31,10 @@ _Geen kandidaten._
 
 ## 5. HA-signalen
 De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.
-Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **0**.
-_Geen kandidaten._
+Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **1**.
+| Ticker | Sector | Industry | Close | Afstand HA Low % | Pivotleeftijd (dagen) | RVOL 5/21 |
+| --- | --- | --- | --- | --- | --- | --- |
+| TMO | Healthcare | Diagnostics & Research | 706.095 | 4.4 | 1 | 1.068 |
 Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en SMA50): **0**.
 _Geen kandidaten._
 
@@ -42,7 +44,6 @@ Long fundamentals: **CURRENT**; SW Financial Health: **PARTIAL**; IBKR borrow: *
 - **A (LONG):** [S&P 500 Stock in Focus: Agilent (NYSE:A) Reports Its Fiscal Year and Sets New Guidance - Kalkine Media](https://news.google.com/rss/articles/CBMixgFBVV95cUxOd2ZFWGV4MWRKbjZuUERHX3hfYmRwRzVueVhWOU16OWRSc0w4VW9FTEtvWkd5bHBqVVh0Mmw0RTNSTVV4amhlMVRqV2FEaWZEaVlTQ09jdXE4RkEzbTFDcl9YOGpNYmt5SS05RDVXWHItYlBuVTJnS1BpcnRsTjhXUW4td0lZRUdFYXVkOGtOUmxqMU5RYzNnSmNOeVVNNHlsSUFfYjZXMEtEalRoLTZrM3NqZjYzM2tRM0E4TkZIN04tU2RoQ2c?oc=5) — Kalkine Media, 2026-12-16T03:54:00+00:00; signalen: guidance
 - **ANF (LONG):** [Abercrombie & Fitch Co. (NYSE:ANF) Cools Off As Twin Downgrades Trail Its Rally - Kalkine Media](https://news.google.com/rss/articles/CBMitgFBVV95cUxPcFU3dTlPLURrb2RGTXcza0hESFBLYkc2T1Fnei0wTm54dE5xM1BTWlpxZXJFcGF3bmx1OUFwSTRISkh4N1VGV1JrdEp4RjhFZURXYWdhWnFKQS1fbGowWGI0bDZyZ0owdlRzTWhxdTdubU1OcHpobDdKRlVzYmdESFFMWGFqenJPSnRRdjlMOExCVVBmUmY3QmpoODhJMHB4aWdPNHJUNGwzbmJ6RTZGaGNTLWhOdw?oc=5) — Kalkine Media, 2026-12-14T18:53:00+00:00; signalen: downgrade
 - **FOX (LONG):** [Fox Corporation Reports Acquisition of Roku, Inc. and Supplemental Segment Information - Nasdaq](https://news.google.com/rss/articles/CBMiswFBVV95cUxOUzZjS0JQbzBqNERBa3VQRWk4UE00cE5qaXRpeTV3VXo4TUppMklXOXVkYkdwalZ3V3hWc0E1ZGN5elFUa2hhdVpQcFVidkc4WWJmRFpYdllQMFUwaHV3UmxfR3BnVVd2c1Q2UTd6Mkx4azBRdnlqaHZzUnVFMWFPbmhnQzBFSnV5Tzdoa3RCX2JlLWNMWkt0ZU9RVTlPN3pEQkNkX2Z2alJlUzVsZk1rLTBVdw?oc=5) — Nasdaq, 2026-12-16T22:59:00+00:00; signalen: acquisition
-- **FOX (LONG):** [Fox Corp Completes Acquisition of Roku on Nov. 6 - StockTitan](https://news.google.com/rss/articles/CBMinAFBVV95cUxOakV0M3hyS04xeFllYXRaeGxZN2JCRTQ3WGt5SURWRHZGcUxlLV9wbDdGS3ZxUXcwNERhSGJZU1ROdTVJTU16QXNxdXdRRTNQUi1GUGFrYWFwV1VYUkpieWdGSjFEMTZiTklMY2E1TFBWVTg5cGR3ZnJIa0UzcDd5MXN2VVpSMkRGQ0I1VkdIT1JMSkx3UzlKRDl0V1M?oc=5) — StockTitan, 2026-12-16T21:12:53+00:00; signalen: acquisition
 - **TMO (LONG):** [Thermo Fisher Scientific Stock: Session Move, Earnings and Momentum Readings - Kalkine India](https://news.google.com/rss/articles/CBMi7AFBVV95cUxQZkp6Nm1PWVFKbXNyUm5XNkRXLUMzVDJjdE1SQkxMbDM5Vzl5REs3SGZJbkpiTmhhcmxhQ3k0MmJtYWh6eXZFQXFoZVB0Mkp4enI2R1hWY3BacUw1ckRob2JwbmpBUE5LWnRySFdTaGtGc2dQNWludXZaU2pKZ3JTaVIzUFc2ZnJiZnVXc1llVXBaRVE5cmJCX2tyRWZlbTBFMFp3RVNjZ0cwODkxZDF0RjdZdno0ZGFqLUFWbWJTR2o4YnpmeExFRHl3U2NnZm5yRm00Sl9rbGVGZWwwMnhjdEVvWW9IMnlnY3ViLQ?oc=5) — Kalkine India, 2026-12-17T06:32:00+00:00; signalen: earnings
 
 ## 7. Nog niet volledig uitgevoerd

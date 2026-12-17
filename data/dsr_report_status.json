@@ -63,7 +63,7 @@
   "short_technical_candidates": 0,
   "short_borrow_available": 0,
   "short_borrow_unknown": 0,
-  "ha_long_signals": 0,
+  "ha_long_signals": 1,
   "ha_short_signals": 0,
   "pending_components": [
     "Technische Long/Short-scores zijn niet volledig berekend.",

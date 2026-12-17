@@ -20,8 +20,8 @@ class CandidateSessionDateTests(unittest.TestCase):
                 encoding="utf-8",
             )
             fundamentals.write_text(
-                "ticker,sector,industry,technical_score,score_date,fundamental_status\\n"
-                "AAA,Technology,Software,4,2026-11-20,PASS\\n",
+                "ticker,sector,industry,technical_score,score_date,fundamental_status\n"
+                "AAA,Technology,Software,4,2026-11-20,PASS\n",
                 encoding="utf-8",
             )
             borrow.write_text("ticker,status,available_shares,fee_rate_pct\n", encoding="utf-8")

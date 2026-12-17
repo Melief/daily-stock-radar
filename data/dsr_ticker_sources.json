@@ -1,5 +1,5 @@
 {
-  "description": "Canonical DSR ticker sources. Keep source files separate; this configuration is the single source of truth. The HA workflow unions and deduplicates these six sources while retaining source membership.",
+  "description": "Canonical DSR ticker sources. Keep source files separate; this configuration is the single source of truth. The HA workflow unions and deduplicates these five sources while retaining source membership.",
   "sources": [
     {
       "name": "Sector Top Tickers",
@@ -33,14 +33,6 @@
       "refresh_mode": "automatic",
       "max_age_hours": 96,
       "allow_empty": true
-    },
-    {
-      "name": "VYUS holdings",
-      "path": "data/vyus_tickers.csv",
-      "format": "csv",
-      "id": "vyus_holdings",
-      "refresh_mode": "automatic",
-      "max_age_hours": 96
     },
     {
       "name": "Blue Sky",

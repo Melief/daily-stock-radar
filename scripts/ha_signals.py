@@ -33,23 +33,23 @@ STATUS_DIR = ROOT / "data" / "source_status"
 HISTORY_PERIOD = "1y"
 HA_LOOKBACK = 30
 
-# The JSON file is the single source of truth for the six DSR sources.
+# The JSON file is the single source of truth for the five DSR sources.
 SOURCE_CONFIG = ROOT / "data" / "dsr_ticker_sources.json"
 EXPECTED_SOURCES = {
-    "Sector Top Tickers", "FV Momentum Darvas", "Blue Sky", "VYUS holdings",
+    "Sector Top Tickers", "FV Momentum Darvas", "Blue Sky",
     "Simpel Monsters", "Follow Thrue",
 }
-# The existing DSR rule: these two sources must pass both moving averages.
-SMA_FILTER_SOURCES = {"Sector Top Tickers", "VYUS holdings"}
+# The existing DSR rule: Sector Top Tickers must pass both moving averages.
+SMA_FILTER_SOURCES = {"Sector Top Tickers"}
 
 
 def load_source_config():
     config = json.loads(SOURCE_CONFIG.read_text(encoding="utf-8"))
     entries = config.get("sources", [])
     names = {entry.get("name") for entry in entries}
-    if len(entries) != 6 or names != EXPECTED_SOURCES:
+    if len(entries) != 5 or names != EXPECTED_SOURCES:
         raise ValueError(
-            "DSR-bronconfiguratie moet exact de zes afgesproken bronnen bevatten; "
+            "DSR-bronconfiguratie moet exact de vijf afgesproken bronnen bevatten; "
             f"gevonden: {sorted(str(name) for name in names)}"
         )
     sources = []
@@ -173,21 +173,17 @@ def load_universe(include_status: bool = False):
     source_warnings: dict[str, str] = {}
     source_status_rows: list[dict] = []
 
-    hold_vyus = os.getenv("DSR_HOLD_VYUS", "").strip().lower() in {"1", "true", "yes", "on"}
     hold_sector = os.getenv("DSR_HOLD_SECTOR", "").strip().lower() in {"1", "true", "yes", "on"}
 
     for source_name, path, fmt in SOURCES:
         metadata = SOURCE_METADATA.get(source_name, {})
-        source_on_hold = (
-            (source_name == "VYUS holdings" and hold_vyus)
-            or (source_name == "Sector Top Tickers" and hold_sector)
-        )
+        source_on_hold = source_name == "Sector Top Tickers" and hold_sector
         if source_on_hold:
             detail = "ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd."
             source_warnings[source_name] = detail
             if include_status:
                 source_status_rows.append({
-                    "source": source_name, "source_id": metadata.get("id", "vyus_holdings"),
+                    "source": source_name, "source_id": metadata.get("id", ""),
                     "status": "ON_HOLD", "last_attempt_at": "",
                     "last_success_at": "", "age_hours": "", "included": False,
                     "ticker_count": 0, "detail": detail,

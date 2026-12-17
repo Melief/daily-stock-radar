@@ -2,12 +2,6 @@ name: DSR Heikin Ashi signals
 
 on:
   workflow_dispatch:
-    inputs:
-      hold_vyus:
-        description: "VYUS deze DSR-uitvoering tijdelijk overslaan"
-        required: false
-        default: false
-        type: boolean
   schedule:
     # Intraday snapshots during the US regular session (UTC; covers DST transition).
     - cron: "0 14-21 * * 1-5"
@@ -18,8 +12,6 @@ on:
     workflows:
       - "Manual sync Finviz tickers to Google Sheets"
       - "Update TradingView screener tickers"
-      - "VYUS holdings to CSV"
-      - "Import VYUS Top 25 Holdings"
     types: [completed]
     branches: [main]
   push:
@@ -100,7 +92,6 @@ jobs:
         if: steps.schedule.outputs.run == 'true'
         continue-on-error: true
         env:
-          DSR_HOLD_VYUS: ${{ inputs.hold_vyus }}
           DSR_HOLD_SECTOR: "true"
         run: python scripts/ha_signals.py
       - name: Calculate SPX and QQQ market context

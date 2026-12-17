@@ -3,7 +3,7 @@
   "session_date": "2026-12-16",
   "quality_scores": {
     "core_quality": {
-      "score": 87.5,
+      "score": 83.3,
       "band": "GOED BRUIKBAAR",
       "components": [
         {
@@ -19,33 +19,28 @@
         {
           "name": "Bronintegriteit",
           "weight": 15,
-          "coverage_pct": 50.0
+          "coverage_pct": 33.33333333333333
         }
       ]
     },
     "data_coverage": {
-      "score": 77.4,
+      "score": 75.3,
       "band": "GOED BRUIKBAAR",
       "components": [
         {
           "name": "Long fundamentals",
           "weight": 10,
-          "coverage_pct": 95.7
+          "coverage_pct": 94.7
         },
         {
           "name": "Long Simply Wall St",
           "weight": 10,
-          "coverage_pct": 27.8
-        },
-        {
-          "name": "Short borrow",
-          "weight": 10,
-          "coverage_pct": 100.0
+          "coverage_pct": 31.2
         },
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 86.2
+          "coverage_pct": 100.0
         }
       ]
     }
@@ -59,24 +54,23 @@
   "sw_financial_health_status": "PARTIAL",
   "short_borrow_status": "FULL",
   "candidate_risk_news_status": "FULL",
-  "candidate_risk_unknown": 8,
+  "candidate_risk_unknown": 0,
   "candidate_news_unknown": 0,
   "history_pivot_unknown": 0,
-  "entry_risk_status": "PARTIAL",
-  "long_technical_candidates": 23,
+  "entry_risk_status": "FULL",
+  "long_technical_candidates": 19,
   "long_approved_candidates": 0,
-  "short_technical_candidates": 11,
-  "short_borrow_available": 11,
+  "short_technical_candidates": 0,
+  "short_borrow_available": 0,
   "short_borrow_unknown": 0,
   "ha_long_signals": 0,
-  "ha_short_signals": 2,
+  "ha_short_signals": 0,
   "pending_components": [
-    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.",
-    "Entry, EMA8-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig."
+    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
   ],
   "non_blocking_components": [
-    "Long fundamentals: CURRENT; PASS=18, FAIL=4, UNKNOWN=1.",
-    "Simply Wall St: status=PARTIAL, PASS=3, excluded=2, UNKNOWN=14.",
-    "News/event review en risicoverrijking: risk UNKNOWN=8, news UNKNOWN=0, REVIEW=7; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
+    "Long fundamentals: CURRENT; PASS=16, FAIL=2, UNKNOWN=1.",
+    "Simply Wall St: status=PARTIAL, PASS=3, excluded=2, UNKNOWN=12.",
+    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=4; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]
 }

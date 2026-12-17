@@ -7,7 +7,7 @@
     "Technische Long/Short-scores zijn niet volledig berekend.",
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
   ],
-  "generated_at": "2026-12-17T12:05:13+00:00",
+  "generated_at": "2026-12-17T12:07:57+00:00",
   "unique_tickers": 23,
   "unknown_market_data_tickers": 2,
   "source_count": 5,
@@ -74,6 +74,6 @@
   "non_blocking_components": [
     "Long fundamentals: CURRENT; PASS=17, FAIL=2, UNKNOWN=1.",
     "Simply Wall St: status=PARTIAL, PASS=3, excluded=2, UNKNOWN=13.",
-    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=5; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
+    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=4; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]
 }

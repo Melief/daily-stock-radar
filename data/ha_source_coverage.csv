@@ -9,8 +9,10 @@ FV Momentum Darvas,LH,True,OK
 FV Momentum Darvas,SHOP,True,OK
 FV Momentum Darvas,SLDE,True,OK
 FV Momentum Darvas,TMO,True,OK
-Simpel Monsters,,False,BRONFOUT: STALE: 2 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.
-Follow Thrue,,False,BRONFOUT: STALE: 3 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.
+Simpel Monsters,281820,True,ONBEKEND: geen dagkoersen ontvangen
+Simpel Monsters,CDNA,True,OK
+Simpel Monsters,DTL,True,ONBEKEND: geen dagkoersen ontvangen
+Follow Thrue,SHOP,True,OK
 Blue Sky,A,True,OK
 Blue Sky,ANET,True,OK
 Blue Sky,ANF,True,OK

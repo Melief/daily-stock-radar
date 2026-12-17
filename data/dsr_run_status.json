@@ -2,29 +2,25 @@
   "status": "PARTIAL",
   "ha_pipeline_status": "PARTIAL",
   "source_status": "PARTIAL",
-  "analysis_status": "FULL",
+  "analysis_status": "PARTIAL",
   "pending_components": [
+    "Technische Long/Short-scores zijn niet volledig berekend.",
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
   ],
-  "generated_at": "2026-12-17T10:37:33+00:00",
-  "unique_tickers": 20,
-  "unknown_market_data_tickers": 0,
+  "generated_at": "2026-12-17T10:50:23+00:00",
+  "unique_tickers": 23,
+  "unknown_market_data_tickers": 2,
   "source_count": 5,
-  "source_errors": {
-    "Simpel Monsters": "STALE: 2 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.",
-    "Follow Thrue": "STALE: 3 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur."
-  },
+  "source_errors": {},
   "source_warnings": {
-    "Sector Top Tickers": "ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd.",
-    "Simpel Monsters": "STALE: 2 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur.",
-    "Follow Thrue": "STALE: 3 gevalideerde TradingView-tickers opgehaald. | Laatste succesvolle refresh ouder dan 96 uur."
+    "Sector Top Tickers": "ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd."
   },
   "missing_ha_rows": 0,
   "market_context_status": "FULL",
   "market_context_data_status": "FULL",
   "report_status": "PARTIAL",
   "component_status": {
-    "technical_scores": "FULL",
+    "technical_scores": "PARTIAL",
     "long_fundamentals": "PARTIAL",
     "sw_financial_health": "PARTIAL",
     "short_borrow": "FULL",
@@ -33,8 +29,8 @@
   },
   "quality_scores": {
     "core_quality": {
-      "score": 83.3,
-      "band": "GOED BRUIKBAAR",
+      "score": 50.0,
+      "band": "ONVOLDOENDE BASIS",
       "components": [
         {
           "name": "Marktcontext",
@@ -44,28 +40,28 @@
         {
           "name": "Technische analyse",
           "weight": 25,
-          "coverage_pct": 100.0
+          "coverage_pct": 0.0
         },
         {
           "name": "Bronintegriteit",
           "weight": 15,
-          "coverage_pct": 33.33333333333333
+          "coverage_pct": 66.66666666666666
         }
       ]
     },
     "data_coverage": {
-      "score": 75.3,
-      "band": "GOED BRUIKBAAR",
+      "score": 74.8,
+      "band": "BEPERKT BRUIKBAAR",
       "components": [
         {
           "name": "Long fundamentals",
           "weight": 10,
-          "coverage_pct": 94.7
+          "coverage_pct": 95.0
         },
         {
           "name": "Long Simply Wall St",
           "weight": 10,
-          "coverage_pct": 31.2
+          "coverage_pct": 29.4
         },
         {
           "name": "Risico- en nieuwsdata",
@@ -76,8 +72,8 @@
     }
   },
   "non_blocking_components": [
-    "Long fundamentals: CURRENT; PASS=16, FAIL=2, UNKNOWN=1.",
-    "Simply Wall St: status=PARTIAL, PASS=3, excluded=2, UNKNOWN=12.",
+    "Long fundamentals: CURRENT; PASS=17, FAIL=2, UNKNOWN=1.",
+    "Simply Wall St: status=PARTIAL, PASS=3, excluded=2, UNKNOWN=13.",
     "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=4; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
   ]
 }

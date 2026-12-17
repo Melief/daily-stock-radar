@@ -3,8 +3,8 @@
 **Status:** PARTIAL
 
 ## DSR-kwaliteit
-- **Kernkwaliteit:** 83.3/100 — GOED BRUIKBAAR
-- **Datadekking:** 75.3/100 — GOED BRUIKBAAR
+- **Kernkwaliteit:** 50.0/100 — ONVOLDOENDE BASIS
+- **Datadekking:** 74.8/100 — BEPERKT BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -16,13 +16,13 @@
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
 | Sector Top Tickers | ON_HOLD | 0 | ONBEKEND | ONBEKEND | ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd. |
-| FV Momentum Darvas | CURRENT | 9 | 2026-12-17T02:52:57+00:00 | 7.7 | Finviz fetch step |
-| Simpel Monsters | STALE | 0 | 2026-12-12T10:27:35+00:00 | 120.2 | 2 gevalideerde TradingView-tickers opgehaald. / Laatste succesvolle refresh ouder dan 96 uur. |
-| Follow Thrue | STALE | 0 | 2026-12-12T10:27:54+00:00 | 120.2 | 3 gevalideerde TradingView-tickers opgehaald. / Laatste succesvolle refresh ouder dan 96 uur. |
-| Blue Sky | CURRENT | 17 | 2026-12-17T02:52:57+00:00 | 7.7 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 9 | 2026-12-17T02:52:57+00:00 | 8.0 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 3 | 2026-12-17T10:49:20+00:00 | 0.0 | 3 gevalideerde TradingView-tickers opgehaald. |
+| Follow Thrue | CURRENT | 1 | 2026-12-17T10:49:38+00:00 | 0.0 | 1 gevalideerde TradingView-tickers opgehaald. |
+| Blue Sky | CURRENT | 17 | 2026-12-17T02:52:57+00:00 | 8.0 | Blue Sky fetch step |
 
 ## 3. Long
-Technisch gekwalificeerd: **19**. Fundamenteel PASS: **16**; FAIL: **2**; onbekend: **1**; data: **CURRENT**. SW PASS: **3**; SW uitgesloten: **2**; onbekend: **12**. Goedgekeurd voor verdere Long-beoordeling: **0**. Fundamenteel ONBEKEND (niet goedgekeurd): ANET. SW is aanvullende informatie en heeft geen invloed op Long-toelating.
+Technisch gekwalificeerd: **20**. Fundamenteel PASS: **17**; FAIL: **2**; onbekend: **1**; data: **CURRENT**. SW PASS: **3**; SW uitgesloten: **2**; onbekend: **13**. Goedgekeurd voor verdere Long-beoordeling: **0**. Fundamenteel ONBEKEND (niet goedgekeurd): ANET. SW is aanvullende informatie en heeft geen invloed op Long-toelating.
 _Geen kandidaten._
 
 ## 4. Short
@@ -46,6 +46,7 @@ Long fundamentals: **CURRENT**; SW Financial Health: **PARTIAL**; IBKR borrow: *
 - **TMO (LONG):** [Thermo Fisher Scientific Stock: Session Move, Earnings and Momentum Readings - Kalkine India](https://news.google.com/rss/articles/CBMi7AFBVV95cUxQZkp6Nm1PWVFKbXNyUm5XNkRXLUMzVDJjdE1SQkxMbDM5Vzl5REs3SGZJbkpiTmhhcmxhQ3k0MmJtYWh6eXZFQXFoZVB0Mkp4enI2R1hWY3BacUw1ckRob2JwbmpBUE5LWnRySFdTaGtGc2dQNWludXZaU2pKZ3JTaVIzUFc2ZnJiZnVXc1llVXBaRVE5cmJCX2tyRWZlbTBFMFp3RVNjZ0cwODkxZDF0RjdZdno0ZGFqLUFWbWJTR2o4YnpmeExFRHl3U2NnZm5yRm00Sl9rbGVGZWwwMnhjdEVvWW9IMnlnY3ViLQ?oc=5) — Kalkine India, 2026-12-17T06:32:00+00:00; signalen: earnings
 
 ## 7. Nog niet volledig uitgevoerd
+- Technische Long/Short-scores zijn niet volledig berekend.
 - Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.
 
 Er worden geen koop- of shortacties gepubliceerd zolang pivot, stop, 2R en de bijbehorende technische haalbaarheid niet volledig zijn geverifieerd.

@@ -5,6 +5,7 @@ ANF,Blue Sky,Consumer Cyclical,Apparel Retail,3,PASS,6,2026-11-30,https://simply
 ARGX,Blue Sky,Healthcare,Biotechnology,4,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
 ATEN,Blue Sky,Technology,Software - Infrastructure,4,PASS,,,,ONBEKEND
 AVPT,Blue Sky;FV Momentum Darvas,Technology,Software - Infrastructure,4,PASS,,,,ONBEKEND
+CDNA,Simpel Monsters,Healthcare,Diagnostics & Research,5,PASS,,,,ONBEKEND
 CSCO,Blue Sky,Technology,Communication Equipment,4,PASS,,,,ONBEKEND
 DGX,Blue Sky;FV Momentum Darvas,Healthcare,Diagnostics & Research,4,PASS,3,2026-11-21,https://simplywall.st/stocks/us/healthcare/nyse-dgx/quest-diagnostics,EXCLUDED
 FFIV,Blue Sky,Technology,Software - Infrastructure,4,PASS,,,,ONBEKEND
@@ -13,7 +14,7 @@ GCT,Blue Sky,Technology,Software - Infrastructure,4,PASS,6,2026-11-30,https://si
 HNGE,Blue Sky;FV Momentum Darvas,Healthcare,Health Information Services,5,PASS,,,,ONBEKEND
 KNSA,Blue Sky,Healthcare,Drug Manufacturers - Specialty & Generic,5,PASS,6,2026-11-21,https://simplywall.st/stocks/us/pharmaceuticals-biotech/nasdaq-knsa/kiniksa-pharmaceuticals-international,PASS
 LH,Blue Sky;FV Momentum Darvas,Healthcare,Diagnostics & Research,4,PASS,3,2026-11-21,https://simplywall.st/stocks/us/healthcare/nyse-lh/labcorp-holdings,EXCLUDED
-SHOP,FV Momentum Darvas,Technology,Software - Application,5,PASS,,,,ONBEKEND
+SHOP,FV Momentum Darvas;Follow Thrue,Technology,Software - Application,5,PASS,,,,ONBEKEND
 SN,Blue Sky,Consumer Cyclical,"Furnishings, Fixtures & Appliances",4,PASS,,,,ONBEKEND
 SXT,Blue Sky,Basic Materials,Specialty Chemicals,5,FAIL,,,,NIET_BEOORDEELD_FUNDAMENTEEL_UITGESLOTEN
 TMO,FV Momentum Darvas,Healthcare,Diagnostics & Research,3,PASS,,,,ONBEKEND

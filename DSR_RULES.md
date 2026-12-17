@@ -23,9 +23,9 @@ De DSR-universum wordt gevormd door deze vijf bronnen, samengevoegd en ontdubbel
 4. Simpel Monsters — `data/simpel_monsters_tickers.csv`
 5. Follow Thrue — `data/follow_thrue_tickers.csv`
 
-Geen TradingView-bron toevoegen. Blue Sky is de expliciet afgesproken zesde bron en wordt als afzonderlijke bron getoond; het is geen vervanging van FV Momentum Darvas.
+Geen TradingView-bron toevoegen. Blue Sky wordt als afzonderlijke bron getoond; het is geen vervanging van FV Momentum Darvas.
 
-Blue Sky wordt afzonderlijk ververst via `scripts/test_blue_sky.py` en daarna samen met de andere vijf bronnen opgenomen in de HA-merge via `data/dsr_ticker_sources.json`. De bronbestanden blijven gescheiden; de gecombineerde tickerlijst wordt ontdubbeld en behoudt per ticker alle bronvermeldingen.
+Blue Sky wordt afzonderlijk ververst via `scripts/test_blue_sky.py` en daarna samen met de overige bronnen opgenomen in de HA-merge via `data/dsr_ticker_sources.json`. De bronbestanden blijven gescheiden; de gecombineerde tickerlijst wordt ontdubbeld en behoudt per ticker alle bronvermeldingen.
 
 Toon per ticker altijd de bron of alle bronnen waaruit de ticker afkomstig is. Gebruik in de presentatie de namen **FV Momentum Darvas** en **Blue Sky** voor de twee afzonderlijke Finviz-bronnen.
 

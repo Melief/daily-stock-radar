@@ -121,7 +121,7 @@ De automatische eerste controle gebruikt Yahoo Finance quoteSummary-velden: mark
 ### Aanvullende verplichte Long-entryvoorwaarden
 
 Een Long-kandidaat moet gelijktijdig aan alle onderstaande voorwaarden voldoen op basis van de laatst voltooide reguliere sessie en gewone OHLC-candles:
-- De hoogste High uit de volledige beschikbare koershistorie (ATH) is ten minste eenmaal bereikt in de laatste 21 voltooide handelsdagen.
+- ATH wordt al door de gebruikte screeners afgedwongen en wordt daarom niet opnieuw als DSR-entryvoorwaarde gecontroleerd.
 - Close > Open (up day).
 - Open = Low.
 - De bestaande technische gate blijft verplicht: technische score minimaal 3/5, slotkoers boven SMA20 én SMA50.

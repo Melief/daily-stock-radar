@@ -16,14 +16,14 @@
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
 | Sector Top Tickers | ON_HOLD | 0 | ONBEKEND | ONBEKEND | ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd. |
-| FV Momentum Darvas | CURRENT | 9 | 2026-12-17T02:52:57+00:00 | 5.4 | Finviz fetch step |
-| Simpel Monsters | STALE | 0 | 2026-12-12T10:27:35+00:00 | 117.8 | 2 gevalideerde TradingView-tickers opgehaald. / Laatste succesvolle refresh ouder dan 96 uur. |
-| Follow Thrue | STALE | 0 | 2026-12-12T10:27:54+00:00 | 117.8 | 3 gevalideerde TradingView-tickers opgehaald. / Laatste succesvolle refresh ouder dan 96 uur. |
-| VYUS holdings | CURRENT | 25 | 2026-12-16T13:45:21+00:00 | 18.5 | 25 gevalideerde VYUS-tickers opgehaald. |
-| Blue Sky | CURRENT | 17 | 2026-12-17T02:52:57+00:00 | 5.4 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 9 | 2026-12-17T02:52:57+00:00 | 5.6 | Finviz fetch step |
+| Simpel Monsters | STALE | 0 | 2026-12-12T10:27:35+00:00 | 118.0 | 2 gevalideerde TradingView-tickers opgehaald. / Laatste succesvolle refresh ouder dan 96 uur. |
+| Follow Thrue | STALE | 0 | 2026-12-12T10:27:54+00:00 | 118.0 | 3 gevalideerde TradingView-tickers opgehaald. / Laatste succesvolle refresh ouder dan 96 uur. |
+| VYUS holdings | CURRENT | 25 | 2026-12-16T13:45:21+00:00 | 18.7 | 25 gevalideerde VYUS-tickers opgehaald. |
+| Blue Sky | CURRENT | 17 | 2026-12-17T02:52:57+00:00 | 5.6 | Blue Sky fetch step |
 
 ## 3. Long
-Technisch gekwalificeerd: **23**. Fundamenteel PASS: **18**; FAIL: **4**; onbekend: **1**; data: **CURRENT**. SW PASS: **3**; SW uitgesloten: **2**; onbekend: **14**. Goedgekeurd voor verdere Long-beoordeling: **0**. Externe financiële gegevens zijn aanvullend; ONBEKEND blijft ONBEKEND en geeft geen Long-goedkeuring.
+Technisch gekwalificeerd: **23**. Fundamenteel PASS: **18**; FAIL: **4**; onbekend: **1**; data: **CURRENT**. SW PASS: **3**; SW uitgesloten: **2**; onbekend: **14**. Goedgekeurd voor verdere Long-beoordeling: **0**. Fundamenteel ONBEKEND (niet goedgekeurd): ANET. SW is aanvullende informatie en heeft geen invloed op Long-toelating.
 _Geen kandidaten._
 
 ## 4. Short
@@ -39,7 +39,7 @@ Technisch gekwalificeerd: **11**. IBKR beschikbaar: **11**; IBKR onbekend: **0**
 | HUBS | VYUS holdings | Technology | Software - Application | DOWN | 4 | 173.28/188.15 · BEARISH -7.91% WIDENING |  | 162.61 | 173.276 | 6.56 | 141.278 | ONBEKEND | 166.71 | 2026-12-11 | OK | DOORBRAAK_BEVESTIGD | 2026-12-15 | 162.92 | 166.0425 | 2202000 | AVAILABLE | 0.4081 | 1200000 | 8.46 | 1.88 | 406.94 | 🔴 40.0% ████░░░░░░ | 881.13 | 🔴 18.5% ██░░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 | INTU | VYUS holdings | Technology | Software - Application | DOWN | 4 | 275.70/285.67 · BEARISH -3.49% WIDENING |  | 269.89 | 275.7002 | 2.15 | 258.2696 | 2R_DOEL_ONDER_STEUN | 267.78 | 2026-12-15 | OK | GEEN_DOORBRAAK | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | AVAILABLE | 0.25 | 4000000 | 3.09 | 2.3 | 679.26 | 🔴 39.7% ████░░░░░░ | 813.7 | 🔴 33.2% ███░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 | IT | VYUS holdings | Technology | Information Technology Services | DOWN | 3 | 177.73/183.06 · BEARISH -2.91% WIDENING |  | 172.58 | 177.729 | 2.98 | 162.282 | 2R_DOEL_ONDER_STEUN | 178.05 | 2026-12-11 | OK | DOORBRAAK_BEVESTIGD | 2026-12-14 | 176.02 | 177.2375 | 928400 | AVAILABLE | 0.2782 | 900000 | 14.17 | 5.59 | 256.9 | 🔴 67.2% ███████░░░ | 584.01 | 🔴 29.5% ███░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
-| TEAM | VYUS holdings | Technology | Software - Application | DOWN | 4 | 127.96/138.71 · BULL-TRAP -7.75% NARROWING |  | 122.45 | 127.9592 | 4.5 | 111.4316 | 2R_DOEL_BOVEN_STEUN | 132.13 | 2026-12-09 | OK | DOORBRAAK_BEVESTIGD | 2026-12-10 | 128.5 | 130.14 | 2835100 | AVAILABLE | 0.4081 | 5300000 | 3.0 | 1.27 | 229.96 | 🔴 53.2% █████░░░░░ | 483.13 | 🔴 25.3% ███░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
+| TEAM | VYUS holdings | Technology | Software - Application | DOWN | 4 | 127.96/138.71 · BULL-TRAP -7.75% NARROWING |  | 122.45 | 127.9592 | 4.5 | 111.4316 | 2R_DOEL_BOVEN_STEUN | 132.13 | 2026-12-09 | OK | DOORBRAAK_BEVESTIGD | 2026-12-10 | 128.5 | 130.14 | 2835100 | AVAILABLE | 0.4081 | 5300000 | ONBEKEND | ONBEKEND | 229.96 | 🔴 53.2% █████░░░░░ | 483.13 | 🔴 25.3% ███░░░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 | WDAY | VYUS holdings | Technology | Software - Application | DOWN | 4 | 165.76/173.20 · BEARISH -4.29% WIDENING |  | 160.31 | 165.7585 | 3.4 | 149.413 | 2R_DOEL_ONDER_STEUN | 165.22 | 2026-12-10 | OK | DOORBRAAK_BEVESTIGD | 2026-12-11 | 163.99 | 165.1775 | 2464200 | AVAILABLE | 0.4081 | 1600000 | 7.35 | 5.3 | 227.49 | 🔴 70.5% ███████░░░ | 311.28 | 🔴 51.5% █████░░░░░ | UNKNOWN | WACHTEN OP ACTUELE CONSOLIDATIEPIVOT |
 
 ## 5. HA-signalen
@@ -57,7 +57,6 @@ Historische koers-/pivotcontrole: **FULL**; historie/pivot UNKNOWN: 0; risk UNKN
 Long fundamentals: **CURRENT**; SW Financial Health: **PARTIAL**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
 - **ANF (LONG):** [Abercrombie & Fitch Co. (NYSE:ANF) Cools Off As Twin Downgrades Trail Its Rally - Kalkine Media](https://news.google.com/rss/articles/CBMitgFBVV95cUxPcFU3dTlPLURrb2RGTXcza0hESFBLYkc2T1Fnei0wTm54dE5xM1BTWlpxZXJFcGF3bmx1OUFwSTRISkh4N1VGV1JrdEp4RjhFZURXYWdhWnFKQS1fbGowWGI0bDZyZ0owdlRzTWhxdTdubU1OcHpobDdKRlVzYmdESFFMWGFqenJPSnRRdjlMOExCVVBmUmY3QmpoODhJMHB4aWdPNHJUNGwzbmJ6RTZGaGNTLWhOdw?oc=5) — Kalkine Media, 2026-12-14T18:53:00+00:00; signalen: downgrade
 - **ACN (SHORT):** [India Tech Stocks’ Lead Over Asian Peers Faces Accenture Earnings Test - Bloomberg](https://news.google.com/rss/articles/CBMitgFBVV95cUxNemFBZHJrMHJNMnhsSWdBRFpPMTgtWWhFeGZVZmR0ejdXZzlXX3B6cVlKbkN2YUNWeDl6UXBLVVhRdjhKejlfOHBRbVBUa3ZEbExTQ0thQnhWb3ZhS1RCTVk1cHhGb21NRzdVWF9CT0VBQWg5dWJNYjJyVklpYUxSMkM2UGhfRXBXa2RfaXY4dVc3ZHY3cVA2UzdTSzJ2R29FZG9TZzdMd043V3o4WWFRVHhqRGJHQQ?oc=5) — Bloomberg, 2026-12-17T05:24:00+00:00; signalen: earnings
-- **CRM (SHORT):** [Salesforce (NYSE:CRM) Stock Falls 2.7% After Analyst Downgrade - MarketBeat](https://news.google.com/rss/articles/CBMiugFBVV95cUxPWXJQMWp0Z3UtVEtxTm84eUJ6cHNBSDVuZGNpWGU1ODFiNUlYSWpuQWZqcVBIUHF6VGxBUDFBdkRaZ0U3RWp5eXN4UFFMRmk2ZjJGclYtOVc2WTRVeGdaSnBQc0JERmVBYUFWZmdtWW4zNWlWd0hyY0U2VWdSZlJ3bkhRaVd3NXdXTGpmZVV3dUVkNW03UmxkZjg5empjQXFEekQ0RXZkTWQ2RWRGdUlVekZXVXNELVVHN3c?oc=5) — MarketBeat, 2026-12-16T22:07:44+00:00; signalen: downgrade
 - **CRM (SHORT):** [Salesforce Gets a Wall Street Downgrade As Growth Risks Mount - Benzinga](https://news.google.com/rss/articles/CBMizwFBVV95cUxOaVo5WmVscWY1ZnZsaUFuQkc3U29LRlR0bWc1MUE4bnNXd1hON3ROWmNEYUJFNGRfdUt4U1hsVkVCc2p1bTFnT2JXdEl0WUluMXB3UHpyVnE0LVprWXlWVVdSb0R5UWRQQWk1QnlVU28xUGdJV0w5clpSRTU5QVlLTnRkQk5FTFFEcGpldm9kNE5GMDRSSmhRcms5RjdmVjFtUXVPMG9oeVRyX0xwdlVJbUp0a2tTZXFKX1lTbWlvcUpqODljaEI1QVI1QVhUSVU?oc=5) — Benzinga, 2026-12-16T18:48:46+00:00; signalen: downgrade
 - **GDDY (SHORT):** [RBC Capital downgrades GoDaddy to Sector Perform, keeps $95 target - scanx.trade](https://news.google.com/rss/articles/CBMiugFBVV95cUxNSm5HM1RqMWdLRXd3QWVNdmVqOTBTeHNqcEYxeHhseXNuMXpCbGVsTjV5RUFkcmRqMVdlSm03a1kxVmt0eEx5enFQMUxFMjBFcGVZZWxVcy1UUnJ1ZEFDRllLVVZLR2k0cGJOVk9tdFQzRnE3WW12SHhIOTBGVzZ5cTlXSGRYMERlejFEQjFQYUd3S3RIaUNCbllRd0hEbFlRalRMSHZTRkVtMTZtdFdoRzRwanZqSzM3TFE?oc=5) — scanx.trade, 2026-12-12T19:30:41+00:00; signalen: downgrade
 

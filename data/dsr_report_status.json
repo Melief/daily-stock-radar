@@ -53,7 +53,6 @@
   "technical_score_status": "FULL",
   "long_fundamental_status": "PARTIAL",
   "long_fundamental_data_status": "CURRENT",
-  "fundamental_unknown_excluded_by_sw": [],
   "unresolved_fundamental_unknown": [
     "ANET"
   ],

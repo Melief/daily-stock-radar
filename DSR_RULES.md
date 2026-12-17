@@ -15,14 +15,13 @@ Doel: een betrouwbare, compacte dagelijkse beleggingsanalyse. De markt, kandidat
 
 ## 2. Vaste tickerbronnen
 
-De DSR-universum wordt gevormd door deze zes bronnen, samengevoegd en ontdubbeld:
+De DSR-universum wordt gevormd door deze vijf bronnen, samengevoegd en ontdubbeld:
 
 1. Sector Top Tickers — `tickers.txt`
 2. FV Momentum Darvas — `finviz_tickers.csv` en `finviz_url.txt`; bestandsnamen/URL niet hernoemen
 3. Blue Sky — `data/blue_sky_tickers.csv` en `blue_sky_url.txt`
-4. VYUS holdings — `data/vyus_tickers.csv`
-5. Simpel Monsters — `data/simpel_monsters_tickers.csv`
-6. Follow Thrue — `data/follow_thrue_tickers.csv`
+4. Simpel Monsters — `data/simpel_monsters_tickers.csv`
+5. Follow Thrue — `data/follow_thrue_tickers.csv`
 
 Geen TradingView-bron toevoegen. Blue Sky is de expliciet afgesproken zesde bron en wordt als afzonderlijke bron getoond; het is geen vervanging van FV Momentum Darvas.
 
@@ -50,7 +49,6 @@ Broncontrole vermeldt aantallen per bron, totaal ingelezen tickers, aantal uniek
 - Sector Top Tickers is handmatig beheerd en wordt als `MANUAL` weergegeven; er wordt geen automatische verversingstijd verzonnen.
 - `data/dsr_source_status.csv` rapporteert bronactualiteit; `data/dsr_run_status.json` rapporteert afzonderlijk bronstatus, HA-pipeline, technische analysebeschikbaarheid en de DSR-status.
 - Zolang marktcontext, volledige Long-/Short-selectie, SW-controle, short-risicocontrole, nieuwscontrole en het geconsolideerde dagrapport niet zijn geïmplementeerd, blijft de totale DSR-status PARTIAL. Een volledig geslaagde HA-pipeline mag nooit als VOLLEDIGE DSR worden aangeduid.
-- De VYUS-verversing loopt op werkdagen om 03:45 Amsterdam (01:45 UTC in de zomer, 02:45 UTC in de winter). De definitieve DSR-ochtendrun loopt om 04:00 Amsterdam (02:00 UTC in de zomer, 03:00 UTC in de winter). Beide tijden worden DST-veilig gecontroleerd; de frequentie blijft op werkdagen dagelijks. De VYUS scheduled workflow triggert niet afzonderlijk een extra HA-run; de 04:00 DSR-snapshot verwerkt de vernieuwde of expliciet mislukte VYUS-status.
 
 ## 3. Marktbeeld
 
@@ -138,7 +136,6 @@ SW Financial Health is uitsluitend aanvullende informatie voor Long-kandidaten. 
 - Geverifieerde SW-score lager dan 4/6: toon de score en markeer deze als aandachtspunt; sluit de kandidaat niet uit.
 - SW onbekend, ontbrekend, verouderd of niet verifieerbaar: toon ONBEKEND; dit blokkeert de Long-selectie of verdere beoordeling niet.
 - SW mag nooit een ontbrekende of afgekeurde fundamentele controle compenseren; de fundamentele PASS blijft verplicht.
-- VYUS: hergebruik een eerder vastgelegde, betrouwbare SW-beoordeling; voer niet dagelijks onnodig dezelfde controle opnieuw uit. Als er geen betrouwbare eerdere score is of een relevante aanleiding tot hercontrole bestaat, markeer de score als onbekend totdat deze is geverifieerd.
 - Leg score, controledatum en bron vast zodat hergebruik controleerbaar is. Deze registratie is informatief en geen voorwaarde voor publicatie of toelating.
 - De handmatig op de openbare Simply Wall St-website geverifieerde scores worden vastgelegd in `data/sw_financial_health.csv` met score 0–6, controledatum en de exacte bron-URL. De software scrapt Simply Wall St niet en gebruikt geen betaalde API. Ontbrekende of ongeldige registraties blijven ONBEKEND; scores van 0–3/6 worden als aandachtspunt getoond en sluiten niet uit.
 - SW is alleen aanvullende informatie voor Long. Haal geen SW-scores op voor Short.
@@ -233,7 +230,7 @@ Rood uitsluitend bij concrete verslechtering, risico of reden om te vermijden. V
 Een rapport mag alleen **VOLLEDIGE DSR** heten als de verplichte onderdelen daadwerkelijk zijn uitgevoerd.
 
 Controleer vóór publicatie:
-- [ ] Zes bronnen verwerkt; bronfouten en dekking gemeld.
+- [ ] Vijf bronnen verwerkt; bronfouten en dekking gemeld.
 - [ ] Bron, sector en industry voor iedere ticker vermeld of expliciet ONBEKEND.
 - [ ] Marktbeeld SPX/QQQ gecontroleerd.
 - [ ] Long technische selectie uitgevoerd.

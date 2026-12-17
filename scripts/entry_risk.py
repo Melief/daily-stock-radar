@@ -248,7 +248,8 @@ def build_rows() -> list[dict]:
                 raw_ema_distance = (close_value / ema_value - 1) * 100
                 ema_distance = round(raw_ema_distance, 2)
                 ema_pass = close_value >= ema_value and raw_ema_distance < 5
-            flags = [news_row.get(key) for key in ("long_ath_within_21_sessions", "long_up_day", "long_open_equals_low")]
+            # ATH is already enforced by the upstream screeners; do not gate it again here.
+            flags = [news_row.get(key) for key in ("long_up_day", "long_open_equals_low")]
             known = all(str(value).strip().lower() in {"true", "false", "1", "0"} for value in flags)
             conditions_pass = all(str(value).strip().lower() in {"true", "1"} for value in flags)
             if ema_pass is None or not known:

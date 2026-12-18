@@ -12,6 +12,7 @@ import json
 import re
 import sys
 import time
+import warnings
 from datetime import timedelta
 from pathlib import Path
 
@@ -23,6 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from scripts.source_status import evaluate_status
+from scripts.yahoo_symbols import is_krx_ticker, yahoo_symbol
 
 OUT = ROOT / "data" / "ha_signals.csv"
 COVERAGE_OUT = ROOT / "data" / "ha_source_coverage.csv"
@@ -280,25 +282,26 @@ def unknown_row(ticker: str, sources: set[str], reason: str) -> dict:
     }
 
 
-def _normalise_daily_index(frame: pd.DataFrame) -> pd.DataFrame:
-    """Flatten Yahoo columns and normalize daily bars to New York calendar dates."""
+def _normalise_daily_index(frame: pd.DataFrame, timezone: str = "America/New_York") -> pd.DataFrame:
+    """Flatten Yahoo columns and normalize daily bars to exchange-local dates."""
     data = frame.copy()
     if isinstance(data.columns, pd.MultiIndex):
         data.columns = data.columns.get_level_values(0)
     index = pd.DatetimeIndex(data.index)
     if index.tz is not None:
-        index = index.tz_convert("America/New_York").tz_localize(None)
+        index = index.tz_convert(timezone).tz_localize(None)
     data.index = index.normalize()
     return data
 
 
 def _merge_targeted_daily_bar(
-    daily: pd.DataFrame, targeted: pd.DataFrame, expected_date
+    daily: pd.DataFrame, targeted: pd.DataFrame, expected_date,
+    timezone: str = "America/New_York",
 ) -> pd.DataFrame:
     """Merge a date-scoped Yahoo response without mixing timezone-aware indexes."""
     needed = ["Open", "High", "Low", "Close", "Volume"]
-    base = _normalise_daily_index(daily)
-    extra = _normalise_daily_index(targeted)
+    base = _normalise_daily_index(daily, timezone)
+    extra = _normalise_daily_index(targeted, timezone)
     if not all(column in extra.columns for column in needed):
         raise ValueError("gerichte Yahoo-aanvraag mist OHLCV-kolommen")
     extra = extra[needed].dropna(subset=["Open", "High", "Low", "Close"])
@@ -315,8 +318,10 @@ def _merge_targeted_daily_bar(
 
 def calculate(ticker: str, sources: set[str]) -> dict:
     try:
+        yahoo_ticker = yahoo_symbol(ticker)
+        krx_ticker = is_krx_ticker(ticker)
         daily = yf.download(
-            ticker, period=HISTORY_PERIOD, interval="1d", auto_adjust=False,
+            yahoo_ticker, period=HISTORY_PERIOD, interval="1d", auto_adjust=False,
             progress=False, threads=False, timeout=25
         )
         if daily is None or daily.empty:
@@ -331,6 +336,57 @@ def calculate(ticker: str, sources: set[str]) -> dict:
         if len(daily) < 55:
             raise ValueError(f"onvoldoende historie voor SMA50/volume: {len(daily)} handelsdagen")
 
+        if krx_ticker:
+            # Use the Korean exchange clock: a completed KRX daily bar must not
+            # be treated as an unfinished bar merely because NYSE is open.
+            now_utc = pd.Timestamp.now(tz="UTC")
+            today_kr = now_utc.tz_convert("Asia/Seoul").date()
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", UserWarning)
+                calendar = mcal.get_calendar("XKRX")
+                schedule = calendar.schedule(
+                    start_date=today_kr - timedelta(days=14),
+                    end_date=today_kr,
+                )
+            closed_sessions = schedule[
+                schedule["market_close"] <= now_utc
+            ]
+            if closed_sessions.empty:
+                raise ValueError("geen laatst afgeronde KRX-sessie gevonden")
+            expected_completed_date = closed_sessions.index[-1].date()
+
+            daily = _normalise_daily_index(daily, "Asia/Seoul")
+            daily = daily[daily.index <= pd.Timestamp(expected_completed_date)]
+            if daily.empty or pd.Timestamp(daily.index[-1]).date() < expected_completed_date:
+                start = expected_completed_date.isoformat()
+                end = (expected_completed_date + timedelta(days=1)).isoformat()
+                targeted = yf.Ticker(yahoo_ticker).history(
+                    start=start, end=end, interval="1d", auto_adjust=False,
+                    prepost=False, actions=False, repair=False, keepna=False,
+                    timeout=25, raise_errors=True,
+                )
+                if targeted is None or targeted.empty:
+                    actual = pd.Timestamp(daily.index[-1]).date() if not daily.empty else "geen"
+                    raise ValueError(
+                        "KRX-dagdata niet bijgewerkt tot de laatste afgeronde sessie: "
+                        f"verwacht {expected_completed_date}, ontvangen {actual}; "
+                        "gerichte Yahoo-aanvraag leverde geen koersdata"
+                    )
+                daily = _merge_targeted_daily_bar(
+                    daily, targeted, expected_completed_date, "Asia/Seoul"
+                )
+
+            completed = daily.copy()
+            latest = completed.iloc[-1]
+            signal_frame = completed.tail(HA_LOOKBACK)
+            data_status = "OK"
+            actual_completed_date = pd.Timestamp(completed.index[-1]).date()
+            if actual_completed_date != expected_completed_date:
+                raise ValueError(
+                    "KRX-dagdata niet bijgewerkt tot de laatste afgeronde sessie: "
+                    f"verwacht {expected_completed_date}, ontvangen {actual_completed_date}"
+                )
+        else:
         # Determine whether the NYSE regular session is actually open.
         # The calendar also handles holidays and early closes.
         now_et = pd.Timestamp.now(tz="America/New_York")
@@ -349,7 +405,7 @@ def calculate(ticker: str, sources: set[str]) -> dict:
         if session_is_open:
             try:
                 intra = yf.download(
-                    ticker, period="5d", interval="5m", auto_adjust=False,
+                    yahoo_ticker, period="5d", interval="5m", auto_adjust=False,
                     progress=False, threads=False, timeout=25
                 )
                 if intra is not None and not intra.empty:
@@ -428,7 +484,7 @@ def calculate(ticker: str, sources: set[str]) -> dict:
             # and signal frames without changing the HA/volume calculations.
             start = expected_completed_date.isoformat()
             end = (expected_completed_date + timedelta(days=1)).isoformat()
-            targeted = yf.Ticker(ticker).history(
+            targeted = yf.Ticker(yahoo_ticker).history(
                 start=start, end=end, interval="1d", auto_adjust=False,
                 prepost=False, actions=False, repair=False, keepna=False,
                 timeout=25, raise_errors=True,
@@ -483,7 +539,7 @@ def calculate(ticker: str, sources: set[str]) -> dict:
         # Yahoo Finance company classification for the DSR display.
         # Missing metadata remains blank; it must not be guessed.
         try:
-            info = yf.Ticker(ticker).info or {}
+            info = yf.Ticker(yahoo_ticker).info or {}
             sector = info.get("sector") or ""
             industry = info.get("industry") or ""
         except Exception as exc:

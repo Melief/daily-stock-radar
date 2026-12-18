@@ -15,10 +15,10 @@
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 7 | 2026-12-18T19:19:54+00:00 | 3.3 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 3 | 2026-12-17T23:56:52+00:00 | 22.7 | 3 gevalideerde TradingView-tickers opgehaald. |
-| Follow Thrue | CURRENT | 7 | 2026-12-17T23:57:11+00:00 | 22.7 | 7 gevalideerde TradingView-tickers opgehaald. |
-| Blue Sky | CURRENT | 20 | 2026-12-18T19:19:54+00:00 | 3.3 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 7 | 2026-12-18T19:19:54+00:00 | 3.8 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 3 | 2026-12-17T23:56:52+00:00 | 23.1 | 3 gevalideerde TradingView-tickers opgehaald. |
+| Follow Thrue | CURRENT | 7 | 2026-12-17T23:57:11+00:00 | 23.1 | 7 gevalideerde TradingView-tickers opgehaald. |
+| Blue Sky | CURRENT | 20 | 2026-12-18T19:19:54+00:00 | 3.8 | Blue Sky fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **26**. Fundamenteel PASS: **25**; FAIL: **1**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **3**.

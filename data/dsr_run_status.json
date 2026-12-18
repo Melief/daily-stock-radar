@@ -7,7 +7,7 @@
     "Technische Long/Short-scores zijn niet volledig berekend.",
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
   ],
-  "generated_at": "2026-12-18T08:59:20+00:00",
+  "generated_at": "2026-12-18T11:29:10+00:00",
   "unique_tickers": 30,
   "unknown_market_data_tickers": 2,
   "source_count": 5,
@@ -49,7 +49,7 @@
       ]
     },
     "data_coverage": {
-      "score": 95.9,
+      "score": 100.0,
       "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
@@ -60,12 +60,12 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 91.7
+          "coverage_pct": 100.0
         }
       ]
     }
   },
   "non_blocking_components": [
-    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=2, REVIEW=4; deze optionele gegevens worden niet als PASS behandeld."
+    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

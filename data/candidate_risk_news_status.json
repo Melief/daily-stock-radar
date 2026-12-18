@@ -5,15 +5,12 @@
   "checked": 24,
   "unknown": 0,
   "history_unknown": 0,
-  "risk_unknown": 2,
-  "news_unknown": 2,
-  "review_required": 4,
+  "risk_unknown": 0,
+  "news_unknown": 0,
+  "review_required": 2,
   "long_candidates": 24,
   "short_candidates": 0,
-  "errors": [
-    "IBN: HTTP Error 429: Too Many Requests",
-    "TMO: HTTP Error 429: Too Many Requests"
-  ],
+  "errors": [],
   "limitations": [
     "NO_RESULTS betekent geen geïndexeerde Google News RSS-resultaten binnen 7 dagen; het bewijst niet dat er geen nieuws of gebeurtenisrisico bestaat.",
     "Short interest, days-to-cover, ATR en gaps zijn bronafhankelijke ruwe gegevens; er worden geen niet-afgesproken risicodrempels toegepast.",

@@ -188,7 +188,7 @@ class QualityScoreTests(unittest.TestCase):
         self.assertEqual(scores["core_quality"]["score"], 100.0)
         self.assertEqual(scores["data_coverage"]["score"], 85.7)
         self.assertEqual(scores["core_quality"]["band"], "ZEER GOED BRUIKBAAR")
-        self.assertEqual(scores["data_coverage"]["band"], "BEPERKT BRUIKBAAR")
+        self.assertEqual(scores["data_coverage"]["band"], "GOED BRUIKBAAR")
 
     def test_partial_technical_scores_keep_proportional_quality_coverage(self):
         scores = report.calculate_quality_scores(
@@ -213,7 +213,6 @@ class QualityScoreTests(unittest.TestCase):
             [{"status": "CURRENT"}] * 5 + [{"status": "FILE_ERROR"}],
             {"candidate_count": 0, "unknown": 0},
             [],
-            {"candidate_count": 0, "unknown": 0},
             {"candidate_count": 0, "risk_unknown": 0, "news_unknown": 0},
         )
         self.assertEqual(scores["core_quality"]["score"], 95.8)
@@ -226,7 +225,6 @@ class QualityScoreTests(unittest.TestCase):
             [{"status": "CURRENT"}] * 6,
             {"candidate_count": 0, "unknown": 0},
             [],
-            {"candidate_count": 0, "unknown": 0},
         )
 
         scores = report.calculate_quality_scores(

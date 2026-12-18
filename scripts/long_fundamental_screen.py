@@ -11,6 +11,8 @@ from pathlib import Path
 import pandas as pd
 import yfinance as yf
 
+from scripts.yahoo_symbols import yahoo_symbol_candidates
+
 ROOT = Path(__file__).resolve().parents[1]
 SCORES = ROOT / "data" / "technical_scores.csv"
 OUTPUT = ROOT / "data" / "long_fundamentals.csv"
@@ -185,7 +187,15 @@ def main() -> int:
     for index, candidate in candidates.reset_index(drop=True).iterrows():
         ticker = str(candidate["ticker"]).strip().upper()
         try:
-            info = yf.Ticker(ticker).info or {}
+            info = {}
+            for yahoo_symbol in yahoo_symbol_candidates(ticker):
+                try:
+                    candidate_info = yf.Ticker(yahoo_symbol).info or {}
+                    if candidate_info:
+                        info = candidate_info
+                        break
+                except Exception:
+                    continue
             if not has_usable_fundamental_data(info):
                 raise RuntimeError("Yahoo Finance quoteSummary returned no usable fundamental fields (possible Invalid Crumb, access block or rate limit).")
             result = evaluate_fundamentals(info, str(candidate.get("sector", "")),

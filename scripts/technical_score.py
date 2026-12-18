@@ -219,8 +219,6 @@ def main() -> int:
                 "relative_vs_qqq_pct": round(price["momentum_21d_pct"] - qqq, 3),
                 "higher_highs_higher_lows": price["higher_highs_higher_lows"],
                 "lower_highs_lower_lows": price["lower_highs_lower_lows"],
-                "pivot_resistance_20d": price["pivot_resistance_20d"],
-                "pivot_support_20d": price["pivot_support_20d"],
                 "long_score": scores["long_score"],
                 "short_score": scores["short_score"],
                 "long_components": json.dumps(scores["long_components"], ensure_ascii=False),

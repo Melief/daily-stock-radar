@@ -102,7 +102,6 @@ def analyse_price_history(frame: pd.DataFrame, expected_date: str) -> dict:
         float(recent["High"].max()) < float(prior["High"].max())
         and float(recent["Low"].min()) < float(prior["Low"].min())
     )
-    previous_20 = data.iloc[-21:-1]
     return {
         "date": actual_date,
         "close": round(latest_close, 4),
@@ -118,8 +117,6 @@ def analyse_price_history(frame: pd.DataFrame, expected_date: str) -> dict:
         "ema_momentum_status": ema_status,
         "higher_highs_higher_lows": bool(higher_structure),
         "lower_highs_lower_lows": bool(lower_structure),
-        "pivot_resistance_20d": round(float(previous_20["High"].max()), 4),
-        "pivot_support_20d": round(float(previous_20["Low"].min()), 4),
     }
 
 
@@ -198,8 +195,6 @@ def main() -> int:
         ticker = str(ha_row.get("ticker", "")).strip().upper()
         base = {key: ha_row.get(key, "") for key in ("ticker", "sources", "sector", "industry", "date", "close",
                 "ha_day_type", "ha_strong_signal", "ha_strong_down_signal",
-                "last_ha_long_stop", "last_ha_long_stop_date",
-                "last_ha_short_stop", "last_ha_short_stop_date",
                 "above_sma20", "above_sma50",
                 "sma20", "sma50", "daily_volume", "rvol_5_21", "volume_trend_3d", "status")}
         try:
@@ -241,7 +236,7 @@ def main() -> int:
                    "ema8": "", "ema21": "", "ema8_distance_pct": "", "ema21_distance_pct": "", "ema_gap_pct": "", "ema_gap_direction": "",
                    "ema_momentum_status": "", "relative_vs_spx_pct": "", "relative_vs_qqq_pct": "",
                    "higher_highs_higher_lows": "", "lower_highs_lower_lows": "",
-                   "pivot_resistance_20d": "", "pivot_support_20d": "", "long_score": "", "short_score": "",
+                   "long_score": "", "short_score": "",
                    "long_components": "", "short_components": "", "score_status": "ONBEKEND",
                    "score_date": session or "", "error": str(exc)}
         rows.append(row)

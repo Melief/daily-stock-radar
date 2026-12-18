@@ -1,11 +1,11 @@
 {
-  "status": "FULL",
-  "operational_status": "OK",
+  "status": "PARTIAL",
+  "operational_status": "PARTIAL",
   "technical_coverage_accepted": true,
   "session_date": "2026-12-18",
   "quality_scores": {
     "core_quality": {
-      "score": 89.0,
+      "score": 81.1,
       "band": "GOED BRUIKBAAR",
       "components": [
         {
@@ -16,17 +16,17 @@
         {
           "name": "Technische analyse",
           "weight": 25,
-          "coverage_pct": 93.5
+          "coverage_pct": 94.7
         },
         {
           "name": "Bronintegriteit",
           "weight": 15,
-          "coverage_pct": 66.66666666666666
+          "coverage_pct": 33.33333333333333
         }
       ]
     },
     "data_coverage": {
-      "score": 100.0,
+      "score": 99.4,
       "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
@@ -35,9 +35,14 @@
           "coverage_pct": 100.0
         },
         {
-          "name": "Risico- en nieuwsdata",
+          "name": "Short borrow",
           "weight": 10,
           "coverage_pct": 100.0
+        },
+        {
+          "name": "Risico- en nieuwsdata",
+          "weight": 10,
+          "coverage_pct": 98.3
         }
       ]
     }
@@ -48,18 +53,20 @@
   "unresolved_fundamental_unknown": [],
   "short_borrow_status": "FULL",
   "candidate_risk_news_status": "FULL",
-  "candidate_risk_unknown": 0,
+  "candidate_risk_unknown": 1,
   "candidate_news_unknown": 0,
-  "long_technical_candidates": 26,
-  "long_approved_candidates": 3,
-  "short_technical_candidates": 0,
-  "short_borrow_available": 0,
+  "long_technical_candidates": 31,
+  "long_approved_candidates": 5,
+  "short_technical_candidates": 1,
+  "short_borrow_available": 1,
   "short_borrow_unknown": 0,
   "ha_long_signals": 1,
   "ha_short_signals": 0,
-  "pending_components": [],
+  "pending_components": [
+    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
+  ],
   "non_blocking_components": [
-    "Technische analyse: 93.5% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=6; deze optionele gegevens worden niet als PASS behandeld."
+    "Technische analyse: 94.7% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
+    "News/event review en risicoverrijking: risk UNKNOWN=1, news UNKNOWN=0, REVIEW=7; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

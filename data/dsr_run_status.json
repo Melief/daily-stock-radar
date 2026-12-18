@@ -1,19 +1,24 @@
 {
-  "status": "FULL",
+  "status": "PARTIAL",
   "ha_pipeline_status": "PARTIAL",
-  "source_status": "FULL",
+  "source_status": "PARTIAL",
   "analysis_status": "PARTIAL",
-  "pending_components": [],
-  "generated_at": "2026-12-18T23:06:06+00:00",
-  "unique_tickers": 31,
+  "pending_components": [
+    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
+  ],
+  "generated_at": "2026-12-18T23:58:18+00:00",
+  "unique_tickers": 38,
   "unknown_market_data_tickers": 2,
   "source_count": 4,
   "source_errors": {},
-  "source_warnings": {},
+  "source_warnings": {
+    "FV Momentum Darvas": "STALE_FALLBACK: Finviz fetch step | Laatste refresh mislukte; vorige succesvolle data gebruikt.",
+    "Blue Sky": "STALE_FALLBACK: Blue Sky fetch step | Laatste refresh mislukte; vorige succesvolle data gebruikt."
+  },
   "missing_ha_rows": 0,
   "market_context_status": "FULL",
   "market_context_data_status": "FULL",
-  "report_status": "FULL",
+  "report_status": "PARTIAL",
   "component_status": {
     "technical_scores": "PARTIAL",
     "long_fundamentals": "FULL",
@@ -23,7 +28,7 @@
   },
   "quality_scores": {
     "core_quality": {
-      "score": 89.0,
+      "score": 81.1,
       "band": "GOED BRUIKBAAR",
       "components": [
         {
@@ -34,17 +39,17 @@
         {
           "name": "Technische analyse",
           "weight": 25,
-          "coverage_pct": 93.5
+          "coverage_pct": 94.7
         },
         {
           "name": "Bronintegriteit",
           "weight": 15,
-          "coverage_pct": 66.66666666666666
+          "coverage_pct": 33.33333333333333
         }
       ]
     },
     "data_coverage": {
-      "score": 100.0,
+      "score": 99.4,
       "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
@@ -53,15 +58,20 @@
           "coverage_pct": 100.0
         },
         {
-          "name": "Risico- en nieuwsdata",
+          "name": "Short borrow",
           "weight": 10,
           "coverage_pct": 100.0
+        },
+        {
+          "name": "Risico- en nieuwsdata",
+          "weight": 10,
+          "coverage_pct": 98.3
         }
       ]
     }
   },
   "non_blocking_components": [
-    "Technische analyse: 93.5% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=6; deze optionele gegevens worden niet als PASS behandeld."
+    "Technische analyse: 94.7% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
+    "News/event review en risicoverrijking: risk UNKNOWN=1, news UNKNOWN=0, REVIEW=7; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

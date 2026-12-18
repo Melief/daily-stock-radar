@@ -71,6 +71,14 @@ def _coverage_ratio(total, unknown) -> float | None:
     return (total_value - unknown_value) / total_value
 
 
+def _technical_coverage_acceptable(tech_status: dict) -> bool:
+    """Allow an operational DSR when at least 90% of technical ticker data is known."""
+    coverage = _coverage_ratio(
+        tech_status.get("total_tickers"), tech_status.get("unknown")
+    )
+    return coverage is not None and coverage >= 0.90
+
+
 def _quality_band(score: float | None) -> str:
     if score is None:
         return "ONBEKEND"
@@ -419,8 +427,9 @@ def build_report() -> tuple[str, dict]:
     pending = []
     if market.get("status") != "FULL" or market.get("data_status") != "FULL":
         pending.append("SPX/QQQ-marktcontext ontbreekt of is verouderd.")
-    if tech_status.get("status") != "FULL":
-        pending.append("Technische Long/Short-scores zijn niet volledig berekend.")
+    technical_coverage_acceptable = _technical_coverage_acceptable(tech_status)
+    if tech_status.get("status") != "FULL" and not technical_coverage_acceptable:
+        pending.append("Technische Long/Short-scores hebben minder dan 90% datadekking.")
     if source_warnings:
         pending.append("Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.")
     fundamental_unknown_tickers = {
@@ -431,6 +440,14 @@ def build_report() -> tuple[str, dict]:
     # External financial, borrow and news data remain visible as non-blocking
     # enrichments. UNKNOWN never becomes PASS and therefore cannot approve a Long.
     non_blocking_components = []
+    if tech_status.get("status") != "FULL" and technical_coverage_acceptable:
+        total = as_float(tech_status.get("total_tickers")) or 0
+        unknown = as_float(tech_status.get("unknown")) or 0
+        coverage_pct = _coverage_ratio(total, unknown) * 100
+        non_blocking_components.append(
+            f"Technische analyse: {coverage_pct:.1f}% datadekking; "
+            f"{int(unknown)} ticker(s) ONBEKEND en daarom niet goedgekeurd."
+        )
     if (fundamental_status.get("status") != "FULL"
             or fundamental_status.get("data_status", "UNKNOWN") != "CURRENT"
             or fundamental_status.get("unknown", 0)
@@ -458,6 +475,8 @@ def build_report() -> tuple[str, dict]:
     report_status = "FULL" if not pending else "PARTIAL"
     details = {
         "status": report_status,
+        "operational_status": "OK" if report_status == "FULL" else "PARTIAL",
+        "technical_coverage_accepted": technical_coverage_acceptable,
         "session_date": session,
         "quality_scores": quality_scores,
         "technical_score_status": tech_status.get("status", "ONBEKEND"),
@@ -487,9 +506,9 @@ def build_report() -> tuple[str, dict]:
     if unresolved_fundamental_unknown:
         long_summary += " Fundamenteel ONBEKEND (niet goedgekeurd): " + ", ".join(unresolved_fundamental_unknown) + "."
     lines = [
-        f"# DAILY STOCK RADAR — {'VOLLEDIGE DSR' if report_status == 'FULL' else 'GEDEELTELIJKE DSR'}",
+        f"# DAILY STOCK RADAR — {'OPERATIONEEL OK' if technical_coverage_acceptable and tech_status.get('status') != 'FULL' else ('VOLLEDIGE DSR' if report_status == 'FULL' else 'GEDEELTELIJKE DSR')}",
         f"**Gegevensdatum:** {session}  ",
-        f"**Status:** {report_status}",
+        f"**Status:** {'OK' if technical_coverage_acceptable and tech_status.get('status') != 'FULL' and report_status == 'FULL' else report_status}",
         "",
         "## DSR-kwaliteit",
         f"- **Kernkwaliteit:** {quality_scores['core_quality']['score']}/100 — {quality_scores['core_quality']['band']}",

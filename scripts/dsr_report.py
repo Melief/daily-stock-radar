@@ -51,6 +51,14 @@ def as_bool(value):
     return None
 
 
+def inside_day_up_day_label(risk: dict) -> str:
+    inside_day = as_bool(risk.get("long_inside_day"))
+    up_day = as_bool(risk.get("long_up_day"))
+    if inside_day is None or up_day is None:
+        return "ONBEKEND"
+    return "JA" if inside_day and up_day else "NEE"
+
+
 def clean(value) -> str:
     if value is None or (isinstance(value, float) and pd.isna(value)):
         return "ONBEKEND"
@@ -334,7 +342,7 @@ def build_report() -> tuple[str, dict]:
         long_table.append([
             ticker, candidate.get("sources", ""), candidate.get("sector", ""),
             candidate.get("industry", ""), ha.get("ha_day_type", tech.get("ha_day_type", "")),
-            candidate.get("technical_score", ""), ema_summary(tech),
+            inside_day_up_day_label(risk), candidate.get("technical_score", ""), ema_summary(tech),
             entry.get("entry_eligibility", "ONBEKEND"), entry.get("ema8_distance_pct", ""),
             tech.get("ema21_distance_pct", ""), entry.get("entry", tech.get("close_completed", "")),
             risk.get("high_52w", ""), proximity_bar(risk.get("distance_to_52w_high_pct"), "52w"),
@@ -523,7 +531,7 @@ def build_report() -> tuple[str, dict]:
         "",
         "## 3. Long",
         long_summary,
-        _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Score", "EMA8/21", "Entrystatus", "Afstand EMA8 %", "Afstand EMA21 %", "Koers", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "RVOL 5/21", "EPS-groei YoY %", "Nieuws", "Actie"], long_table),
+        _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Inside Day + Up Day", "Score", "EMA8/21", "Entrystatus", "Afstand EMA8 %", "Afstand EMA21 %", "Koers", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "RVOL 5/21", "EPS-groei YoY %", "Nieuws", "Actie"], long_table),
         "",
         "## 4. Short",
         f"Technisch gekwalificeerd: **{short_tech_count}**. IBKR beschikbaar: **{borrow_available}**; "

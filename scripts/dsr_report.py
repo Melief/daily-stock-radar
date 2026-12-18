@@ -507,7 +507,7 @@ def build_report() -> tuple[str, dict]:
         "## 4. Short",
         f"Technisch gekwalificeerd: **{short_tech_count}**. IBKR beschikbaar: **{borrow_available}**; "
         f"IBKR onbekend: **{borrow_unknown}**.",
-        _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Score", "EMA8/21", "SW", "Koers", "Borrow", "Fee %", "Shares", "Short float %", "DTC", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "Nieuws", "Actie"], short_table),
+        _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Score", "EMA8/21", "Koers", "Borrow", "Fee %", "Shares", "Short float %", "DTC", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "Nieuws", "Actie"], short_table),
         "",
         "## 5. HA-signalen",
         "De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.",

@@ -43,14 +43,22 @@ class DsrReportTests(unittest.TestCase):
         self.assertTrue(report.proximity_bar(12, "ath").startswith("🟠 88.0%"))
         self.assertTrue(report.proximity_bar(20, "ath").startswith("🔴 80.0%"))
 
-    def test_ha_lists_use_confirmed_21_8_pivot_flags(self):
+    def test_ha_long_requires_pivot_and_ema8_above_ema21_on_signal_day(self):
         rows = [
-            {"ticker": "OLD", "ha_pivot_up": "False", "ha_pivot_down": "False"},
-            {"ticker": "LONG", "ha_pivot_up": "True", "ha_pivot_down": "False"},
-            {"ticker": "SHORT", "ha_pivot_up": "False", "ha_pivot_down": "True"},
-            {"ticker": "ORDINARY", "ha_strong_signal": "True", "ha_strong_down_signal": "True"},
+            {"ticker": "PASS", "ha_pivot_up": "True", "ema8_above_ema21_signal": "True",
+             "ha_pivot_down": "False"},
+            {"ticker": "EQUAL", "ha_pivot_up": "True", "ema8_above_ema21_signal": "False",
+             "ha_pivot_down": "False"},
+            {"ticker": "BELOW", "ha_pivot_up": "True", "ema8_above_ema21_signal": "False",
+             "ha_pivot_down": "False"},
+            {"ticker": "UNKNOWN", "ha_pivot_up": "True", "ema8_above_ema21_signal": "",
+             "ha_pivot_down": "False"},
+            {"ticker": "NO_PIVOT", "ha_pivot_up": "False", "ema8_above_ema21_signal": "True",
+             "ha_pivot_down": "False"},
+            {"ticker": "SHORT", "ha_pivot_up": "False", "ema8_above_ema21_signal": "False",
+             "ha_pivot_down": "True"},
         ]
-        self.assertEqual([r["ticker"] for r in report.select_ha_long_signals(rows)], ["LONG"])
+        self.assertEqual([r["ticker"] for r in report.select_ha_long_signals(rows)], ["PASS"])
         self.assertEqual([r["ticker"] for r in report.select_ha_short_signals(rows)], ["SHORT"])
 
     def test_long_technical_gate_requires_close_above_both_smas_not_sma_alignment(self):

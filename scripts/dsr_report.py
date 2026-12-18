@@ -261,7 +261,11 @@ def select_long_technical_candidates(technical_rows: list[dict]) -> list[dict]:
 
 
 def select_ha_long_signals(ha_rows: list[dict]) -> list[dict]:
-    return [row for row in ha_rows if as_bool(row.get("ha_pivot_up")) is True]
+    return [
+        row for row in ha_rows
+        if as_bool(row.get("ha_pivot_up")) is True
+        and as_bool(row.get("ema8_above_ema21_signal")) is True
+    ]
 
 
 def select_ha_short_signals(ha_rows: list[dict]) -> list[dict]:

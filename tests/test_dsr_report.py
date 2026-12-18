@@ -10,7 +10,7 @@ from scripts import dsr_report as report
 
 
 class DsrReportTests(unittest.TestCase):
-    def test_long_requires_ha_up_fundamental_technical_and_ordinary_candle_rules(self):
+    def test_long_uses_ordinary_ohlc_without_ha_dependency(self):
         tickers = ("PASS", "NO_ATH", "DOWN_DAY", "NO_OPEN_LOW", "BELOW_SMA",
                    "LOW_SCORE", "FUND_FAIL", "HA_DOWN", "HA_UNKNOWN")
         fundamentals = [{"ticker": t, "fundamental_status": "PASS"} for t in tickers]
@@ -23,10 +23,10 @@ class DsrReportTests(unittest.TestCase):
             "long_open_equals_low": "True"} for t in tickers]
         risk[2]["long_up_day"] = "False"
         risk[3]["long_open_equals_low"] = "False"
-        ha = [{"ticker": t, "ha_day_type": "UP"} for t in tickers if t != "HA_UNKNOWN"]
-        ha[-1]["ha_day_type"] = "DOWN"
-        selected = report.select_long_candidates(fundamentals, technical, risk, ha)
-        self.assertEqual([row["ticker"] for row in selected], ["PASS", "NO_ATH"])
+        # HA DOWN and missing HA data must not exclude an otherwise valid Long.
+        selected = report.select_long_candidates(fundamentals, technical, risk)
+        self.assertEqual([row["ticker"] for row in selected],
+                         ["PASS", "NO_ATH", "HA_DOWN", "HA_UNKNOWN"])
 
     def test_short_requires_technical_score_and_existing_sma_alignment(self):
         rows = [

@@ -208,27 +208,24 @@ def proximity_bar(distance_to_high, kind: str) -> str:
 
 
 def select_long_candidates(
-    fundamental_rows: list[dict], technical_rows: list[dict], risk_rows: list[dict],
-    ha_rows: list[dict]
+    fundamental_rows: list[dict], technical_rows: list[dict], risk_rows: list[dict]
 ) -> list[dict]:
-    """Require HA UP plus the ordinary-candle, technical and fundamental Long rules."""
+    """Require ordinary-candle, technical and fundamental Long rules; HA is separate."""
     tech_by_ticker = {str(row.get("ticker", "")).strip().upper(): row for row in technical_rows}
     risk_by_ticker = {
         str(row.get("ticker", "")).strip().upper(): row
         for row in risk_rows if str(row.get("candidate_type", "")).strip().upper() == "LONG"
     }
-    ha_by_ticker = {str(row.get("ticker", "")).strip().upper(): row for row in ha_rows}
     approved = []
     for fundamental in fundamental_rows:
         ticker = str(fundamental.get("ticker", "")).strip().upper()
-        tech, risk, ha = tech_by_ticker.get(ticker), risk_by_ticker.get(ticker), ha_by_ticker.get(ticker)
+        tech, risk = tech_by_ticker.get(ticker), risk_by_ticker.get(ticker)
         score = as_float(tech.get("long_score")) if tech else None
         if (fundamental.get("fundamental_status") != "PASS"
                 or tech is None or tech.get("score_status") != "OK" or score is None or score < 3
                 or as_bool(tech.get("above_sma20_completed")) is not True
                 or as_bool(tech.get("above_sma50_completed")) is not True
                 or risk is None
-                or ha is None or str(ha.get("ha_day_type", "")).strip().upper() != "UP"
                 # ATH is enforced upstream by the screeners; do not re-check it here.
                 or as_bool(risk.get("long_up_day")) is not True
                 or as_bool(risk.get("long_open_equals_low")) is not True):
@@ -314,7 +311,7 @@ def build_report() -> tuple[str, dict]:
         for row in entry_risk_rows
     }
 
-    long_candidates = select_long_candidates(fundamentals, technical, risk_rows, ha_rows)
+    long_candidates = select_long_candidates(fundamentals, technical, risk_rows)
     short_candidates = select_short_candidates(technical)
     session = (market.get("session_date") or
                (technical[0].get("score_date") if technical else "ONBEKEND"))

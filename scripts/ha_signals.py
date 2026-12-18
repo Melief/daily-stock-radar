@@ -9,7 +9,6 @@ from __future__ import annotations
 
 import csv
 import json
-import os
 import re
 import sys
 import time
@@ -33,23 +32,20 @@ STATUS_DIR = ROOT / "data" / "source_status"
 HISTORY_PERIOD = "1y"
 HA_LOOKBACK = 30
 
-# The JSON file is the single source of truth for the five DSR sources.
+# The JSON file is the single source of truth for the four DSR sources.
 SOURCE_CONFIG = ROOT / "data" / "dsr_ticker_sources.json"
 EXPECTED_SOURCES = {
-    "Sector Top Tickers", "FV Momentum Darvas", "Blue Sky",
-    "Simpel Monsters", "Follow Thrue",
+    "FV Momentum Darvas", "Blue Sky", "Simpel Monsters", "Follow Thrue",
 }
-# The existing DSR rule: Sector Top Tickers must pass both moving averages.
-SMA_FILTER_SOURCES = {"Sector Top Tickers"}
 
 
 def load_source_config():
     config = json.loads(SOURCE_CONFIG.read_text(encoding="utf-8"))
     entries = config.get("sources", [])
     names = {entry.get("name") for entry in entries}
-    if len(entries) != 5 or names != EXPECTED_SOURCES:
+    if len(entries) != 4 or names != EXPECTED_SOURCES:
         raise ValueError(
-            "DSR-bronconfiguratie moet exact de vijf afgesproken bronnen bevatten; "
+            "DSR-bronconfiguratie moet exact de vier afgesproken bronnen bevatten; "
             f"gevonden: {sorted(str(name) for name in names)}"
         )
     sources = []
@@ -173,23 +169,8 @@ def load_universe(include_status: bool = False):
     source_warnings: dict[str, str] = {}
     source_status_rows: list[dict] = []
 
-    hold_sector = os.getenv("DSR_HOLD_SECTOR", "").strip().lower() in {"1", "true", "yes", "on"}
-
     for source_name, path, fmt in SOURCES:
         metadata = SOURCE_METADATA.get(source_name, {})
-        source_on_hold = source_name == "Sector Top Tickers" and hold_sector
-        if source_on_hold:
-            detail = "ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd."
-            source_warnings[source_name] = detail
-            if include_status:
-                source_status_rows.append({
-                    "source": source_name, "source_id": metadata.get("id", ""),
-                    "status": "ON_HOLD", "last_attempt_at": "",
-                    "last_success_at": "", "age_hours": "", "included": False,
-                    "ticker_count": 0, "detail": detail,
-                })
-            print(f"BRON ON HOLD [{source_name}]: niet ingelezen.")
-            continue
         try:
             tickers = read_source(
                 path, fmt, allow_empty=bool(metadata.get("allow_empty", source_name == "FV Momentum Darvas"))
@@ -287,8 +268,8 @@ def unknown_row(ticker: str, sources: set[str], reason: str) -> dict:
         "sma50": "",
         "above_sma20": "",
         "above_sma50": "",
-        "sma20_50_filter_required": bool(sources & SMA_FILTER_SOURCES),
-        "sma20_50_filter_pass": "ONBEKEND" if sources & SMA_FILTER_SOURCES else "NVT",
+        "sma20_50_filter_required": False,
+        "sma20_50_filter_pass": "NVT",
         "daily_volume": "",
         "average_volume_5d": "",
         "average_volume_21d": "",
@@ -599,8 +580,6 @@ def calculate(ticker: str, sources: set[str]) -> dict:
         else:
             trend = "ONBEKEND"
 
-        requires_filter = bool(sources & SMA_FILTER_SOURCES)
-        filter_pass = bool(above20 and above50) if requires_filter else "NVT"
         return {
             "ticker": ticker,
             "sector": sector,
@@ -631,8 +610,8 @@ def calculate(ticker: str, sources: set[str]) -> dict:
             "sma50": round(sma50, 4),
             "above_sma20": bool(above20),
             "above_sma50": bool(above50),
-            "sma20_50_filter_required": requires_filter,
-            "sma20_50_filter_pass": filter_pass,
+            "sma20_50_filter_required": False,
+            "sma20_50_filter_pass": "NVT",
             "daily_volume": int(latest["Volume"]),
             "average_volume_5d": int(avg5) if not pd.isna(avg5) else "",
             "average_volume_21d": int(avg21) if not pd.isna(avg21) else "",
@@ -703,14 +682,6 @@ def main() -> int:
     coverage_rows = []
     result_tickers = set(results["ticker"].astype(str))
     for source_name, _, _ in SOURCES:
-        if source_name in source_warnings and source_warnings[source_name].startswith("ON_HOLD:"):
-            coverage_rows.append({
-                "source": source_name,
-                "ticker": "",
-                "ha_row_present": False,
-                "ha_status": "ON HOLD: tijdelijk uitgesloten op verzoek",
-            })
-            continue
         if source_name in source_errors:
             coverage_rows.append({
                 "source": source_name,

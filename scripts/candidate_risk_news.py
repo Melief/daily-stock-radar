@@ -201,7 +201,7 @@ def calculate_history_extremes(frame: pd.DataFrame, expected_date: str) -> dict:
                  and float(latest_signal["Low"]) > float(previous_signal["Low"]))
             if previous_signal is not None else ""
         ),
-        "long_open_equals_low": bool(abs(float(latest_signal["Open"]) - float(latest_signal["Low"])) <= max(abs(float(latest_signal["Low"]), 1.0) * 1e-8),
+        "long_open_equals_low": bool(abs(float(latest_signal["Open"]) - float(latest_signal["Low"])) <= max(abs(float(latest_signal["Low"])), 1.0) * 1e-8),
         "distance_to_ath_pct": round((ath - close) / ath * 100.0, 2) if ath > 0 else "",
         "history_extremes_status": "PARTIAL",
     }

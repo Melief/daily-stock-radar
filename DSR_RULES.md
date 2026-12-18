@@ -6,8 +6,8 @@ Doel: een betrouwbare, compacte dagelijkse beleggingsanalyse. De markt, kandidat
 ## 1. Algemene uitvoeringsregels
 
 1. Gebruik de laatst voltooide reguliere Amerikaanse handelssessie. Vermeld de datum van de koersgegevens.
-2. Gebruik uitsluitend daadwerkelijk beschikbare en controleerbare gegevens. Verzin geen koers, score, pivot, sector, industry, volume, SW-score of short-beschikbaarheid.
-3. Maak onderscheid tussen: ingelezen, technisch gecontroleerd, fundamenteel gecontroleerd en SW-gecontroleerd.
+2. Gebruik uitsluitend daadwerkelijk beschikbare en controleerbare gegevens. Verzin geen koers, score, pivot, sector, industry, volume of short-beschikbaarheid.
+3. Maak onderscheid tussen: ingelezen, technisch gecontroleerd en fundamenteel gecontroleerd.
 4. Ontbrekende of onbetrouwbare gegevens worden expliciet als ONBEKEND vermeld. Onbekend is nooit hetzelfde als akkoord.
 5. Een ontbrekende controle mag de rest van het rapport niet stilzwijgend goedkeuren. Rapporteer de beperking en geef geen definitief positief actieadvies waarvoor de controle ontbreekt.
 6. Wijzig bestaande bronbestanden, berekeningen, instellingen en uitvoerfrequenties niet zonder aantoonbare noodzaak en voorafgaande analyse.
@@ -48,7 +48,7 @@ Broncontrole vermeldt aantallen per bron, totaal ingelezen tickers, aantal uniek
 - Een verlopen of nooit succesvol opgehaalde automatische bron wordt uitgesloten. Andere geldige bronnen blijven verwerkt.
 - Sector Top Tickers is handmatig beheerd en wordt als `MANUAL` weergegeven; er wordt geen automatische verversingstijd verzonnen.
 - `data/dsr_source_status.csv` rapporteert bronactualiteit; `data/dsr_run_status.json` rapporteert afzonderlijk bronstatus, HA-pipeline, technische analysebeschikbaarheid en de DSR-status.
-- Zolang marktcontext, volledige Long-/Short-selectie, SW-controle, short-risicocontrole, nieuwscontrole en het geconsolideerde dagrapport niet zijn geïmplementeerd, blijft de totale DSR-status PARTIAL. Een volledig geslaagde HA-pipeline mag nooit als VOLLEDIGE DSR worden aangeduid.
+- Zolang marktcontext, volledige Long-/Short-selectie, short-risicocontrole, nieuwscontrole en het geconsolideerde dagrapport niet zijn geïmplementeerd, blijft de totale DSR-status PARTIAL. Een volledig geslaagde HA-pipeline mag nooit als VOLLEDIGE DSR worden aangeduid.
 
 ## 3. Marktbeeld
 
@@ -122,20 +122,8 @@ Een Long-kandidaat moet gelijktijdig aan alle onderstaande voorwaarden voldoen o
 - Close > Open (up day).
 - Open = Low.
 - De bestaande technische gate blijft verplicht: technische score minimaal 3/5, slotkoers boven SMA20 én SMA50.
-- De fundamentele PASS-controle blijft verplicht. Simply Wall St is uitsluitend aanvullende informatie en mag een Long-kandidaat niet blokkeren. De EMA8-entryregel blijft behouden: koers boven EMA8 en minder dan 5% erboven. EMA8- en EMA21-afstand worden afzonderlijk getoond als (Close / EMA) - 1.
+- De fundamentele PASS-controle blijft verplicht. De EMA8-entryregel blijft behouden: koers boven EMA8 en minder dan 5% erboven. EMA8- en EMA21-afstand worden afzonderlijk getoond als (Close / EMA) - 1.
 - Ontbrekende koersgegevens of onbekende voorwaarden leveren geen goedgekeurde Long op. De Short-selectie en Short-regels blijven ongewijzigd.
-
-### Simply Wall St. (SW) — nice-to-know verrijking
-
-SW Financial Health is uitsluitend aanvullende informatie voor Long-kandidaten. De controle is instabiel en is daarom geen harde selectievoorwaarde.
-
-- SW 4/6, 5/6 of 6/6: toon de score als positieve aanvullende context.
-- Geverifieerde SW-score lager dan 4/6: toon de score en markeer deze als aandachtspunt; sluit de kandidaat niet uit.
-- SW onbekend, ontbrekend, verouderd of niet verifieerbaar: toon ONBEKEND; dit blokkeert de Long-selectie of verdere beoordeling niet.
-- SW mag nooit een ontbrekende of afgekeurde fundamentele controle compenseren; de fundamentele PASS blijft verplicht.
-- Leg score, controledatum en bron vast zodat hergebruik controleerbaar is. Deze registratie is informatief en geen voorwaarde voor publicatie of toelating.
-- De handmatig op de openbare Simply Wall St-website geverifieerde scores worden vastgelegd in `data/sw_financial_health.csv` met score 0–6, controledatum en de exacte bron-URL. De software scrapt Simply Wall St niet en gebruikt geen betaalde API. Ontbrekende of ongeldige registraties blijven ONBEKEND; scores van 0–3/6 worden als aandachtspunt getoond en sluiten niet uit.
-- SW is alleen aanvullende informatie voor Long. Haal geen SW-scores op voor Short.
 
 ### Entry-beoordeling
 
@@ -155,7 +143,7 @@ Technische kenmerken:
 - steunbreuk en volumeconfirmatie;
 - technische score 3/5 tot en met 5/5.
 
-Geen fundamentele Long-filters en geen SW-score toepassen op Short.
+Geen fundamentele Long-filters.
 
 Verplichte risicoanalyse vóór een Short-actieadvies:
 - short interest en days-to-cover;
@@ -175,14 +163,14 @@ Mogelijke acties:
 
 De DSR berekent geen Short-stop-loss, risico-percentage of 2R-koersdoel. Short-selectie, borrow- en nieuwsrisico blijven afzonderlijk zichtbaar.
 
-De Short-tabel toont een lege SW-kolom, uitsluitend om de kolommen uit te lijnen met de Long-tabel. Haal geen SW-scores op, bereken of beoordeel ze niet voor Short.
+
 
 ## 7. Nieuws en gebeurtenissen
 
 Controleer voor serieuze kandidaten relevante recente informatie, waaronder earnings, outlook/guidance, contracten/orders, M&A, regelgeving, sectorontwikkelingen en analistenwijzigingen. Gebruik betrouwbare bronnen. Scheid bevestigde feiten van speculatie. Geen X als nieuwsbron.
 
 De dagelijkse eerste nieuwscontrole gebruikt Google News RSS over de laatste 7 dagen en bewaart titel, uitgever, publicatiedatum en URL. Een lege RSS-uitkomst betekent uitsluitend dat geen geïndexeerde resultaten zijn gevonden; dit bewijst niet dat er geen nieuws of gebeurtenisrisico is.
-- Long: controleer kandidaten die de fundamentele criteria hebben gepasseerd; SW-status is alleen aanvullende context.
+- Long: controleer kandidaten die de fundamentele criteria hebben gepasseerd; 
 - Short: controleer kandidaten met technische score >=4/5 en bevestigde IBKR-beschikbaarheid.
 - Voor Short worden short % of float, days-to-cover, shares short, earningsdatum, 5-daags momentum, ATR14% en maximale overnight gap over 20 sessies als ruwe risicogegevens vastgelegd. Ontbrekende gegevens blijven ONBEKEND. Pas geen niet-afgesproken squeeze- of gapdrempels toe.
 
@@ -198,7 +186,7 @@ Rapporteer compact en conclusiegericht, in deze volgorde:
 6. Entryvoorwaarden en relevante context; er worden geen stops of koersdoelen berekend.
 7. Wat ontbreekt of nog niet gecontroleerd kon worden.
 
-Iedere ticker in Long- en Short-overzichten bevat minimaal ticker, bron(nen), sector, industry, HA-status en technische score. Long bevat daarnaast SW-score en SW-status. Short toont een lege SW-kolom uitsluitend voor kolomuitlijning; er wordt geen SW-data voor Short opgehaald of beoordeeld. Toon alleen kandidaten die aan de relevante criteria voldoen; maak ontbrekende gegevens zichtbaar.
+Iedere ticker in Long- en Short-overzichten bevat minimaal ticker, bron(nen), sector, industry, HA-status en technische score. Toon alleen kandidaten die aan de relevante criteria voldoen; maak ontbrekende gegevens zichtbaar.
 
 Gebruik de compacte, afgesproken statusconclusies:
 - 🟢 KOOPWAARDIG
@@ -216,11 +204,9 @@ Controleer vóór publicatie:
 - [ ] Bron, sector en industry voor iedere ticker vermeld of expliciet ONBEKEND.
 - [ ] Marktbeeld SPX/QQQ gecontroleerd.
 - [ ] Long technische selectie uitgevoerd.
-- [ ] SW-score/status waar beschikbaar vermeld als aanvullende informatie; ontbrekende SW-data blokkeert geen Long-kandidaat.
 - [ ] Long fundamentele criteria gecontroleerd.
 - [ ] De overgebleven Long-entryvoorwaarden zijn gecontroleerd.
 - [ ] Short technische selectie en afzonderlijke short-risicoanalyse uitgevoerd.
-- [ ] Geen SW-controle voor Short.
 - [ ] Gegevensdatum, beperkingen, aantallen en conclusies vermeld.
 
 Het geconsolideerde rapport wordt dagelijks gegenereerd als `data/dsr_report.md`, met componentstatus in `data/dsr_report_status.json` en de aggregate status in `data/dsr_run_status.json`.
@@ -259,7 +245,7 @@ De behaalde gewogen punten worden omgerekend naar een schaal van 0–100. Marktc
 | Onderdeel | Gewicht |
 |---|---:|
 | Long fundamentals | 10 |
-| Long Simply Wall St | 10 |
+
 | Short borrow | 10 |
 | Risico- en nieuwsdata | 10 |
 | **Totaal** | **40** |

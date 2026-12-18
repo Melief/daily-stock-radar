@@ -16,6 +16,8 @@ from pathlib import Path
 import pandas as pd
 import yfinance as yf
 
+from scripts.yahoo_symbols import yahoo_symbol_candidates, download_with_fallback
+
 ROOT = Path(__file__).resolve().parents[1]
 TECHNICAL = ROOT / "data" / "technical_scores.csv"
 FUNDAMENTALS = ROOT / "data" / "long_fundamentals.csv"
@@ -248,7 +250,15 @@ def _fetch_candidate(candidate: dict) -> dict:
     checked_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     info, info_error = {}, ""
     try:
-        info = yf.Ticker(ticker).info or {}
+        info = {}
+     for yahoo_symbol in yahoo_symbol_candidates(ticker):
+         try:
+             candidate_info = yf.Ticker(yahoo_symbol).info or {}
+             if candidate_info:
+                 info = candidate_info
+                 break
+         except Exception:
+             continue
         if not info:
             info_error = "Yahoo Finance info is empty or unavailable"
     except Exception as exc:
@@ -286,8 +296,8 @@ def _fetch_candidate(candidate: dict) -> dict:
     history_extremes = {}
     history_error = ""
     try:
-        frame = yf.download(
-            ticker, period="max", interval="1d", auto_adjust=False,
+        _, frame = download_with_fallback(
+            ticker, yf.download, period="max", interval="1d", auto_adjust=False,
             progress=False, threads=False, timeout=25,
         )
         history_extremes = calculate_history_extremes(frame, candidate["score_date"])

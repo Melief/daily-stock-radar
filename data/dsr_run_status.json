@@ -1,20 +1,17 @@
 {
   "status": "PARTIAL",
   "ha_pipeline_status": "PARTIAL",
-  "source_status": "PARTIAL",
+  "source_status": "FULL",
   "analysis_status": "PARTIAL",
   "pending_components": [
-    "Technische Long/Short-scores zijn niet volledig berekend.",
-    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
+    "Technische Long/Short-scores zijn niet volledig berekend."
   ],
-  "generated_at": "2026-12-18T12:04:41+00:00",
+  "generated_at": "2026-12-18T12:31:11+00:00",
   "unique_tickers": 30,
   "unknown_market_data_tickers": 2,
-  "source_count": 5,
+  "source_count": 4,
   "source_errors": {},
-  "source_warnings": {
-    "Sector Top Tickers": "ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd."
-  },
+  "source_warnings": {},
   "missing_ha_rows": 0,
   "market_context_status": "FULL",
   "market_context_data_status": "FULL",
@@ -49,8 +46,8 @@
       ]
     },
     "data_coverage": {
-      "score": 95.9,
-      "band": "ZEER GOED BRUIKBAAR",
+      "score": 85.4,
+      "band": "GOED BRUIKBAAR",
       "components": [
         {
           "name": "Long fundamentals",
@@ -60,12 +57,12 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 91.7
+          "coverage_pct": 70.8
         }
       ]
     }
   },
   "non_blocking_components": [
-    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=2, REVIEW=1; deze optionele gegevens worden niet als PASS behandeld."
+    "News/event review en risicoverrijking: risk UNKNOWN=7, news UNKNOWN=7, REVIEW=0; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

@@ -121,14 +121,14 @@ Een Long-kandidaat moet gelijktijdig aan alle onderstaande voorwaarden voldoen o
 - Gewone candle: Close > Open (up day).
 - Open = Low.
 - De bestaande technische gate blijft verplicht: technische score minimaal 3/5, slotkoers boven SMA20 én SMA50.
-- De fundamentele PASS-controle blijft verplicht. Koers boven EMA8 blijft verplicht. De afstand tot EMA8 wordt als percentage getoond, maar een afstand van 5% of meer blokkeert de entry niet. EMA8- en EMA21-afstand worden afzonderlijk getoond als (Close / EMA) - 1.
+- De fundamentele PASS-controle blijft verplicht. Koers boven EMA8 én EMA21 blijft verplicht. De afstand tot EMA8 wordt als percentage getoond, maar een afstand van 5% of meer blokkeert de entry niet. EMA8- en EMA21-afstand worden afzonderlijk getoond als (Close / EMA) - 1.
 - Ontbrekende koersgegevens of onbekende voorwaarden leveren geen goedgekeurde Long op. De Short-selectie en Short-regels blijven ongewijzigd.
 
 ### Entry-beoordeling
 
 De DSR berekent geen aandeel-specifieke consolidatiepivot, breakout-/breakdownniveau, stop-loss, risico-percentage of 2R-koersdoel. Deze onderdelen maken geen deel meer uit van de selectie of rapportage.
 
-De Long-entryvoorwaarden zijn: gewone candle met Close > Open en Open = Low, technische score minimaal 3/5, koers boven SMA20 en SMA50, fundamentele PASS en koers boven EMA8. De EMA8-afstand wordt getoond, maar is geen blokkade. HA-richting speelt geen rol. Toon de actuele slotkoers en EMA8-/EMA21-afstand; dit zijn geen stop- of koersdoelberekeningen.
+De Long-entryvoorwaarden zijn: gewone candle met Close > Open en Open = Low, technische score minimaal 3/5, koers boven SMA20 en SMA50, fundamentele PASS en koers boven EMA8 én EMA21. De EMA8-afstand wordt getoond, maar is geen blokkade. HA-richting speelt geen rol. Toon de actuele slotkoers en EMA8-/EMA21-afstand; dit zijn geen stop- of koersdoelberekeningen.
 
 ## 6. Short-selectie — afzonderlijk en onafhankelijk
 

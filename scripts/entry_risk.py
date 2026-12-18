@@ -11,7 +11,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 TECHNICAL = DATA / "technical_scores.csv"
-LONG_SW = DATA / "long_sw_status.csv"
+FUNDAMENTALS = DATA / "long_fundamentals.csv"
 BORROW = DATA / "short_borrow.csv"
 RISK_NEWS = DATA / "candidate_risk_news.csv"
 HA_SIGNALS = DATA / "ha_signals.csv"
@@ -54,7 +54,7 @@ def evaluate_long_entry_eligibility(close, ema8, up_day, open_equals_low):
 
 def build_rows() -> list[dict]:
     technical = pd.read_csv(TECHNICAL, dtype={"ticker": str})
-    sw = pd.read_csv(LONG_SW, dtype={"ticker": str})
+    fundamentals = pd.read_csv(FUNDAMENTALS, dtype={"ticker": str})
     borrow = pd.read_csv(BORROW, dtype={"ticker": str}) if BORROW.exists() else pd.DataFrame(columns=["ticker", "status"])
     news = pd.read_csv(RISK_NEWS, dtype={"ticker": str}) if RISK_NEWS.exists() else pd.DataFrame()
     ha = pd.read_csv(HA_SIGNALS, dtype={"ticker": str}) if HA_SIGNALS.exists() else pd.DataFrame()
@@ -65,9 +65,10 @@ def build_rows() -> list[dict]:
         (str(row["ticker"]).upper(), str(row.get("candidate_type", "")).upper()): row
         for _, row in news.iterrows()
     } if not news.empty else {}
+    # SW is optional enrichment and must never gate Long candidate visibility.
     long_tickers = {
-        str(row["ticker"]).upper() for _, row in sw.iterrows()
-        if row.get("fundamental_status") == "PASS" and row.get("sw_status") == "PASS"
+        str(row["ticker"]).upper() for _, row in fundamentals.iterrows()
+        if row.get("fundamental_status") == "PASS"
     }
     candidates = [(ticker, "LONG") for ticker in long_tickers]
     for _, row in technical.iterrows():

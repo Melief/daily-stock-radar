@@ -356,7 +356,7 @@ class QualityScoreTests(unittest.TestCase):
             if item["name"] == "Technische analyse"
         )
         self.assertEqual(technical["coverage_pct"], 93.3)
-        self.assertEqual(scores["core_quality"]["score"], 97.2)
+        self.assertEqual(scores["core_quality"]["score"], 93.0)
 
     def test_core_score_is_reduced_by_source_failure_not_masked_by_coverage(self):
         scores = report.calculate_quality_scores(

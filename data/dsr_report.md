@@ -4,7 +4,7 @@
 
 ## DSR-kwaliteit
 - **Kernkwaliteit:** 88.9/100 — GOED BRUIKBAAR
-- **Datadekking:** 100.0/100 — ZEER GOED BRUIKBAAR
+- **Datadekking:** 95.9/100 — ZEER GOED BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -42,13 +42,12 @@ Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en S
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 0; news UNKNOWN: 0; review vereist: 5.
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 2; news UNKNOWN: 2; review vereist: 4.
 Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
 - **A (LONG):** [S&P 500 Stock in Focus: Agilent (NYSE:A) Reports Its Fiscal Year and Sets New Guidance - Kalkine Media](https://news.google.com/rss/articles/CBMixgFBVV95cUxOd2ZFWGV4MWRKbjZuUERHX3hfYmRwRzVueVhWOU16OWRSc0w4VW9FTEtvWkd5bHBqVVh0Mmw0RTNSTVV4amhlMVRqV2FEaWZEaVlTQ09jdXE4RkEzbTFDcl9YOGpNYmt5SS05RDVXWHItYlBuVTJnS1BpcnRsTjhXUW4td0lZRUdFYXVkOGtOUmxqMU5RYzNnSmNOeVVNNHlsSUFfYjZXMEtEalRoLTZrM3NqZjYzM2tRM0E4TkZIN04tU2RoQ2c?oc=5) — Kalkine Media, 2026-12-16T03:54:00+00:00; signalen: guidance
 - **ANF (LONG):** [Abercrombie & Fitch Co. (NYSE:ANF) Cools Off As Twin Downgrades Trail Its Rally - Kalkine Media](https://news.google.com/rss/articles/CBMitgFBVV95cUxPcFU3dTlPLURrb2RGTXcza0hESFBLYkc2T1Fnei0wTm54dE5xM1BTWlpxZXJFcGF3bmx1OUFwSTRISkh4N1VGV1JrdEp4RjhFZURXYWdhWnFKQS1fbGowWGI0bDZyZ0owdlRzTWhxdTdubU1OcHpobDdKRlVzYmdESFFMWGFqenJPSnRRdjlMOExCVVBmUmY3QmpoODhJMHB4aWdPNHJUNGwzbmJ6RTZGaGNTLWhOdw?oc=5) — Kalkine Media, 2026-12-14T18:53:00+00:00; signalen: downgrade
 - **ETON (LONG):** [Is Eton Pharmaceuticals (ETON) Getting Too Expensive On Earnings? - Yahoo Finance](https://news.google.com/rss/articles/CBMipAFBVV95cUxNbG1zdEd4ZldFb3ZyQTJBYXg5WjFTYWFsVnRlQUNia1E0cklhRWx5dVpQNGNXRWJjTldQWGNXRGdFVjRGbm90dlpFTVplMkN3VXdocG8tRWR3REdqV2ZLaUNjV1l6WXZiWWl3Tm5WUlhpMVpiOU1tdDZ0NFNFbm95My1HalpHczhhbXRSX3AtMFJhVl9paGp6NWU4cU14M1JfRjFVNA?oc=5) — Yahoo Finance, 2026-12-11T09:14:09+00:00; signalen: earnings
 - **FTNT (LONG):** [Fortinet Stock: Session Move, Earnings and Momentum Readings - Kalkine India](https://news.google.com/rss/articles/CBMi0gFBVV95cUxQQUhMc2ZaUkt1a2s0UkpORW1uNVEyNHoxcmM0azdKdllobXEtSnZucHp2NnVWT2RPd1RqU1kyV0E2aWZ4YTRrX1phVmZ6QTZkMFBYTG5maEh5V1RTTUtlSl9tQk9jX1ZIVlQ4MG4xdFRRLU15dWdOVlcxdmU1ODJCUnpWTWRmVllFZlJ6YzczYmxpRjB3Nl9BNnVKczBLNVU1WTNTaS1lZGdEOW1iXzRuaW1mREJ1U2h5dlZsSTVlUGc2ajl1TjI3VGZUeUlINXlWUlE?oc=5) — Kalkine India, 2026-12-17T11:48:00+00:00; signalen: earnings
-- **TMO (LONG):** [Thermo Fisher Scientific Stock: Session Move, Earnings and Momentum Readings - Kalkine India](https://news.google.com/rss/articles/CBMi7AFBVV95cUxQZkp6Nm1PWVFKbXNyUm5XNkRXLUMzVDJjdE1SQkxMbDM5Vzl5REs3SGZJbkpiTmhhcmxhQ3k0MmJtYWh6eXZFQXFoZVB0Mkp4enI2R1hWY3BacUw1ckRob2JwbmpBUE5LWnRySFdTaGtGc2dQNWludXZaU2pKZ3JTaVIzUFc2ZnJiZnVXc1llVXBaRVE5cmJCX2tyRWZlbTBFMFp3RVNjZ0cwODkxZDF0RjdZdno0ZGFqLUFWbWJTR2o4YnpmeExFRHl3U2NnZm5yRm00Sl9rbGVGZWwwMnhjdEVvWW9IMnlnY3ViLQ?oc=5) — Kalkine India, 2026-12-17T06:32:00+00:00; signalen: earnings
 
 ## 7. Nog niet volledig uitgevoerd
 - Technische Long/Short-scores zijn niet volledig berekend.

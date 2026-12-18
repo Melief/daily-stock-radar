@@ -10,6 +10,8 @@ from pathlib import Path
 import pandas as pd
 import yfinance as yf
 
+from scripts.yahoo_symbols import download_with_fallback
+
 ROOT = Path(__file__).resolve().parents[1]
 HA_INPUT = ROOT / "data" / "ha_signals.csv"
 MARKET_INPUT = ROOT / "data" / "market_context.json"
@@ -159,10 +161,11 @@ def score_components(ha_row: dict, price: dict, spx_momentum: float, qqq_momentu
 
 
 def download_history(ticker: str) -> pd.DataFrame:
-    return yf.download(
-        ticker, period=HISTORY_PERIOD, interval="1d", auto_adjust=False,
+    _, data = download_with_fallback(
+        ticker, yf.download, period=HISTORY_PERIOD, interval="1d", auto_adjust=False,
         progress=False, threads=False, timeout=25,
     )
+    return data
 
 
 def write_status(payload: dict):

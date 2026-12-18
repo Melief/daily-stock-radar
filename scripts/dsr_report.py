@@ -245,7 +245,7 @@ def select_long_candidates(
                 or as_bool(tech.get("above_sma20_completed")) is not True
                 or as_bool(tech.get("above_sma50_completed")) is not True
                 or risk is None
-                or as_bool(risk.get("long_ath_within_21_sessions")) is not True
+                # ATH is enforced upstream by the screeners; do not re-check it here.
                 or as_bool(risk.get("long_up_day")) is not True
                 or as_bool(risk.get("long_open_equals_low")) is not True):
             continue

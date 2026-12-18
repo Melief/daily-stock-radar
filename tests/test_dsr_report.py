@@ -187,6 +187,17 @@ class DsrReportTests(unittest.TestCase):
 
 
 class QualityScoreTests(unittest.TestCase):
+    def test_technical_coverage_90_percent_is_acceptable_but_below_is_not(self):
+        self.assertTrue(report._technical_coverage_acceptable({
+            "status": "PARTIAL", "total_tickers": 30, "scored": 27, "unknown": 3,
+        }))
+        self.assertFalse(report._technical_coverage_acceptable({
+            "status": "PARTIAL", "total_tickers": 30, "scored": 26, "unknown": 4,
+        }))
+        self.assertFalse(report._technical_coverage_acceptable({
+            "status": "PARTIAL", "total_tickers": 0, "unknown": 0,
+        }))
+
     def test_core_and_coverage_scores_are_separate_and_unknown_is_not_pass(self):
         scores = report.calculate_quality_scores(
             {"status": "FULL", "data_status": "FULL"},

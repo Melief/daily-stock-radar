@@ -45,6 +45,7 @@ Broncontrole vermeldt aantallen per bron, totaal ingelezen tickers, aantal uniek
 - Een ontbrekende status wordt `UNKNOWN`: een bestaand bronbestand mag alleen als expliciete fallback worden gebruikt en maakt de DSR PARTIAL.
 - Na een mislukte verversing mag de vorige succesvolle brondata alleen worden gebruikt zolang die binnen de ingestelde ouderdomsgrens valt; de DSR blijft dan PARTIAL.
 - Een verlopen of nooit succesvol opgehaalde automatische bron wordt uitgesloten. Andere geldige bronnen blijven verwerkt.
+- De DSR is operationeel **OK** bij minimaal 90% technische datadekking over alle tickers. Onder 90% blijft de DSR **PARTIAL**. Tickers met ontbrekende technische gegevens blijven ONBEKEND en worden nooit als Long- of Short-kandidaat goedgekeurd.
 - `data/dsr_source_status.csv` rapporteert bronactualiteit; `data/dsr_run_status.json` rapporteert afzonderlijk bronstatus, HA-pipeline, technische analysebeschikbaarheid en de DSR-status.
 - Zolang marktcontext, volledige Long-/Short-selectie, short-risicocontrole, nieuwscontrole en het geconsolideerde dagrapport niet zijn geïmplementeerd, blijft de totale DSR-status PARTIAL. Een volledig geslaagde HA-pipeline mag nooit als VOLLEDIGE DSR worden aangeduid.
 

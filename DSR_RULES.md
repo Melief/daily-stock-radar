@@ -57,7 +57,6 @@ Begin het rapport met een korte marktconclusie op basis van SPX en QQQ:
 - momentum en relevante steun-/weerstandsniveaus;
 - relatieve sterkte/zwakte en algemene risk-on/risk-off-context.
 
-Voor SPX en QQQ worden steun en weerstand bepaald met bevestigde vijf-sessie swing-pivots (twee voltooide candles links en rechts), binnen een lookback van 126 voltooide sessies. Toon de dichtstbijzijnde bevestigde swing-steun onder de slotkoers en weerstand erboven, inclusief pivotdatum. Dit zijn referentieniveaus, geen zelfstandige entrysignalen.
 
 Gebruik de meest recente voltooide sessie. Maak duidelijk wanneer een marktindicator niet is gecontroleerd. De marktcontext beïnvloedt de terughoudendheid en timing van adviezen, maar vervangt de individuele aandelentoets niet.
 
@@ -72,8 +71,6 @@ Gebruik de meest recente voltooide sessie. Maak duidelijk wanneer een marktindic
   5. Structuur: Long 1 punt bij hogere toppen én hogere bodems; Short 1 punt bij lagere toppen én lagere bodems. Vergelijk de laatste 10 voltooide sessies met de voorafgaande 10 sessies.
 - De technische score is de som van deze vijf afzonderlijke binaire controles. Een ontbrekende controle blijft ONBEKEND en wordt niet als 0 gerekend; bij ontbrekende invoer wordt geen definitieve score gepubliceerd.
 - Alleen scores van 3/5 t/m 5/5 kwalificeren technisch als kandidaat. De overige Long-/Short-criteria blijven afzonderlijke filters en worden niet door de score vervangen.
-- Consolidatiepivot Long: bepaal de meest recente bevestigde swing low (gewone OHLC; twee voltooide candles links en rechts). De daaropvolgende consolidatieperiode bestaat uit minimaal 5 en maximaal 21 voltooide handelsdagen. De hoogste gewone High binnen die periode is het pivot. Short is gespiegeld: bevestigde swing high als oorsprong, minimaal 5 en maximaal 21 voltooide handelsdagen, en de laagste gewone Low als pivot.
-- De laatste voltooide sessie wordt niet gebruikt om het pivotniveau te bepalen; die sessie wordt afzonderlijk getoetst. Een breakout/breakdown is pas bevestigd wanneer de officiële voltooide slotkoers boven het Long-pivot respectievelijk onder het Short-pivot sluit. Leg datum, officiële slotkoers en dagvolume vast. Zonder bevestigde swing-oorsprong of voldoende periode blijft het pivot ONBEKEND. De 52-weeks high en ATH blijven afzonderlijke referenties.
 - SMA20 en SMA50 gebruiken; SMA200 niet gebruiken.
 - RVOL-maatstaf is uitsluitend RVOL 5/21: gemiddelde dagomzet over de laatste 5 voltooide sessies gedeeld door het gemiddelde over de laatste 21 voltooide sessies.
 - RVOL-duiding: <1 zwak; 1–<1,25 neutraal; 1,25–<1,50 positief; 1,50–2 sterk; >2 zeer sterk.
@@ -140,24 +137,11 @@ SW Financial Health is uitsluitend aanvullende informatie voor Long-kandidaten. 
 - De handmatig op de openbare Simply Wall St-website geverifieerde scores worden vastgelegd in `data/sw_financial_health.csv` met score 0–6, controledatum en de exacte bron-URL. De software scrapt Simply Wall St niet en gebruikt geen betaalde API. Ontbrekende of ongeldige registraties blijven ONBEKEND; scores van 0–3/6 worden als aandachtspunt getoond en sluiten niet uit.
 - SW is alleen aanvullende informatie voor Long. Haal geen SW-scores op voor Short.
 
-### Pivot en actieadvies
+### Entry-beoordeling
 
-Bepaal vóór ieder Long-actieadvies het technische pivot-/weerstandsniveau van de actuele consolidatie. Verwar dit niet met de 52-weeks high of ATH.
+De DSR berekent geen aandeel-specifieke consolidatiepivot, breakout-/breakdownniveau, stop-loss, risico-percentage of 2R-koersdoel. Deze onderdelen maken geen deel meer uit van de selectie of rapportage.
 
-Controleer:
-- pivotniveau en onderbouwing;
-- of de breakout al plaatsvond, met datum, officiële slotkoers en volume;
-- of de koers nog binnen de gebruikelijke koopzone ligt: maximaal 5% boven het pivot;
-- instap, stop, risico, koersdoel en technische haalbaarheid.
-
-Mogelijke acties:
-- KOPEN NU
-- KOOP BIJ UITBRAAK BOVEN $X
-- KOOP BIJ TERUGVAL NAAR $X
-- WACHTEN OP BEVESTIGING
-- VERMIJDEN — alleen bij concrete verslechtering of risico.
-
-Voor de Long-watchlist geldt: instapkoers = actuele koers; stop-loss = laatste HA Low waarbij HA Low = HA Open; risk = afstand instap tot stop; minimaal reward/risk 2:1; koersdoel op 2R. Beoordeel eerst R/R en technische haalbaarheid van het koersdoel, daarna Risk %, daarna Entry Score.
+De bestaande Long-entryvoorwaarden blijven behouden: up day, Open = Low, technische score minimaal 3/5, koers boven SMA20 en SMA50, fundamentele PASS en koers boven EMA8 maar minder dan 5% erboven. Toon de actuele slotkoers en EMA8-/EMA21-afstand; dit zijn geen stop- of koersdoelberekeningen.
 
 ## 6. Short-selectie — afzonderlijk en onafhankelijk
 
@@ -189,9 +173,7 @@ Mogelijke acties:
 - WACHTEN
 - VERMIJDEN ALS SHORT — alleen bij concrete reden.
 
-Voor de Short-watchlist geldt dezelfde 2R-benadering gespiegeld voor een shortpositie: instap actuele koers; stop op de laatste HA High waarbij HA High = HA Open; risk = afstand instap tot stop; koersdoel op 2R. Beoordeel R/R en technische haalbaarheid, daarna Risk %, daarna Entry Score.
-
-Vergelijk het 2R-doel met de dichtstbijzijnde bevestigde vijf-sessie swingweerstand (Long) of swingsteun (Short), berekend over maximaal 126 voltooide sessies. Rapporteer expliciet of het 2R-doel vóór of voorbij dat niveau ligt; dit is technische context, geen garantie.
+De DSR berekent geen Short-stop-loss, risico-percentage of 2R-koersdoel. Short-selectie, borrow- en nieuwsrisico blijven afzonderlijk zichtbaar.
 
 De Short-tabel toont een lege SW-kolom, uitsluitend om de kolommen uit te lijnen met de Long-tabel. Haal geen SW-scores op, bereken of beoordeel ze niet voor Short.
 
@@ -213,7 +195,7 @@ Rapporteer compact en conclusiegericht, in deze volgorde:
 3. Long-conclusie en Long-tabel: toon eerst de HA Long-prioriteitslijst en daarna de overige Long-kandidaten.
 4. Short-conclusie en Short-tabel.
 5. Overige HA-signalen die aan de afgesproken regels voldoen.
-6. Concrete acties, instapniveaus, stops en doelen waar volledig geverifieerd.
+6. Entryvoorwaarden en relevante context; er worden geen stops of koersdoelen berekend.
 7. Wat ontbreekt of nog niet gecontroleerd kon worden.
 
 Iedere ticker in Long- en Short-overzichten bevat minimaal ticker, bron(nen), sector, industry, HA-status en technische score. Long bevat daarnaast SW-score en SW-status. Short toont een lege SW-kolom uitsluitend voor kolomuitlijning; er wordt geen SW-data voor Short opgehaald of beoordeeld. Toon alleen kandidaten die aan de relevante criteria voldoen; maak ontbrekende gegevens zichtbaar.
@@ -236,7 +218,7 @@ Controleer vóór publicatie:
 - [ ] Long technische selectie uitgevoerd.
 - [ ] SW-score/status waar beschikbaar vermeld als aanvullende informatie; ontbrekende SW-data blokkeert geen Long-kandidaat.
 - [ ] Long fundamentele criteria gecontroleerd.
-- [ ] Pivot, breakout, instap, stop en 2R gecontroleerd voor ieder concreet Long-advies.
+- [ ] De overgebleven Long-entryvoorwaarden zijn gecontroleerd.
 - [ ] Short technische selectie en afzonderlijke short-risicoanalyse uitgevoerd.
 - [ ] Geen SW-controle voor Short.
 - [ ] Gegevensdatum, beperkingen, aantallen en conclusies vermeld.
@@ -291,4 +273,4 @@ Per onderdeel is datadekking het aandeel gecontroleerde records: (totaal - UNKNO
 - 60–74: beperkt bruikbaar
 - lager dan 60: onvoldoende basis voor conclusies
 
-De scores zijn een eerste meetversie en worden op basis van opeenvolgende echte DSR-runs geëvalueerd. Ze wijzigen de bestaande FULL/PARTIAL-status, selectiecriteria of kandidaat-specifieke blokkades niet. Een kandidaat met een ongeldige stop, ontbrekende verplichte goedkeuring of niet-geverifieerde short-borrowbeschikbaarheid blijft geblokkeerd, ongeacht de scores.
+De scores zijn een eerste meetversie en worden op basis van opeenvolgende echte DSR-runs geëvalueerd. Ze wijzigen de bestaande FULL/PARTIAL-status, selectiecriteria of kandidaat-specifieke blokkades niet. Een kandidaat met ontbrekende verplichte goedkeuring of niet-geverifieerde short-borrowbeschikbaarheid blijft geblokkeerd, ongeacht de scores.

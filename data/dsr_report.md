@@ -4,7 +4,7 @@
 
 ## DSR-kwaliteit
 - **Kernkwaliteit:** 88.9/100 — GOED BRUIKBAAR
-- **Datadekking:** 72.2/100 — BEPERKT BRUIKBAAR
+- **Datadekking:** 75.0/100 — GOED BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -16,10 +16,10 @@
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
 | Sector Top Tickers | ON_HOLD | 0 | ONBEKEND | ONBEKEND | ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd. |
-| FV Momentum Darvas | CURRENT | 15 | 2026-12-17T23:56:33+00:00 | 8.2 | Finviz fetch step |
+| FV Momentum Darvas | CURRENT | 15 | 2026-12-17T23:56:33+00:00 | 8.3 | Finviz fetch step |
 | Simpel Monsters | CURRENT | 3 | 2026-12-17T23:56:52+00:00 | 8.2 | 3 gevalideerde TradingView-tickers opgehaald. |
 | Follow Thrue | CURRENT | 7 | 2026-12-17T23:57:11+00:00 | 8.2 | 7 gevalideerde TradingView-tickers opgehaald. |
-| Blue Sky | CURRENT | 18 | 2026-12-17T23:56:33+00:00 | 8.2 | Blue Sky fetch step |
+| Blue Sky | CURRENT | 18 | 2026-12-17T23:56:33+00:00 | 8.3 | Blue Sky fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **26**. Fundamenteel PASS: **24**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. SW PASS: **4**; SW uitgesloten: **2**; onbekend: **18**. Goedgekeurd voor verdere Long-beoordeling: **2**. SW is aanvullende informatie en heeft geen invloed op Long-toelating.
@@ -42,7 +42,7 @@ Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en S
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 2; news UNKNOWN: 2; review vereist: 5.
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 0; news UNKNOWN: 0; review vereist: 5.
 Long fundamentals: **CURRENT**; SW Financial Health: **PARTIAL**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
 - **A (LONG):** [S&P 500 Stock in Focus: Agilent (NYSE:A) Reports Its Fiscal Year and Sets New Guidance - Kalkine Media](https://news.google.com/rss/articles/CBMixgFBVV95cUxOd2ZFWGV4MWRKbjZuUERHX3hfYmRwRzVueVhWOU16OWRSc0w4VW9FTEtvWkd5bHBqVVh0Mmw0RTNSTVV4amhlMVRqV2FEaWZEaVlTQ09jdXE4RkEzbTFDcl9YOGpNYmt5SS05RDVXWHItYlBuVTJnS1BpcnRsTjhXUW4td0lZRUdFYXVkOGtOUmxqMU5RYzNnSmNOeVVNNHlsSUFfYjZXMEtEalRoLTZrM3NqZjYzM2tRM0E4TkZIN04tU2RoQ2c?oc=5) — Kalkine Media, 2026-12-16T03:54:00+00:00; signalen: guidance
 - **ANF (LONG):** [Abercrombie & Fitch Co. (NYSE:ANF) Cools Off As Twin Downgrades Trail Its Rally - Kalkine Media](https://news.google.com/rss/articles/CBMitgFBVV95cUxPcFU3dTlPLURrb2RGTXcza0hESFBLYkc2T1Fnei0wTm54dE5xM1BTWlpxZXJFcGF3bmx1OUFwSTRISkh4N1VGV1JrdEp4RjhFZURXYWdhWnFKQS1fbGowWGI0bDZyZ0owdlRzTWhxdTdubU1OcHpobDdKRlVzYmdESFFMWGFqenJPSnRRdjlMOExCVVBmUmY3QmpoODhJMHB4aWdPNHJUNGwzbmJ6RTZGaGNTLWhOdw?oc=5) — Kalkine Media, 2026-12-14T18:53:00+00:00; signalen: downgrade

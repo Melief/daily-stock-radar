@@ -7,7 +7,7 @@
     "Technische Long/Short-scores zijn niet volledig berekend.",
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
   ],
-  "generated_at": "2026-12-18T08:10:27+00:00",
+  "generated_at": "2026-12-18T08:12:12+00:00",
   "unique_tickers": 30,
   "unknown_market_data_tickers": 2,
   "source_count": 5,
@@ -50,8 +50,8 @@
       ]
     },
     "data_coverage": {
-      "score": 72.2,
-      "band": "BEPERKT BRUIKBAAR",
+      "score": 75.0,
+      "band": "GOED BRUIKBAAR",
       "components": [
         {
           "name": "Long fundamentals",
@@ -66,13 +66,13 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 91.7
+          "coverage_pct": 100.0
         }
       ]
     }
   },
   "non_blocking_components": [
     "Simply Wall St: status=PARTIAL, PASS=4, excluded=2, UNKNOWN=18.",
-    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=2, REVIEW=5; deze optionele gegevens worden niet als PASS behandeld."
+    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=5; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

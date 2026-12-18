@@ -30,6 +30,27 @@ class DsrReportTests(unittest.TestCase):
             ["PASS", "NO_ATH", "HA_DOWN", "HA_UNKNOWN"],
         )
 
+    def test_inside_day_up_day_is_display_only_and_unknown_is_explicit(self):
+        self.assertEqual(report.inside_day_up_day_label({
+            "long_inside_day": "True", "long_up_day": "True",
+        }), "JA")
+        self.assertEqual(report.inside_day_up_day_label({
+            "long_inside_day": "False", "long_up_day": "True",
+        }), "NEE")
+        self.assertEqual(report.inside_day_up_day_label({
+            "long_inside_day": "", "long_up_day": "True",
+        }), "ONBEKEND")
+
+        # An otherwise valid Long remains selected even when it is not an inside day.
+        selected = report.select_long_candidates(
+            [{"ticker": "AAA", "fundamental_status": "PASS"}],
+            [{"ticker": "AAA", "score_status": "OK", "long_score": "4",
+              "above_sma20_completed": "True", "above_sma50_completed": "True"}],
+            [{"ticker": "AAA", "candidate_type": "LONG", "long_up_day": "True",
+              "long_open_equals_low": "True", "long_inside_day": "False"}],
+        )
+        self.assertEqual([row["ticker"] for row in selected], ["AAA"])
+
     def test_short_requires_technical_score_and_existing_sma_alignment(self):
         rows = [
             {"ticker": "AAA", "score_status": "OK", "short_score": "4", "sma20": "90", "sma50": "100"},

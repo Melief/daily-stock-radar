@@ -66,10 +66,6 @@ class DsrReportTests(unittest.TestCase):
     def test_empty_table_is_explicit(self):
         self.assertEqual(report._table(["Ticker"], []), "_Geen kandidaten._")
 
-    def test_short_sw_alignment_cell_can_remain_blank(self):
-        rendered = report._table(["Ticker", "SW", "Borrow"], [["AAA", "__EMPTY__", "AVAILABLE"]])
-        self.assertIn("| AAA |  | AVAILABLE |", rendered)
-
     def test_report_never_claims_full_when_market_regime_is_unknown(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
@@ -124,7 +120,6 @@ class DsrReportTests(unittest.TestCase):
             statuses = {
                 "technical_score_status.json": {"status": "FULL"},
                 "long_fundamental_status.json": {"status": "FULL", "unknown": 0, "passed": 0, "failed": 0},
-                "long_sw_status.json": {"status": "FULL", "unknown": 0, "passed": 0, "excluded_sw": 0},
                 "short_borrow_status.json": {"status": "PARTIAL", "unknown": 4},
                 "candidate_risk_news_status.json": {"status": "FULL", "unknown": 0, "review_required": 3},
                 "dsr_run_status.json": {},
@@ -164,7 +159,6 @@ class DsrReportTests(unittest.TestCase):
             statuses = {
                 "technical_score_status.json": {"status": "FULL"},
                 "long_fundamental_status.json": {"status": "FULL", "unknown": 0},
-                "long_sw_status.json": {"status": "FULL", "unknown": 0},
                 "short_borrow_status.json": {"status": "FULL", "unknown": 0},
                 "candidate_risk_news_status.json": {
                     "status": "FULL", "unknown": 0,
@@ -206,7 +200,6 @@ class QualityScoreTests(unittest.TestCase):
             {"status": "PARTIAL", "total_tickers": 30, "scored": 28, "unknown": 2},
             [{"status": "CURRENT"}] * 5 + [{"status": "ON_HOLD"}],
             {"candidate_count": 0, "unknown": 0},
-            [],
             {"candidate_count": 0, "unknown": 0},
             {"candidate_count": 0, "risk_unknown": 0, "news_unknown": 0},
         )
@@ -261,7 +254,7 @@ class QualityScoreTests(unittest.TestCase):
         self.assertEqual(risk_component["coverage_pct"], 0.0)
 
     def test_missing_core_statuses_score_zero_and_candidate_groups_are_not_applicable(self):
-        scores = report.calculate_quality_scores({}, {}, [], {}, {}, {}, {}, {})
+        scores = report.calculate_quality_scores({}, {}, [], {}, {}, {})
         self.assertEqual(scores["core_quality"]["score"], 0.0)
         self.assertIsNone(scores["data_coverage"]["score"])
         self.assertEqual(scores["core_quality"]["band"], "ONVOLDOENDE BASIS")

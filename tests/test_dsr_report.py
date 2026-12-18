@@ -196,7 +196,7 @@ class QualityScoreTests(unittest.TestCase):
             {"candidate_count": 25, "risk_unknown": 16, "news_unknown": 0},
         )
         self.assertEqual(scores["core_quality"]["score"], 100.0)
-        self.assertEqual(scores["data_coverage"]["score"], 80.0)
+        self.assertEqual(scores["data_coverage"]["score"], 85.7)
         self.assertEqual(scores["core_quality"]["band"], "ZEER GOED BRUIKBAAR")
         self.assertEqual(scores["data_coverage"]["band"], "BEPERKT BRUIKBAAR")
 

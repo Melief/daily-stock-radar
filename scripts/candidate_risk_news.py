@@ -162,6 +162,9 @@ def calculate_price_risk(frame: pd.DataFrame, expected_date: str) -> dict:
 
 def calculate_history_extremes(frame: pd.DataFrame, expected_date: str) -> dict:
     data = _normalise_price_history(frame)
+    # Long entry conditions use the latest available candle, which may be
+    # newer than the fundamentals score date during the current session.
+    latest_signal = data.iloc[-1]
     data = data.loc[data.index.strftime("%Y-%m-%d") <= expected_date]
     if data.empty:
         raise ValueError("geen afgeronde sessies tot de verwachte datum")
@@ -173,9 +176,6 @@ def calculate_history_extremes(frame: pd.DataFrame, expected_date: str) -> dict:
     latest_ath_positions = [i for i, value in enumerate(data["High"].to_numpy()) if value == latest_high]
     latest_ath_position = latest_ath_positions[-1]
     recent_21 = data.tail(21)
-    latest_open = float(data["Open"].iloc[-1])
-    latest_low = float(data["Low"].iloc[-1])
-    latest_close = float(data["Close"].iloc[-1])
     # Reference levels exclude the latest completed session so a breakout can
     # legitimately print above 100% of the prior 52-week high / prior ATH.
     prior = data.iloc[:-1]
@@ -194,8 +194,8 @@ def calculate_history_extremes(frame: pd.DataFrame, expected_date: str) -> dict:
         "all_time_high_date": prior.index[ath_position].strftime("%Y-%m-%d"),
         "long_ath_within_21_sessions": bool(float(recent_21["High"].max()) == latest_high),
         "long_ath_date": data.index[latest_ath_position].strftime("%Y-%m-%d"),
-        "long_up_day": bool(latest_close > latest_open),
-        "long_open_equals_low": bool(abs(latest_open - latest_low) <= max(abs(latest_low), 1.0) * 1e-8),
+        "long_up_day": bool(float(latest_signal["Close"]) > float(latest_signal["Open"])),
+        "long_open_equals_low": bool(abs(float(latest_signal["Open"]) - float(latest_signal["Low"])) <= max(abs(float(latest_signal["Low"])), 1.0) * 1e-8),
         "distance_to_ath_pct": round((ath - close) / ath * 100.0, 2) if ath > 0 else "",
         "history_extremes_status": "PARTIAL",
     }

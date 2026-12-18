@@ -90,6 +90,22 @@ class CandidateRiskNewsTests(unittest.TestCase):
         result = rn.calculate_history_extremes(frame, "2026-11-20")
         self.assertFalse(result["long_ath_within_21_sessions"])
 
+    def test_long_entry_conditions_use_latest_available_candle_after_score_date(self):
+        dates = pd.bdate_range(end="2026-11-23", periods=41)
+        opens = [9.0] * 41
+        lows = [8.0] * 41
+        closes = [9.5] * 41
+        # Score-date candle does not qualify; the newer available candle does.
+        opens[-2], lows[-2], closes[-2] = 9.0, 8.0, 9.5
+        opens[-1], lows[-1], closes[-1] = 10.0, 10.0, 11.0
+        frame = pd.DataFrame({
+            "Open": opens, "High": [12.0] * 41, "Low": lows, "Close": closes,
+        }, index=dates)
+        result = rn.calculate_history_extremes(frame, dates[-2].strftime("%Y-%m-%d"))
+        self.assertEqual(result["history_date"], dates[-2].strftime("%Y-%m-%d"))
+        self.assertTrue(result["long_up_day"])
+        self.assertTrue(result["long_open_equals_low"])
+
     def test_history_extremes_require_252_sessions_for_52_week_high(self):
         dates = pd.bdate_range(end="2026-11-20", periods=260)
         frame = pd.DataFrame({

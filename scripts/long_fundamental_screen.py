@@ -11,7 +11,7 @@ from pathlib import Path
 import pandas as pd
 import yfinance as yf
 
-from scripts.yahoo_symbols import yahoo_symbol_candidates
+from yahoo_symbols import yahoo_symbol_candidates
 
 ROOT = Path(__file__).resolve().parents[1]
 SCORES = ROOT / "data" / "technical_scores.csv"

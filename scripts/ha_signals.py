@@ -23,6 +23,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 from scripts.source_status import evaluate_status
+from scripts.yahoo_symbols import download_with_fallback
 
 OUT = ROOT / "data" / "ha_signals.csv"
 COVERAGE_OUT = ROOT / "data" / "ha_source_coverage.csv"
@@ -315,12 +316,10 @@ def _merge_targeted_daily_bar(
 
 def calculate(ticker: str, sources: set[str]) -> dict:
     try:
-        daily = yf.download(
-            ticker, period=HISTORY_PERIOD, interval="1d", auto_adjust=False,
+        yahoo_symbol, daily = download_with_fallback(
+            ticker, yf.download, period=HISTORY_PERIOD, interval="1d", auto_adjust=False,
             progress=False, threads=False, timeout=25
         )
-        if daily is None or daily.empty:
-            raise ValueError("geen dagkoersen ontvangen")
         if isinstance(daily.columns, pd.MultiIndex):
             daily.columns = daily.columns.get_level_values(0)
         needed = ["Open", "High", "Low", "Close", "Volume"]
@@ -348,8 +347,8 @@ def calculate(ticker: str, sources: set[str]) -> dict:
         current = pd.DataFrame()
         if session_is_open:
             try:
-                intra = yf.download(
-                    ticker, period="5d", interval="5m", auto_adjust=False,
+                _, intra = download_with_fallback(
+                    yahoo_symbol, yf.download, period="5d", interval="5m", auto_adjust=False,
                     progress=False, threads=False, timeout=25
                 )
                 if intra is not None and not intra.empty:
@@ -428,7 +427,7 @@ def calculate(ticker: str, sources: set[str]) -> dict:
             # and signal frames without changing the HA/volume calculations.
             start = expected_completed_date.isoformat()
             end = (expected_completed_date + timedelta(days=1)).isoformat()
-            targeted = yf.Ticker(ticker).history(
+            targeted = yf.Ticker(yahoo_symbol).history(
                 start=start, end=end, interval="1d", auto_adjust=False,
                 prepost=False, actions=False, repair=False, keepna=False,
                 timeout=25, raise_errors=True,
@@ -483,7 +482,7 @@ def calculate(ticker: str, sources: set[str]) -> dict:
         # Yahoo Finance company classification for the DSR display.
         # Missing metadata remains blank; it must not be guessed.
         try:
-            info = yf.Ticker(ticker).info or {}
+            info = yf.Ticker(yahoo_symbol).info or {}
             sector = info.get("sector") or ""
             industry = info.get("industry") or ""
         except Exception as exc:

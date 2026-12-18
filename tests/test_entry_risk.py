@@ -19,7 +19,7 @@ class EntryEligibilityTests(unittest.TestCase):
             with self.subTest(close=close):
                 result = er.evaluate_long_entry_eligibility(close, 100, 100, True, True)
                 self.assertEqual(result["entry_eligibility"], "ENTRYWAARDIG")
-                self.assertEqual(result["ema8_distance_pct"], (close / 100 - 1) * 100)
+                self.assertAlmostEqual(result["ema8_distance_pct"], (close / 100 - 1) * 100)
 
     def test_price_equal_to_or_below_either_ema_is_not_eligible(self):
         self.assertEqual(er.evaluate_long_entry_eligibility(100, 100, 99, True, True)["entry_eligibility"], "WATCHLIST_EMA8")

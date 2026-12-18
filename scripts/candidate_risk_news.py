@@ -249,20 +249,16 @@ def _fetch_candidate(candidate: dict) -> dict:
     ticker = candidate["ticker"]
     checked_at = datetime.now(timezone.utc).isoformat(timespec="seconds")
     info, info_error = {}, ""
-    try:
-        info = {}
-     for yahoo_symbol in yahoo_symbol_candidates(ticker):
-         try:
-             candidate_info = yf.Ticker(yahoo_symbol).info or {}
-             if candidate_info:
-                 info = candidate_info
-                 break
-         except Exception:
-             continue
-        if not info:
-            info_error = "Yahoo Finance info is empty or unavailable"
-    except Exception as exc:
-        info_error = str(exc)
+    for yahoo_symbol in yahoo_symbol_candidates(ticker):
+        try:
+            candidate_info = yf.Ticker(yahoo_symbol).info or {}
+            if candidate_info:
+                info = candidate_info
+                break
+        except Exception as exc:
+            info_error = str(exc)
+    if not info and not info_error:
+        info_error = "Yahoo Finance info is empty or unavailable"
 
     company = str(info.get("longName") or info.get("shortName") or ticker).strip()
     query = company if company and company != ticker else ticker

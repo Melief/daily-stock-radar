@@ -35,6 +35,44 @@ def has_usable_fundamental_data(info: dict) -> bool:
     return any(number(info.get(key)) is not None for key in keys)
 
 
+def annual_eps_metrics(ticker_obj) -> dict:
+    """Read two latest reported annual diluted EPS values; never use analyst estimates."""
+    result = {
+        "diluted_eps_latest": None,
+        "diluted_eps_previous": None,
+        "eps_latest_fiscal_year": "",
+        "eps_previous_fiscal_year": "",
+        "eps_growth_pct": None,
+        "eps_growth_status": "UNKNOWN",
+    }
+    try:
+        statement = ticker_obj.income_stmt
+        if statement is None or statement.empty or "Diluted EPS" not in statement.index:
+            return result
+        values = statement.loc["Diluted EPS"].dropna()
+        periods = sorted(values.index, key=lambda value: pd.Timestamp(value), reverse=True)
+        valid = [(period, number(values[period])) for period in periods]
+        valid = [(period, value) for period, value in valid if value is not None]
+        if len(valid) < 2:
+            return result
+        latest_period, latest_eps = valid[0]
+        previous_period, previous_eps = valid[1]
+        result.update({
+            "diluted_eps_latest": latest_eps,
+            "diluted_eps_previous": previous_eps,
+            "eps_latest_fiscal_year": str(pd.Timestamp(latest_period).year),
+            "eps_previous_fiscal_year": str(pd.Timestamp(previous_period).year),
+        })
+        # Percentage growth is meaningful only when the prior-year EPS is positive.
+        if previous_eps > 0:
+            result["eps_growth_pct"] = (latest_eps / previous_eps - 1.0) * 100.0
+            result["eps_growth_status"] = "CURRENT"
+    except Exception:
+        # EPS is informational: a Yahoo EPS failure must not block existing checks.
+        return result
+    return result
+
+
 def evaluate_fundamentals(info: dict, sector: str = "", industry: str = "") -> dict:
     """Return explicit PASS/FAIL/UNKNOWN checks; Yahoo D/E is reported in percent."""
     market_cap = number(info.get("marketCap"))
@@ -185,7 +223,9 @@ def main() -> int:
     for index, candidate in candidates.reset_index(drop=True).iterrows():
         ticker = str(candidate["ticker"]).strip().upper()
         try:
-            info = yf.Ticker(ticker).info or {}
+            yahoo_ticker = yf.Ticker(ticker)
+            info = yahoo_ticker.info or {}
+            eps_metrics = annual_eps_metrics(yahoo_ticker)
             if not has_usable_fundamental_data(info):
                 raise RuntimeError("Yahoo Finance quoteSummary returned no usable fundamental fields (possible Invalid Crumb, access block or rate limit).")
             result = evaluate_fundamentals(info, str(candidate.get("sector", "")),
@@ -196,7 +236,7 @@ def main() -> int:
                 "industry": candidate.get("industry", "") or "ONBEKEND",
                 "technical_score": int(candidate["long_score"]),
                 "score_date": candidate.get("score_date", ""),
-                **result, "checked_at": checked_at,
+                **result, **eps_metrics, "checked_at": checked_at,
                 "data_source": "Yahoo Finance quoteSummary",
                 "error": "",
             }
@@ -212,6 +252,7 @@ def main() -> int:
                 "checks": {"market_cap": "UNKNOWN", "average_volume": "UNKNOWN",
                            "operating_margin": "UNKNOWN", "roe": "UNKNOWN",
                            "revenue_growth": "UNKNOWN", "debt_to_equity": "UNKNOWN"},
+                **annual_eps_metrics(None),
                 "checked_at": checked_at, "data_source": "Yahoo Finance quoteSummary",
                 "error": str(exc),
             }
@@ -222,7 +263,9 @@ def main() -> int:
     columns = ["ticker", "sources", "sector", "industry", "technical_score", "score_date",
                "fundamental_status", "checks", "market_cap", "average_volume",
                "operating_margin", "roe", "revenue_growth", "debt_to_equity_raw_pct",
-               "debt_to_equity_ratio", "biotech_clinical_risk_review", "checked_at",
+               "debt_to_equity_ratio", "biotech_clinical_risk_review",
+               "diluted_eps_latest", "diluted_eps_previous", "eps_latest_fiscal_year",
+               "eps_previous_fiscal_year", "eps_growth_pct", "eps_growth_status", "checked_at",
                "data_source", "error"]
     global_unavailable = bool(rows) and all(
         row["fundamental_status"] == "UNKNOWN"

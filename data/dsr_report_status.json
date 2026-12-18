@@ -24,22 +24,38 @@
       ]
     },
     "data_coverage": {
-      "score": null,
-      "band": "ONBEKEND",
-      "components": []
+      "score": 75.0,
+      "band": "GOED BRUIKBAAR",
+      "components": [
+        {
+          "name": "Long fundamentals",
+          "weight": 10,
+          "coverage_pct": 100.0
+        },
+        {
+          "name": "Long Simply Wall St",
+          "weight": 10,
+          "coverage_pct": 25.0
+        },
+        {
+          "name": "Risico- en nieuwsdata",
+          "weight": 10,
+          "coverage_pct": 100.0
+        }
+      ]
     }
   },
   "technical_score_status": "PARTIAL",
   "long_fundamental_status": "FULL",
   "long_fundamental_data_status": "CURRENT",
   "unresolved_fundamental_unknown": [],
-  "sw_financial_health_status": "FULL",
+  "sw_financial_health_status": "PARTIAL",
   "short_borrow_status": "FULL",
   "candidate_risk_news_status": "FULL",
   "candidate_risk_unknown": 0,
   "candidate_news_unknown": 0,
-  "long_technical_candidates": 0,
-  "long_approved_candidates": 0,
+  "long_technical_candidates": 26,
+  "long_approved_candidates": 2,
   "short_technical_candidates": 0,
   "short_borrow_available": 0,
   "short_borrow_unknown": 0,
@@ -49,5 +65,8 @@
     "Technische Long/Short-scores zijn niet volledig berekend.",
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
   ],
-  "non_blocking_components": []
+  "non_blocking_components": [
+    "Simply Wall St: status=PARTIAL, PASS=4, excluded=2, UNKNOWN=18.",
+    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=5; deze optionele gegevens worden niet als PASS behandeld."
+  ]
 }

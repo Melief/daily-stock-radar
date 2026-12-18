@@ -1,6 +1,7 @@
 {
-  "status": "PARTIAL",
-  "errors": [
-    "No columns to parse from file"
-  ]
+  "status": "FULL",
+  "candidate_count": 24,
+  "long_entry_unknown": 0,
+  "long_entry_eligible": 0,
+  "note": "Entry eligibility uses ordinary up-day/Open=Low conditions and the existing EMA8 proximity rule. No pivot, stop-loss, risk or 2R calculations are performed."
 }

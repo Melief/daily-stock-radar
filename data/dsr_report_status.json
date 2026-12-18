@@ -3,8 +3,8 @@
   "session_date": "2026-12-17",
   "quality_scores": {
     "core_quality": {
-      "score": 50.0,
-      "band": "ONVOLDOENDE BASIS",
+      "score": 88.9,
+      "band": "GOED BRUIKBAAR",
       "components": [
         {
           "name": "Marktcontext",
@@ -14,7 +14,7 @@
         {
           "name": "Technische analyse",
           "weight": 25,
-          "coverage_pct": 0.0
+          "coverage_pct": 93.3
         },
         {
           "name": "Bronintegriteit",
@@ -24,8 +24,8 @@
       ]
     },
     "data_coverage": {
-      "score": 75.0,
-      "band": "GOED BRUIKBAAR",
+      "score": 72.2,
+      "band": "BEPERKT BRUIKBAAR",
       "components": [
         {
           "name": "Long fundamentals",
@@ -40,7 +40,7 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 100.0
+          "coverage_pct": 91.7
         }
       ]
     }
@@ -52,8 +52,8 @@
   "sw_financial_health_status": "PARTIAL",
   "short_borrow_status": "FULL",
   "candidate_risk_news_status": "FULL",
-  "candidate_risk_unknown": 0,
-  "candidate_news_unknown": 0,
+  "candidate_risk_unknown": 2,
+  "candidate_news_unknown": 2,
   "long_technical_candidates": 26,
   "long_approved_candidates": 2,
   "short_technical_candidates": 0,
@@ -67,6 +67,6 @@
   ],
   "non_blocking_components": [
     "Simply Wall St: status=PARTIAL, PASS=4, excluded=2, UNKNOWN=18.",
-    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=5; deze optionele gegevens worden niet als PASS behandeld."
+    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=2, REVIEW=5; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

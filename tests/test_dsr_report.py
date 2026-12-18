@@ -28,9 +28,9 @@ class DsrReportTests(unittest.TestCase):
         risk_rows[2]["long_up_day"] = "False"
         risk_rows[3]["long_open_equals_low"] = "False"
         selected = report.select_long_candidates(fundamental_rows, sw_rows, technical_rows, risk_rows)
-        self.assertEqual([r["ticker"] for r in selected], ["PASS", "SW_LOW", "SW_UNKNOWN"])
-        self.assertEqual(selected[1]["sw_status"], "EXCLUDED")
-        self.assertEqual(selected[2]["sw_status"], "ONBEKEND")
+        self.assertEqual([r["ticker"] for r in selected], ["PASS", "NO_ATH", "SW_LOW", "SW_UNKNOWN"])
+        self.assertEqual(selected[2]["sw_status"], "EXCLUDED")
+        self.assertEqual(selected[3]["sw_status"], "ONBEKEND")
 
     def test_short_requires_technical_score_and_existing_sma_alignment(self):
         rows = [

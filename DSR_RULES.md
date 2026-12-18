@@ -89,7 +89,7 @@ Gebruik voor HA-condities uitsluitend Heikin-Ashi-OHLC; gebruik gewone slotkoers
 - Toon in de HA-lijst uitsluitend signalen die aan alle voorwaarden voldoen.
 - Sorteer UP- en DOWN-signalen afzonderlijk oplopend op afstand tot HA Low/HA High volgens de bestaande afgesproken afstandsmaatstaf. Toon afstand op één decimaal en signaalleeftijd.
 - Maak HA UP/DOWN en HA Low=Open/HA High=Open expliciet zichtbaar. Verwar gewone candles niet met HA-candles.
-- De HA UP/DOWN-signaallijsten blijven een afzonderlijke technische observatie en bepalen niet langer de Long-selectie.
+- HA UP is verplicht voor een Long-entry; HA DOWN en onbekende HA-status sluiten de Long uit. De afzonderlijke HA-signaallijsten blijven daarnaast zichtbaar als technische observatie.
 - Volume en RVOL spelen bij de afzonderlijke HA-signaallijsten geen rol in selectie, score, rangschikking of uitsluiting. De algemene technische volumescore voor Long- en Short-kandidaten blijft ongewijzigd.
 - Een HA-signaal alleen is geen koop- of shortadvies.
 
@@ -116,9 +116,10 @@ De automatische eerste controle gebruikt Yahoo Finance quoteSummary-velden: mark
 
 ### Aanvullende verplichte Long-entryvoorwaarden
 
-Een Long-kandidaat moet gelijktijdig aan alle onderstaande voorwaarden voldoen op basis van de laatst voltooide reguliere sessie en gewone OHLC-candles:
+Een Long-kandidaat moet gelijktijdig aan alle onderstaande voorwaarden voldoen op basis van de laatst voltooide reguliere sessie:
+- HA UP: HA Close > HA Open.
 - ATH wordt al door de gebruikte screeners afgedwongen en wordt daarom niet opnieuw als DSR-entryvoorwaarde gecontroleerd.
-- Close > Open (up day).
+- Gewone candle: Close > Open (up day).
 - Open = Low.
 - De bestaande technische gate blijft verplicht: technische score minimaal 3/5, slotkoers boven SMA20 én SMA50.
 - De fundamentele PASS-controle blijft verplicht. De EMA8-entryregel blijft behouden: koers boven EMA8 en minder dan 5% erboven. EMA8- en EMA21-afstand worden afzonderlijk getoond als (Close / EMA) - 1.
@@ -128,7 +129,7 @@ Een Long-kandidaat moet gelijktijdig aan alle onderstaande voorwaarden voldoen o
 
 De DSR berekent geen aandeel-specifieke consolidatiepivot, breakout-/breakdownniveau, stop-loss, risico-percentage of 2R-koersdoel. Deze onderdelen maken geen deel meer uit van de selectie of rapportage.
 
-De bestaande Long-entryvoorwaarden blijven behouden: up day, Open = Low, technische score minimaal 3/5, koers boven SMA20 en SMA50, fundamentele PASS en koers boven EMA8 maar minder dan 5% erboven. Toon de actuele slotkoers en EMA8-/EMA21-afstand; dit zijn geen stop- of koersdoelberekeningen.
+De Long-entryvoorwaarden zijn: HA UP, gewone candle met Close > Open en Open = Low, technische score minimaal 3/5, koers boven SMA20 en SMA50, fundamentele PASS en koers boven EMA8 maar minder dan 5% erboven. Toon de actuele slotkoers en EMA8-/EMA21-afstand; dit zijn geen stop- of koersdoelberekeningen.
 
 ## 6. Short-selectie — afzonderlijk en onafhankelijk
 

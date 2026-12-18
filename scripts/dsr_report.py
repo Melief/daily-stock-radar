@@ -339,8 +339,8 @@ def build_report() -> tuple[str, dict]:
             tech.get("ema21_distance_pct", ""), entry.get("entry", tech.get("close_completed", "")),
             risk.get("high_52w", ""), proximity_bar(risk.get("distance_to_52w_high_pct"), "52w"),
             risk.get("all_time_high", ""), proximity_bar(risk.get("distance_to_ath_pct"), "ath"),
-            tech.get("rvol_5_21", ""), risk.get("risk_status", "ONBEKEND"),
-            entry.get("action", "ONBEKEND"),
+            tech.get("rvol_5_21", ""), candidate.get("eps_growth_pct", "ONBEKEND"),
+            risk.get("risk_status", "ONBEKEND"), entry.get("action", "ONBEKEND"),
         ])
 
     short_table = []
@@ -523,7 +523,7 @@ def build_report() -> tuple[str, dict]:
         "",
         "## 3. Long",
         long_summary,
-        _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Score", "EMA8/21", "Entrystatus", "Afstand EMA8 %", "Afstand EMA21 %", "Koers", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "RVOL 5/21", "Nieuws", "Actie"], long_table),
+        _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Score", "EMA8/21", "Entrystatus", "Afstand EMA8 %", "Afstand EMA21 %", "Koers", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "RVOL 5/21", "EPS-groei YoY %", "Nieuws", "Actie"], long_table),
         "",
         "## 4. Short",
         f"Technisch gekwalificeerd: **{short_tech_count}**. IBKR beschikbaar: **{borrow_available}**; "

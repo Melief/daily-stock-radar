@@ -75,7 +75,6 @@ class DsrReportTests(unittest.TestCase):
                 "ha_signals.csv": "ticker,ha_strong_signal,ha_strong_down_signal,above_sma20,above_sma50\n",
                 "dsr_source_status.csv": "source,status,ticker_count,last_success_at,age_hours,detail\n",
                 "long_fundamentals.csv": "ticker,fundamental_status\n",
-",
                 "short_borrow.csv": "ticker,status\n",
                 "candidate_risk_news.csv": "ticker,risk_status,news_items\n",
             }
@@ -86,7 +85,6 @@ class DsrReportTests(unittest.TestCase):
                 encoding="utf-8",
             )
             for name in ("technical_score_status.json", "long_fundamental_status.json",
-                         "long_sw_status.json", "short_borrow_status.json",
                          "candidate_risk_news_status.json", "dsr_run_status.json"):
                 (root / "data" / name).write_text("{}", encoding="utf-8")
             with patch.object(report, "DATA", root / "data"), patch.object(report, "ROOT", root):
@@ -106,7 +104,6 @@ class DsrReportTests(unittest.TestCase):
                 "ha_signals.csv": "ticker,ha_pivot_up,ha_pivot_down\n",
                 "dsr_source_status.csv": "source,status,ticker_count,last_success_at,age_hours,detail\nManual,MANUAL,1,,,manual\n",
                 "long_fundamentals.csv": "ticker,fundamental_status\n",
-",
                 "short_borrow.csv": "ticker,status\n",
                 "candidate_risk_news.csv": "ticker,candidate_type,risk_status,news_items\n",
                 "entry_risk.csv": "ticker,candidate_type,entry_status,target_feasibility\n",
@@ -145,7 +142,6 @@ class DsrReportTests(unittest.TestCase):
                 "ha_signals.csv": "ticker,ha_pivot_up,ha_pivot_down\n",
                 "dsr_source_status.csv": "source,status,ticker_count,last_success_at,age_hours,detail\nManual,MANUAL,1,,,manual\n",
                 "long_fundamentals.csv": "ticker,fundamental_status\n",
-",
                 "short_borrow.csv": "ticker,status\n",
                 "candidate_risk_news.csv": "ticker,candidate_type,risk_status,news_items\n",
                 "entry_risk.csv": "ticker,candidate_type,entry_status,target_feasibility\n",

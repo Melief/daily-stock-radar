@@ -1,13 +1,6 @@
 {
-  "description": "Canonical DSR ticker sources. Keep source files separate; this configuration is the single source of truth. The HA workflow unions and deduplicates these five sources while retaining source membership.",
+  "description": "Canonical DSR ticker sources. Keep source files separate; this configuration is the single source of truth. The HA workflow unions and deduplicates these four sources while retaining source membership.",
   "sources": [
-    {
-      "name": "Sector Top Tickers",
-      "path": "tickers.txt",
-      "format": "whitespace",
-      "id": "sector_top_tickers",
-      "refresh_mode": "manual"
-    },
     {
       "name": "FV Momentum Darvas",
       "path": "finviz_tickers.csv",

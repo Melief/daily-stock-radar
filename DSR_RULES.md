@@ -15,13 +15,12 @@ Doel: een betrouwbare, compacte dagelijkse beleggingsanalyse. De markt, kandidat
 
 ## 2. Vaste tickerbronnen
 
-De DSR-universum wordt gevormd door deze vijf bronnen, samengevoegd en ontdubbeld:
+De DSR-universum wordt gevormd door deze vier bronnen, samengevoegd en ontdubbeld:
 
-1. Sector Top Tickers — `tickers.txt`
-2. FV Momentum Darvas — `finviz_tickers.csv` en `finviz_url.txt`; bestandsnamen/URL niet hernoemen
-3. Blue Sky — `data/blue_sky_tickers.csv` en `blue_sky_url.txt`
-4. Simpel Monsters — `data/simpel_monsters_tickers.csv`
-5. Follow Thrue — `data/follow_thrue_tickers.csv`
+1. FV Momentum Darvas — `finviz_tickers.csv` en `finviz_url.txt`; bestandsnamen/URL niet hernoemen
+2. Blue Sky — `data/blue_sky_tickers.csv` en `blue_sky_url.txt`
+3. Simpel Monsters — `data/simpel_monsters_tickers.csv`
+4. Follow Thrue — `data/follow_thrue_tickers.csv`
 
 Geen TradingView-bron toevoegen. Blue Sky wordt als afzonderlijke bron getoond; het is geen vervanging van FV Momentum Darvas.
 
@@ -46,7 +45,6 @@ Broncontrole vermeldt aantallen per bron, totaal ingelezen tickers, aantal uniek
 - Een ontbrekende status wordt `UNKNOWN`: een bestaand bronbestand mag alleen als expliciete fallback worden gebruikt en maakt de DSR PARTIAL.
 - Na een mislukte verversing mag de vorige succesvolle brondata alleen worden gebruikt zolang die binnen de ingestelde ouderdomsgrens valt; de DSR blijft dan PARTIAL.
 - Een verlopen of nooit succesvol opgehaalde automatische bron wordt uitgesloten. Andere geldige bronnen blijven verwerkt.
-- Sector Top Tickers is handmatig beheerd en wordt als `MANUAL` weergegeven; er wordt geen automatische verversingstijd verzonnen.
 - `data/dsr_source_status.csv` rapporteert bronactualiteit; `data/dsr_run_status.json` rapporteert afzonderlijk bronstatus, HA-pipeline, technische analysebeschikbaarheid en de DSR-status.
 - Zolang marktcontext, volledige Long-/Short-selectie, short-risicocontrole, nieuwscontrole en het geconsolideerde dagrapport niet zijn geïmplementeerd, blijft de totale DSR-status PARTIAL. Een volledig geslaagde HA-pipeline mag nooit als VOLLEDIGE DSR worden aangeduid.
 
@@ -200,7 +198,7 @@ Rood uitsluitend bij concrete verslechtering, risico of reden om te vermijden. V
 Een rapport mag alleen **VOLLEDIGE DSR** heten als de verplichte onderdelen daadwerkelijk zijn uitgevoerd.
 
 Controleer vóór publicatie:
-- [ ] Vijf bronnen verwerkt; bronfouten en dekking gemeld.
+- [ ] Vier bronnen verwerkt; bronfouten en dekking gemeld.
 - [ ] Bron, sector en industry voor iedere ticker vermeld of expliciet ONBEKEND.
 - [ ] Marktbeeld SPX/QQQ gecontroleerd.
 - [ ] Long technische selectie uitgevoerd.
@@ -238,7 +236,7 @@ De dagelijkse rapportage toont twee afzonderlijke scores. Er wordt bewust geen t
 | Bronintegriteit | 15 |
 | **Totaal** | **60** |
 
-De behaalde gewogen punten worden omgerekend naar een schaal van 0–100. Marktcontext en technische analyse krijgen hun punten alleen bij volledige, expliciet bevestigde status. Bronintegriteit krijgt punten naar rato van de zes afgesproken bronnen met status CURRENT of MANUAL. Een verwachte lege bron telt als geldig wanneer dit expliciet in de bronconfiguratie is toegestaan.
+De behaalde gewogen punten worden omgerekend naar een schaal van 0–100. Marktcontext en technische analyse krijgen hun punten alleen bij volledige, expliciet bevestigde status. Bronintegriteit krijgt punten naar rato van de vier afgesproken bronnen met status CURRENT of MANUAL. Een verwachte lege bron telt als geldig wanneer dit expliciet in de bronconfiguratie is toegestaan.
 
 ### Datadekking (0–100)
 

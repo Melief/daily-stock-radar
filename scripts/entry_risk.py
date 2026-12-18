@@ -35,17 +35,15 @@ def known_bool(value):
     return str(value).strip().lower() in {"true", "false", "1", "0"}
 
 
-def evaluate_long_entry_eligibility(close, ema8, up_day, open_equals_low, ha_day_type):
-    """Require HA UP and ordinary up-day/Open=Low before the EMA8 proximity gate."""
+def evaluate_long_entry_eligibility(close, ema8, up_day, open_equals_low):
+    """Require ordinary Close > Open and Open = Low before the existing EMA8 gate."""
     close, ema8 = number(close), number(ema8)
     distance = ""
     if close is not None and ema8 is not None and ema8 > 0:
         distance = round((close / ema8 - 1) * 100, 2)
-    ha_day_type = str(ha_day_type or "").strip().upper()
-    if (distance == "" or not known_bool(up_day) or not known_bool(open_equals_low)
-            or ha_day_type not in {"UP", "DOWN"}):
+    if distance == "" or not known_bool(up_day) or not known_bool(open_equals_low):
         status = "ONBEKEND"
-    elif not as_bool(up_day) or not as_bool(open_equals_low) or ha_day_type != "UP":
+    elif not as_bool(up_day) or not as_bool(open_equals_low):
         status = "WATCHLIST_LONG_CONDITIONS"
     elif close >= ema8 and distance < 5:
         status = "ENTRYWAARDIG"
@@ -95,7 +93,6 @@ def build_rows() -> list[dict]:
             result = evaluate_long_entry_eligibility(
                 tech.get("close_completed"), tech.get("ema8"),
                 news_row.get("long_up_day"), news_row.get("long_open_equals_low"),
-                ha_row.get("ha_day_type"),
             )
             eligibility = result["entry_eligibility"]
             ema_distance = result["ema8_distance_pct"]
@@ -152,7 +149,7 @@ def main() -> int:
         "candidate_count": len(rows),
         "long_entry_unknown": unknown,
         "long_entry_eligible": sum(row["entry_eligibility"] == "ENTRYWAARDIG" for row in rows),
-        "note": "Entry eligibility requires HA UP, ordinary up-day/Open=Low conditions and the existing EMA8 proximity rule. No pivot, stop-loss, risk or 2R calculations are performed.",
+        "note": "Entry eligibility requires ordinary Close > Open and Open = Low conditions plus the existing EMA8 proximity rule. HA direction is not an entry condition. No pivot, stop-loss, risk or 2R calculations are performed.",
     }
     write_status(payload)
     print(f"Entry eligibility: {payload['long_entry_eligible']} Long entrywaardig; {unknown} onbekend.")

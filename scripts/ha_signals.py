@@ -278,6 +278,9 @@ def unknown_row(ticker: str, sources: set[str], reason: str) -> dict:
         "ha_pivot_high_age": "",
         "ha_pivot_up": "",
         "ha_pivot_down": "",
+        "ema8_signal": "",
+        "ema21_signal": "",
+        "ema8_above_ema21_signal": "",
         "ha_pivot_distance_pct": "",
         "ha_pivot_signal": "",
         "sma20": "",
@@ -516,6 +519,22 @@ def calculate(ticker: str, sources: set[str]) -> dict:
         above20 = compare_close > sma20
         above50 = compare_close > sma50
 
+        # EMA8/EMA21 are evaluated on the exact HA signal date. During an open
+        # session, include the current aggregated session close; otherwise use
+        # the latest completed daily close.
+        signal_close = completed["Close"].copy()
+        signal_date = pd.Timestamp(signal_frame.index[-1])
+        if signal_date in signal_close.index:
+            signal_close.loc[signal_date] = compare_close
+        else:
+            signal_close = pd.concat([
+                signal_close,
+                pd.Series([compare_close], index=[signal_date]),
+            ]).sort_index()
+        ema8_signal = float(signal_close.ewm(span=8, adjust=False).mean().iloc[-1])
+        ema21_signal = float(signal_close.ewm(span=21, adjust=False).mean().iloc[-1])
+        ema8_above_ema21_signal = bool(ema8_signal > ema21_signal)
+
         ha_open, ha_high, ha_low, ha_close = make_ha(signal_frame)
         ho, hh, hl, hc = map(float, (ha_open.iloc[-1], ha_high.iloc[-1], ha_low.iloc[-1], ha_close.iloc[-1]))
         day_type = "UP" if hc > ho else "DOWN" if hc < ho else "FLAT"
@@ -603,6 +622,9 @@ def calculate(ticker: str, sources: set[str]) -> dict:
             "ha_pivot_high_age": high_age,
             "ha_pivot_up": pivot_up,
             "ha_pivot_down": pivot_down,
+            "ema8_signal": round(ema8_signal, 4),
+            "ema21_signal": round(ema21_signal, 4),
+            "ema8_above_ema21_signal": ema8_above_ema21_signal,
             "ha_pivot_distance_pct": round(pivot_distance, 1) if not pd.isna(pivot_distance) else "",
             "ha_pivot_signal": pivot_signal,
             "sma20": round(sma20, 4),

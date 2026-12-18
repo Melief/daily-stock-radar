@@ -6,7 +6,7 @@
   "pending_components": [
     "Technische Long/Short-scores zijn niet volledig berekend."
   ],
-  "generated_at": "2026-12-18T12:31:11+00:00",
+  "generated_at": "2026-12-18T13:39:47+00:00",
   "unique_tickers": 30,
   "unknown_market_data_tickers": 2,
   "source_count": 4,
@@ -46,8 +46,8 @@
       ]
     },
     "data_coverage": {
-      "score": 85.4,
-      "band": "GOED BRUIKBAAR",
+      "score": 100.0,
+      "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
           "name": "Long fundamentals",
@@ -57,12 +57,10 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 70.8
+          "coverage_pct": 100.0
         }
       ]
     }
   },
-  "non_blocking_components": [
-    "News/event review en risicoverrijking: risk UNKNOWN=7, news UNKNOWN=7, REVIEW=0; deze optionele gegevens worden niet als PASS behandeld."
-  ]
+  "non_blocking_components": []
 }

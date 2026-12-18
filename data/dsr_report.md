@@ -4,7 +4,7 @@
 
 ## DSR-kwaliteit
 - **Kernkwaliteit:** 88.9/100 — GOED BRUIKBAAR
-- **Datadekking:** 85.4/100 — GOED BRUIKBAAR
+- **Datadekking:** 100.0/100 — ZEER GOED BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -15,17 +15,17 @@
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 15 | 2026-12-17T23:56:33+00:00 | 12.6 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 3 | 2026-12-17T23:56:52+00:00 | 12.6 | 3 gevalideerde TradingView-tickers opgehaald. |
-| Follow Thrue | CURRENT | 7 | 2026-12-17T23:57:11+00:00 | 12.6 | 7 gevalideerde TradingView-tickers opgehaald. |
-| Blue Sky | CURRENT | 18 | 2026-12-17T23:56:33+00:00 | 12.6 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 15 | 2026-12-17T23:56:33+00:00 | 13.7 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 3 | 2026-12-17T23:56:52+00:00 | 13.7 | 3 gevalideerde TradingView-tickers opgehaald. |
+| Follow Thrue | CURRENT | 7 | 2026-12-17T23:57:11+00:00 | 13.7 | 7 gevalideerde TradingView-tickers opgehaald. |
+| Blue Sky | CURRENT | 18 | 2026-12-17T23:56:33+00:00 | 13.7 | Blue Sky fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **26**. Fundamenteel PASS: **24**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **2**.
 | Ticker | Bron | Sector | Industry | HA | Score | EMA8/21 | Entrystatus | Afstand EMA8 % | Afstand EMA21 % | Koers | 52w high (prior) | Afstand % | ATH (prior) | Afstand % | RVOL 5/21 | Nieuws | Actie |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | NDAQ | FV Momentum Darvas | Financial Services | Financial Data & Stock Exchanges | UP | 4 | 110.58/109.80 · BEAR-TRAP +0.71% NARROWING | WATCHLIST_EMA8 | -0.12 | 0.6 | 110.45 | 117.92 | 🔴 93.7% █████████░ | 117.92 | 🟢 93.7% █████████░ | 1.125 | CHECKED | WATCHLIST: EMA8-afstand buiten instapzone |
-| PLTR | FV Momentum Darvas | Technology | Software - Infrastructure | UP | 4 | 183.08/178.29 · BULLISH +2.68% WIDENING | WATCHLIST_EMA8 | 6.4 | 9.26 | 194.8 | 212.94 | 🔴 91.5% █████████░ | 212.94 | 🟢 91.5% █████████░ | 0.862 | UNKNOWN | WATCHLIST: EMA8-afstand buiten instapzone |
+| PLTR | FV Momentum Darvas | Technology | Software - Infrastructure | UP | 4 | 183.08/178.29 · BULLISH +2.68% WIDENING | WATCHLIST_EMA8 | 6.4 | 9.26 | 194.8 | 212.94 | 🔴 91.5% █████████░ | 212.94 | 🟢 91.5% █████████░ | 0.862 | CHECKED | WATCHLIST: EMA8-afstand buiten instapzone |
 
 ## 4. Short
 Technisch gekwalificeerd: **0**. IBKR beschikbaar: **0**; IBKR onbekend: **0**.
@@ -41,7 +41,7 @@ Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en S
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 7; news UNKNOWN: 7; review vereist: 0.
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 0; news UNKNOWN: 0; review vereist: 0.
 Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
 _Geen nieuwsitems met de ingestelde event-zoektermen aangetroffen. Dit is geen bewijs dat er geen risico bestaat._
 

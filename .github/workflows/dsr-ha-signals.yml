@@ -124,7 +124,7 @@ jobs:
         if: always() && steps.schedule.outputs.run == 'true' && steps.long_fundamentals.outcome != 'skipped' && steps.short_borrow.outcome != 'skipped'
         continue-on-error: true
         run: python scripts/candidate_risk_news.py
-      - name: Calculate HA stop, risk percentage and 2R watchlist levels
+      - name: Calculate Long entry eligibility
         id: entry_risk
         if: always() && steps.schedule.outputs.run == 'true' && steps.technical_score.outcome == 'success'
         continue-on-error: true
@@ -246,7 +246,7 @@ jobs:
             "HA calculation:$CALCULATE_OUTCOME" \
             "Market context:$MARKET_CONTEXT_OUTCOME" \
             "Technical scores:$TECHNICAL_SCORE_OUTCOME" \
-            "Entry risk:$ENTRY_RISK_OUTCOME" \
+            "Entry eligibility:$ENTRY_RISK_OUTCOME" \
             "DSR report:$REPORT_OUTCOME" \
             "Commit outputs:$COMMIT_OUTCOME" \
             "Upload DSR artifact:$ARTIFACT_OUTCOME"; do

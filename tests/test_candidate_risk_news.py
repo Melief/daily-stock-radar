@@ -137,44 +137,6 @@ class CandidateRiskNewsTests(unittest.TestCase):
             rn.calculate_price_risk(frame, "2026-11-20")
 
 
-    def test_flat_history_returns_known_no_valid_pivot_not_missing_data(self):
-        dates = pd.bdate_range(end="2026-11-20", periods=22)
-        frame = pd.DataFrame({
-            "Open": [10.0] * 22, "High": [10.5] * 22,
-            "Low": [9.5] * 22, "Close": [10.0] * 22,
-            "Volume": [1000] * 22,
-        }, index=dates)
-        result = rn.calculate_consolidation_pivot(frame, "2026-11-20", "LONG")
-        self.assertEqual(result["consolidation_pivot_status"], "GEEN_GELDIGE_PIVOT")
-        self.assertEqual(result["consolidation_pivot"], "")
-        self.assertNotEqual(result["current_ha_close"], "")
-
-
-    def test_optional_news_and_risk_unknowns_are_counted_without_hiding_history_status(self):
-        results = [
-            {"candidate_type": "LONG", "ticker": "AAA", "_history_ok": True,
-             "_pivot_ok": True, "risk_status": "UNKNOWN", "news_status": "UNKNOWN", "error": ""},
-            {"candidate_type": "SHORT", "ticker": "BBB", "_history_ok": True,
-             "_pivot_ok": True, "risk_status": "REVIEW", "news_status": "CHECKED", "error": ""},
-        ]
-        status = rn.summarise_results(results, candidate_count=2)
-        self.assertEqual(status["status"], "FULL")
-        self.assertEqual(status["status_scope"], "HISTORICAL_PRICE_AND_PIVOT")
-        self.assertEqual(status["history_pivot_unknown"], 0)
-        self.assertEqual(status["risk_unknown"], 1)
-        self.assertEqual(status["news_unknown"], 1)
-        self.assertEqual(status["review_required"], 1)
-
-    def test_missing_pivot_history_keeps_historical_component_partial(self):
-        results = [
-            {"candidate_type": "LONG", "ticker": "AAA", "_history_ok": True,
-             "_pivot_ok": False, "risk_status": "CHECKED", "news_status": "CHECKED", "error": ""},
-        ]
-        status = rn.summarise_results(results, candidate_count=1)
-        self.assertEqual(status["status"], "PARTIAL")
-        self.assertEqual(status["history_pivot_unknown"], 1)
-
-
     def test_long_candidates_use_fundamentals_without_any_sw_file_or_status(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

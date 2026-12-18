@@ -212,7 +212,7 @@ class QualityScoreTests(unittest.TestCase):
             {"status": "FULL", "total_tickers": 10, "scored": 10, "unknown": 0},
             [{"status": "CURRENT"}] * 5 + [{"status": "FILE_ERROR"}],
             {"candidate_count": 0, "unknown": 0},
-            [],
+            {"candidate_count": 0, "checked": 0, "unknown": 0},
             {"candidate_count": 0, "risk_unknown": 0, "news_unknown": 0},
         )
         self.assertEqual(scores["core_quality"]["score"], 95.8)
@@ -224,7 +224,7 @@ class QualityScoreTests(unittest.TestCase):
             {"status": "FULL", "total_tickers": 1, "scored": 1, "unknown": 0},
             [{"status": "CURRENT"}] * 6,
             {"candidate_count": 0, "unknown": 0},
-            [],
+            {"candidate_count": 0, "checked": 0, "unknown": 0},
         )
 
         scores = report.calculate_quality_scores(

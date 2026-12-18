@@ -4,7 +4,7 @@
   "source_status": "FULL",
   "analysis_status": "PARTIAL",
   "pending_components": [],
-  "generated_at": "2026-12-18T17:14:28+00:00",
+  "generated_at": "2026-12-18T17:23:29+00:00",
   "unique_tickers": 30,
   "unknown_market_data_tickers": 2,
   "source_count": 4,
@@ -44,7 +44,7 @@
       ]
     },
     "data_coverage": {
-      "score": 97.9,
+      "score": 100.0,
       "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
@@ -55,13 +55,13 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 95.8
+          "coverage_pct": 100.0
         }
       ]
     }
   },
   "non_blocking_components": [
     "Technische analyse: 93.3% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "News/event review en risicoverrijking: risk UNKNOWN=1, news UNKNOWN=1, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
+    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=1; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

@@ -289,19 +289,6 @@ def select_ha_short_signals(ha_rows: list[dict]) -> list[dict]:
     return [row for row in ha_rows if as_bool(row.get("ha_pivot_down")) is True]
 
 
-def pivot_audit_cells(entry: dict) -> list:
-    """Return consolidation-pivot status separately from breakout confirmation."""
-    return [
-        entry.get("consolidation_pivot", ""),
-        entry.get("consolidation_pivot_date", ""),
-        entry.get("consolidation_pivot_status", "ONBEKEND"),
-        entry.get("breakout_reference_status", "ONBEKEND"),
-        entry.get("breakout_reference_date", ""),
-        entry.get("breakout_reference_close", ""),
-        entry.get("breakout_reference_ha_close", ""),
-        entry.get("breakout_reference_volume", ""),
-    ]
-
 
 def _table(headers: list[str], rows: list[list[str]]) -> str:
     if not rows:
@@ -333,7 +320,6 @@ def build_report() -> tuple[str, dict]:
     sw_status = read_json("long_sw_status.json")
     borrow_status = read_json("short_borrow_status.json")
     risk_status = read_json("candidate_risk_news_status.json")
-    entry_risk_status = read_json("entry_risk_status.json")
 
     tech_by_ticker = {row.get("ticker", "").upper(): row for row in technical}
     ha_by_ticker = {row.get("ticker", "").upper(): row for row in ha_rows}
@@ -367,9 +353,7 @@ def build_report() -> tuple[str, dict]:
              if clean(candidate.get("financial_health_score")) != "ONBEKEND"
              else candidate.get("sw_status", "ONBEKEND")),
             entry.get("entry_eligibility", "ONBEKEND"), entry.get("ema8_distance_pct", ""),
-            tech.get("ema21_distance_pct", ""), entry.get("entry", tech.get("close_completed", "")), entry.get("stop", ""),
-            entry.get("risk_pct", ""), entry.get("target_2r", ""),
-            entry.get("target_feasibility", ""), *pivot_audit_cells(entry), entry.get("long_buy_zone_status", ""),
+            tech.get("ema21_distance_pct", ""), entry.get("entry", tech.get("close_completed", "")),
             risk.get("high_52w", ""), proximity_bar(risk.get("distance_to_52w_high_pct"), "52w"),
             risk.get("all_time_high", ""), proximity_bar(risk.get("distance_to_ath_pct"), "ath"),
             tech.get("rvol_5_21", ""), risk.get("risk_status", "ONBEKEND"),
@@ -387,9 +371,7 @@ def build_report() -> tuple[str, dict]:
             ticker, candidate.get("sources", ""), candidate.get("sector", ""),
             candidate.get("industry", ""), ha.get("ha_day_type", candidate.get("ha_day_type", "")),
             candidate.get("short_score", ""), ema_summary(candidate), "__EMPTY__",
-            entry.get("entry", candidate.get("close_completed", "")), entry.get("stop", ""),
-            entry.get("risk_pct", ""), entry.get("target_2r", ""),
-            entry.get("target_feasibility", ""), *pivot_audit_cells(entry), borrow.get("status", "ONBEKEND"), borrow.get("fee_rate_pct", ""),
+            entry.get("entry", candidate.get("close_completed", "")), borrow.get("status", "ONBEKEND"), borrow.get("fee_rate_pct", ""),
             borrow.get("available_shares", ""), risk.get("short_percent_of_float", ""),
             risk.get("days_to_cover", ""), risk.get("high_52w", ""),
             proximity_bar(risk.get("distance_to_52w_high_pct"), "52w"), risk.get("all_time_high", ""),
@@ -419,8 +401,7 @@ def build_report() -> tuple[str, dict]:
             f"EMA-status {clean(item.get('ema_momentum_status'))}; "
             f"momentum 5d {clean(item.get('momentum_5d_pct'))}%; "
             f"21d {clean(item.get('momentum_21d_pct'))}%; "
-            f"steun {clean(item.get('support'))} ({clean(item.get('support_date'))}); "
-            f"weerstand {clean(item.get('resistance'))} ({clean(item.get('resistance_date'))})"
+            f"EMA-status {clean(item.get('ema_momentum_status'))}"
         )
     market_lines.append(f"- **Marktregime:** {clean(market.get('market_regime'))}")
 
@@ -467,10 +448,6 @@ def build_report() -> tuple[str, dict]:
         pending.append("Technische Long/Short-scores zijn niet volledig berekend.")
     if source_warnings:
         pending.append("Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.")
-    if risk_status.get("status") != "FULL":
-        pending.append("Historische koersdata of HA-consolidatiepivotcontrole is onvolledig.")
-    if entry_risk_status.get("status") != "FULL":
-        pending.append("Entry, EMA8-stop, risico%, 2R of technische doelhaalbaarheid is onvolledig.")
     fundamental_unknown_tickers = {
         str(row.get("ticker", "")).strip().upper()
         for row in fundamentals if str(row.get("fundamental_status", "")).upper() == "UNKNOWN"
@@ -510,10 +487,8 @@ def build_report() -> tuple[str, dict]:
             f"risk UNKNOWN={risk_status.get('risk_unknown', 0)}, "
             f"news UNKNOWN={risk_status.get('news_unknown', 0)}, "
             f"REVIEW={risk_status.get('review_required', 0)}; "
-            "deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
+            "deze optionele gegevens worden niet als PASS behandeld."
         )
-    if risk_status.get("status") != "FULL":
-        pending.append("Historische koersdata voor HA-pivotvalidatie is onvolledig.")
 
     report_status = "FULL" if not pending else "PARTIAL"
     details = {
@@ -529,8 +504,6 @@ def build_report() -> tuple[str, dict]:
         "candidate_risk_news_status": risk_status.get("status", "ONBEKEND"),
         "candidate_risk_unknown": risk_status.get("risk_unknown", 0),
         "candidate_news_unknown": risk_status.get("news_unknown", 0),
-        "history_pivot_unknown": risk_status.get("history_pivot_unknown", risk_status.get("unknown", 0)),
-        "entry_risk_status": entry_risk_status.get("status", "ONBEKEND"),
         "long_technical_candidates": long_tech_count,
         "long_approved_candidates": len(long_candidates),
         "short_technical_candidates": short_tech_count,
@@ -569,12 +542,12 @@ def build_report() -> tuple[str, dict]:
         "",
         "## 3. Long",
         long_summary,
-        _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Score", "EMA8/21", "SW", "Entrystatus", "Afstand EMA8 %", "Afstand EMA21 %", "Entry", "Stop", "Risk %", "2R", "2R haalbaarheid", "Consolidatiepivot", "Pivotdatum", "Pivotstatus", "Breakoutstatus", "Breakoutdatum", "Officieel slot", "HA-slot", "Volume", "Koopzone", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "RVOL 5/21", "Nieuws", "Actie"], long_table),
+        _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Score", "EMA8/21", "SW", "Entrystatus", "Afstand EMA8 %", "Afstand EMA21 %", "Koers", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "RVOL 5/21", "Nieuws", "Actie"], long_table),
         "",
         "## 4. Short",
         f"Technisch gekwalificeerd: **{short_tech_count}**. IBKR beschikbaar: **{borrow_available}**; "
         f"IBKR onbekend: **{borrow_unknown}**.",
-        _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Score", "EMA8/21", "SW", "Entry", "Stop", "Risk %", "2R", "2R haalbaarheid", "Consolidatiepivot", "Pivotdatum", "Pivotstatus", "Doorbraakstatus", "Doorbraakdatum", "Officieel slot", "HA-slot", "Volume", "Borrow", "Fee %", "Shares", "Short float %", "DTC", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "Nieuws", "Actie"], short_table),
+        _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Score", "EMA8/21", "SW", "Koers", "Borrow", "Fee %", "Shares", "Short float %", "DTC", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "Nieuws", "Actie"], short_table),
         "",
         "## 5. HA-signalen",
         "De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.",
@@ -592,8 +565,7 @@ def build_report() -> tuple[str, dict]:
         ]),
         "",
         "## 6. Nieuws-/eventsignalen",
-        f"Historische koers-/pivotcontrole: **{clean(risk_status.get('status'))}**; "
-        f"historie/pivot UNKNOWN: {clean(risk_status.get('history_pivot_unknown', risk_status.get('unknown')))}; "
+        f"Nieuws-/risicocontrole: **{clean(risk_status.get('status'))}**; "
         f"risk UNKNOWN: {clean(risk_status.get('risk_unknown', 0))}; "
         f"news UNKNOWN: {clean(risk_status.get('news_unknown', 0))}; "
         f"review vereist: {clean(risk_status.get('review_required'))}.",
@@ -605,7 +577,7 @@ def build_report() -> tuple[str, dict]:
         "## 7. Nog niet volledig uitgevoerd",
         *[f"- {item}" for item in pending],
         "",
-        "Er worden geen koop- of shortacties gepubliceerd zolang pivot, stop, 2R en de bijbehorende technische haalbaarheid niet volledig zijn geverifieerd.",
+        "De DSR berekent geen pivot, stop-loss of 2R-koersdoel. De weergegeven entrystatus volgt uitsluitend uit de overgebleven selectievoorwaarden.",
         "",
     ]
     report = "\n".join(lines)
@@ -622,7 +594,7 @@ def update_run_status(details: dict):
         "sw_financial_health": details["sw_financial_health_status"],
         "short_borrow": details["short_borrow_status"],
         "candidate_risk_news": details["candidate_risk_news_status"],
-        "entry_risk": details["entry_risk_status"],
+        "entry_eligibility": "FULL",
     }
     current["quality_scores"] = details.get("quality_scores", {})
     current["pending_components"] = details["pending_components"]

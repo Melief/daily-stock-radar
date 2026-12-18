@@ -54,10 +54,8 @@
   "candidate_risk_news_status": "FULL",
   "candidate_risk_unknown": 0,
   "candidate_news_unknown": 0,
-  "history_pivot_unknown": 0,
-  "entry_risk_status": "FULL",
   "long_technical_candidates": 26,
-  "long_approved_candidates": 1,
+  "long_approved_candidates": 2,
   "short_technical_candidates": 0,
   "short_borrow_available": 0,
   "short_borrow_unknown": 0,
@@ -69,6 +67,6 @@
   ],
   "non_blocking_components": [
     "Simply Wall St: status=PARTIAL, PASS=4, excluded=2, UNKNOWN=18.",
-    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=4; deze optionele gegevens worden niet als PASS behandeld en blokkeren de historische/pivotcontrole niet."
+    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=5; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

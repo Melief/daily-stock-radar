@@ -20,12 +20,6 @@
       "sma_alignment": "BEARISH",
       "momentum_5d_pct": 2.13,
       "momentum_21d_pct": -1.96,
-      "support": 6970.1099,
-      "support_date": "2026-11-25",
-      "resistance": 7287.5098,
-      "resistance_date": "2026-12-09",
-      "support_resistance_method": "confirmed 5-session swing pivots; 126-session lookback",
-      "support_resistance": "Steun 6970.11 (2026-11-25) | Weerstand 7287.51 (2026-12-09)",
       "status": "OK"
     },
     "QQQ": {
@@ -45,12 +39,6 @@
       "sma_alignment": "BEARISH",
       "momentum_5d_pct": 5.5,
       "momentum_21d_pct": 1.59,
-      "support": 661.14,
-      "support_date": "2026-07-29",
-      "resistance": 675.47,
-      "resistance_date": "2026-12-03",
-      "support_resistance_method": "confirmed 5-session swing pivots; 126-session lookback",
-      "support_resistance": "Steun 661.14 (2026-07-29) | Weerstand 675.47 (2026-12-03)",
       "status": "OK"
     }
   },
@@ -58,7 +46,6 @@
   "market_regime": "NEUTRAAL",
   "errors": {},
   "limitations": [
-    "Steun en weerstand zijn afgeleid van bevestigde vijf-sessie swing-pivots; het zijn referentieniveaus, geen automatische entrysignalen.",
     "Marktregime is bepaald op basis van SPX en QQQ ten opzichte van SMA20 en SMA50."
   ]
 }

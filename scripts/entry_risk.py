@@ -35,17 +35,17 @@ def known_bool(value):
     return str(value).strip().lower() in {"true", "false", "1", "0"}
 
 
-def evaluate_long_entry_eligibility(close, ema8, up_day, open_equals_low):
-    """Require ordinary Close > Open and Open = Low before the existing EMA8 gate."""
-    close, ema8 = number(close), number(ema8)
+def evaluate_long_entry_eligibility(close, ema8, ema21, up_day, open_equals_low):
+    """Require ordinary Close > Open, Open = Low, and price above EMA8 and EMA21."""
+    close, ema8, ema21 = number(close), number(ema8), number(ema21)
     distance = ""
     if close is not None and ema8 is not None and ema8 > 0:
         distance = round((close / ema8 - 1) * 100, 2)
-    if distance == "" or not known_bool(up_day) or not known_bool(open_equals_low):
+    if distance == "" or ema21 is None or not known_bool(up_day) or not known_bool(open_equals_low):
         status = "ONBEKEND"
     elif not as_bool(up_day) or not as_bool(open_equals_low):
         status = "WATCHLIST_LONG_CONDITIONS"
-    elif close >= ema8 and distance < 5:
+    elif close > ema8 and close > ema21:
         status = "ENTRYWAARDIG"
     else:
         status = "WATCHLIST_EMA8"
@@ -91,14 +91,14 @@ def build_rows() -> list[dict]:
         action = ""
         if side == "LONG":
             result = evaluate_long_entry_eligibility(
-                tech.get("close_completed"), tech.get("ema8"),
+                tech.get("close_completed"), tech.get("ema8"), tech.get("ema21"),
                 news_row.get("long_up_day"), news_row.get("long_open_equals_low"),
             )
             eligibility = result["entry_eligibility"]
             ema_distance = result["ema8_distance_pct"]
             action = (
                 "WATCHLIST: Long-voorwaarden ontbreken" if eligibility == "WATCHLIST_LONG_CONDITIONS" else
-                "WATCHLIST: EMA8-afstand buiten instapzone" if eligibility == "WATCHLIST_EMA8" else
+                "WATCHLIST: koers niet boven EMA8 en EMA21" if eligibility == "WATCHLIST_EMA8" else
                 "WATCHLIST: Long/EMA8-gegevens onbekend" if eligibility == "ONBEKEND" else
                 "ENTRYWAARDIG"
             )
@@ -149,7 +149,7 @@ def main() -> int:
         "candidate_count": len(rows),
         "long_entry_unknown": unknown,
         "long_entry_eligible": sum(row["entry_eligibility"] == "ENTRYWAARDIG" for row in rows),
-        "note": "Entry eligibility requires ordinary Close > Open and Open = Low conditions plus the existing EMA8 proximity rule. HA direction is not an entry condition. No pivot, stop-loss, risk or 2R calculations are performed.",
+        "note": "Entry eligibility requires ordinary Close > Open and Open = Low conditions plus the requirement that price is strictly above EMA8 and EMA21. EMA8 distance is displayed but does not block entry. HA direction is not an entry condition. No pivot, stop-loss, risk or 2R calculations are performed.",
     }
     write_status(payload)
     print(f"Entry eligibility: {payload['long_entry_eligible']} Long entrywaardig; {unknown} onbekend.")

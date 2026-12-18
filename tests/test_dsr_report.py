@@ -340,6 +340,24 @@ class QualityScoreTests(unittest.TestCase):
         self.assertEqual(scores["core_quality"]["band"], "ZEER GOED BRUIKBAAR")
         self.assertEqual(scores["data_coverage"]["band"], "BEPERKT BRUIKBAAR")
 
+    def test_partial_technical_scores_keep_proportional_quality_coverage(self):
+        scores = report.calculate_quality_scores(
+            {"status": "FULL", "data_status": "FULL"},
+            {"status": "PARTIAL", "total_tickers": 30, "scored": 28, "unknown": 2},
+            [{"status": "CURRENT"}] * 5 + [{"status": "ON_HOLD"}],
+            {"candidate_count": 0, "unknown": 0},
+            {"long_candidates": 0, "unknown": 0},
+            [],
+            {"candidate_count": 0, "unknown": 0},
+            {"candidate_count": 0, "risk_unknown": 0, "news_unknown": 0},
+        )
+        technical = next(
+            item for item in scores["core_quality"]["components"]
+            if item["name"] == "Technische analyse"
+        )
+        self.assertEqual(technical["coverage_pct"], 93.3)
+        self.assertEqual(scores["core_quality"]["score"], 93.0)
+
     def test_core_score_is_reduced_by_source_failure_not_masked_by_coverage(self):
         scores = report.calculate_quality_scores(
             {"status": "FULL", "data_status": "FULL"},

@@ -2,10 +2,10 @@
   "status": "FULL",
   "operational_status": "OK",
   "technical_coverage_accepted": true,
-  "session_date": "2026-12-17",
+  "session_date": "2026-12-18",
   "quality_scores": {
     "core_quality": {
-      "score": 88.9,
+      "score": 89.0,
       "band": "GOED BRUIKBAAR",
       "components": [
         {
@@ -16,7 +16,7 @@
         {
           "name": "Technische analyse",
           "weight": 25,
-          "coverage_pct": 93.3
+          "coverage_pct": 93.5
         },
         {
           "name": "Bronintegriteit",
@@ -55,11 +55,11 @@
   "short_technical_candidates": 0,
   "short_borrow_available": 0,
   "short_borrow_unknown": 0,
-  "ha_long_signals": 2,
+  "ha_long_signals": 1,
   "ha_short_signals": 0,
   "pending_components": [],
   "non_blocking_components": [
-    "Technische analyse: 93.3% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
+    "Technische analyse: 93.5% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
+    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=6; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

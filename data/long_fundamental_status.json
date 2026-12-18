@@ -2,11 +2,11 @@
   "status": "FULL",
   "data_status": "CURRENT",
   "candidate_count": 26,
-  "passed": 24,
-  "failed": 2,
+  "passed": 25,
+  "failed": 1,
   "unknown": 0,
-  "checked_at": "2026-12-18T19:18:28+00:00",
-  "last_success_at": "2026-12-18T19:18:28+00:00",
+  "checked_at": "2026-12-18T22:39:57+00:00",
+  "last_success_at": "2026-12-18T22:39:57+00:00",
   "fallback_used": false,
   "errors": []
 }

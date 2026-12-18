@@ -1,44 +1,38 @@
 source,ticker,ha_row_present,ha_status
-FV Momentum Darvas,A,True,OK_INTRADAY
-FV Momentum Darvas,ANF,True,OK_INTRADAY
-FV Momentum Darvas,AVPT,True,OK_INTRADAY
-FV Momentum Darvas,CTAS,True,OK_INTRADAY
-FV Momentum Darvas,DGX,True,OK_INTRADAY
-FV Momentum Darvas,ETON,True,OK_INTRADAY
-FV Momentum Darvas,EXEL,True,OK_INTRADAY
-FV Momentum Darvas,IBN,True,OK_INTRADAY
-FV Momentum Darvas,LH,True,OK_INTRADAY
-FV Momentum Darvas,NDAQ,True,OK_INTRADAY
-FV Momentum Darvas,PLTR,True,OK_INTRADAY
-FV Momentum Darvas,PTGX,True,OK_INTRADAY
-FV Momentum Darvas,SHOP,True,OK_INTRADAY
-FV Momentum Darvas,SLDE,True,OK_INTRADAY
-FV Momentum Darvas,TMO,True,OK_INTRADAY
+FV Momentum Darvas,FOX,True,OK
+FV Momentum Darvas,FTNT,True,OK
+FV Momentum Darvas,ICE,True,OK
+FV Momentum Darvas,PLTR,True,OK
+FV Momentum Darvas,QLYS,True,OK
+FV Momentum Darvas,SHOP,True,OK
+FV Momentum Darvas,TMO,True,OK
 Simpel Monsters,281820,True,ONBEKEND: geen dagkoersen ontvangen
-Simpel Monsters,CDNA,True,OK_INTRADAY
-Simpel Monsters,FIGS,True,OK_INTRADAY
+Simpel Monsters,CDNA,True,OK
+Simpel Monsters,FIGS,True,OK
 Follow Thrue,008930,True,ONBEKEND: geen dagkoersen ontvangen
-Follow Thrue,ANF,True,OK_INTRADAY
-Follow Thrue,AVPT,True,OK_INTRADAY
-Follow Thrue,FIGS,True,OK_INTRADAY
-Follow Thrue,MGNI,True,OK_INTRADAY
-Follow Thrue,P,True,OK_INTRADAY
-Follow Thrue,SHOP,True,OK_INTRADAY
-Blue Sky,A,True,OK_INTRADAY
-Blue Sky,ANF,True,OK_INTRADAY
-Blue Sky,ARGX,True,OK_INTRADAY
-Blue Sky,ATEN,True,OK_INTRADAY
-Blue Sky,AVPT,True,OK_INTRADAY
-Blue Sky,CSCO,True,OK_INTRADAY
-Blue Sky,DGX,True,OK_INTRADAY
-Blue Sky,ETON,True,OK_INTRADAY
-Blue Sky,EXEL,True,OK_INTRADAY
-Blue Sky,FFIV,True,OK_INTRADAY
-Blue Sky,FTNT,True,OK_INTRADAY
-Blue Sky,ITT,True,OK_INTRADAY
-Blue Sky,KNSA,True,OK_INTRADAY
-Blue Sky,LH,True,OK_INTRADAY
-Blue Sky,PTGX,True,OK_INTRADAY
-Blue Sky,SLDE,True,OK_INTRADAY
-Blue Sky,SN,True,OK_INTRADAY
-Blue Sky,SXT,True,OK_INTRADAY
+Follow Thrue,ANF,True,OK
+Follow Thrue,AVPT,True,OK
+Follow Thrue,FIGS,True,OK
+Follow Thrue,MGNI,True,OK
+Follow Thrue,P,True,OK
+Follow Thrue,SHOP,True,OK
+Blue Sky,A,True,OK
+Blue Sky,ANF,True,OK
+Blue Sky,ARGX,True,OK
+Blue Sky,AVPT,True,OK
+Blue Sky,CBOE,True,OK
+Blue Sky,DGX,True,OK
+Blue Sky,EXEL,True,OK
+Blue Sky,EXPD,True,OK
+Blue Sky,FFIV,True,OK
+Blue Sky,FTNT,True,OK
+Blue Sky,ITT,True,OK
+Blue Sky,KNSA,True,OK
+Blue Sky,LH,True,OK
+Blue Sky,NUE,True,OK
+Blue Sky,PBA,True,OK
+Blue Sky,PTGX,True,OK
+Blue Sky,QLYS,True,OK
+Blue Sky,SLDE,True,OK
+Blue Sky,SN,True,OK
+Blue Sky,TPC,True,OK

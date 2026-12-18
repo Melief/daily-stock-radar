@@ -4,8 +4,8 @@
   "source_status": "FULL",
   "analysis_status": "PARTIAL",
   "pending_components": [],
-  "generated_at": "2026-12-18T19:18:11+00:00",
-  "unique_tickers": 30,
+  "generated_at": "2026-12-18T22:39:39+00:00",
+  "unique_tickers": 31,
   "unknown_market_data_tickers": 2,
   "source_count": 4,
   "source_errors": {},
@@ -23,7 +23,7 @@
   },
   "quality_scores": {
     "core_quality": {
-      "score": 88.9,
+      "score": 89.0,
       "band": "GOED BRUIKBAAR",
       "components": [
         {
@@ -34,7 +34,7 @@
         {
           "name": "Technische analyse",
           "weight": 25,
-          "coverage_pct": 93.3
+          "coverage_pct": 93.5
         },
         {
           "name": "Bronintegriteit",
@@ -61,7 +61,7 @@
     }
   },
   "non_blocking_components": [
-    "Technische analyse: 93.3% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
+    "Technische analyse: 93.5% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
+    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=6; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

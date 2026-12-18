@@ -4,7 +4,7 @@
 
 ## DSR-kwaliteit
 - **Kernkwaliteit:** 88.9/100 — GOED BRUIKBAAR
-- **Datadekking:** 100.0/100 — ZEER GOED BRUIKBAAR
+- **Datadekking:** 97.9/100 — ZEER GOED BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -36,16 +36,15 @@ De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt
 Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **2**.
 | Ticker | Sector | Industry | Close | Afstand HA Low % | Pivotleeftijd (dagen) | RVOL 5/21 |
 | --- | --- | --- | --- | --- | --- | --- |
-| CTAS | Industrials | Specialty Business Services | 225.745 | 2.3 | 2 | 1.037 |
-| TMO | Healthcare | Diagnostics & Research | 711.54 | 2.8 | 2 | 1.051 |
+| CTAS | Industrials | Specialty Business Services | 225.52 | 2.2 | 2 | 1.037 |
+| TMO | Healthcare | Diagnostics & Research | 711.034 | 2.7 | 2 | 1.051 |
 Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en SMA50): **0**.
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 0; news UNKNOWN: 0; review vereist: 2.
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 1; news UNKNOWN: 1; review vereist: 1.
 Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
 - **PLTR (LONG):** [Is Palantir's Slowing Contract Growth a Warning Sign or a Misleading Metric? - NewsBreak: Local News & Alerts](https://news.google.com/rss/articles/CBMi0gFBVV95cUxPMzQxZHAyVjgxN3dHMTJKZE0wajlJLTk5RXlfUjd4d3BVYzFVTE1BMUpUbXBoZEFlQW11MWV3NXhCWmlFdTR2UHVyY2VoanBXams3czl0SThHWDltVWtpOHc3a1FnYjc2SWNpaFJWYkF6Z2VqWjlkSEpYUnFWQlJjRW51ZXpmQVozRmI5Q29nQTIwVnN4dFVYZ0s5am9RZ2ZGLUpiUlNZbkphWFFNM2p6OHhtWWZlTl9tNWJHWDVpWkZrY0NIclVRSHUzU0pveHF5dXc?oc=5) — NewsBreak: Local News & Alerts, 2026-12-18T14:36:08+00:00; signalen: contract
-- **TMO (LONG):** [Thermo Fisher Scientific Stock: Session Move, Earnings and Momentum Readings - Kalkine India](https://news.google.com/rss/articles/CBMi7AFBVV95cUxQZkp6Nm1PWVFKbXNyUm5XNkRXLUMzVDJjdE1SQkxMbDM5Vzl5REs3SGZJbkpiTmhhcmxhQ3k0MmJtYWh6eXZFQXFoZVB0Mkp4enI2R1hWY3BacUw1ckRob2JwbmpBUE5LWnRySFdTaGtGc2dQNWludXZaU2pKZ3JTaVIzUFc2ZnJiZnVXc1llVXBaRVE5cmJCX2tyRWZlbTBFMFp3RVNjZ0cwODkxZDF0RjdZdno0ZGFqLUFWbWJTR2o4YnpmeExFRHl3U2NnZm5yRm00Sl9rbGVGZWwwMnhjdEVvWW9IMnlnY3ViLQ?oc=5) — Kalkine India, 2026-12-17T06:32:00+00:00; signalen: earnings
 
 ## 7. Nog niet volledig uitgevoerd
 

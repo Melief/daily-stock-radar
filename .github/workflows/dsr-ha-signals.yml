@@ -109,8 +109,6 @@ jobs:
         if: always() && steps.schedule.outputs.run == 'true' && steps.technical_score.outcome == 'success'
         continue-on-error: true
         run: python scripts/long_fundamental_screen.py
-        if: always() && steps.schedule.outputs.run == 'true' && steps.long_fundamentals.outcome != 'skipped'
-        continue-on-error: true
       - name: Check IBKR short-borrow inventory for qualified Short candidates
         id: short_borrow
         if: always() && steps.schedule.outputs.run == 'true' && steps.technical_score.outcome == 'success'

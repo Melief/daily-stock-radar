@@ -174,10 +174,9 @@ class DsrReportTests(unittest.TestCase):
                 "long_sw_status.json": {"status": "FULL", "unknown": 0},
                 "short_borrow_status.json": {"status": "FULL", "unknown": 0},
                 "candidate_risk_news_status.json": {
-                    "status": "FULL", "unknown": 0, "history_pivot_unknown": 0,
+                    "status": "FULL", "unknown": 0,
                     "risk_unknown": 4, "news_unknown": 3, "review_required": 2,
                 },
-                "entry_risk_status.json": {"status": "FULL", "unknown": 0},
                 "dsr_run_status.json": {},
             }
             import json

@@ -4,7 +4,7 @@
 
 ## DSR-kwaliteit
 - **Kernkwaliteit:** 88.9/100 — GOED BRUIKBAAR
-- **Datadekking:** 100.0/100 — ZEER GOED BRUIKBAAR
+- **Datadekking:** 95.9/100 — ZEER GOED BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -16,10 +16,10 @@
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
 | Sector Top Tickers | ON_HOLD | 0 | ONBEKEND | ONBEKEND | ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd. |
-| FV Momentum Darvas | CURRENT | 15 | 2026-12-17T23:56:33+00:00 | 11.5 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 3 | 2026-12-17T23:56:52+00:00 | 11.5 | 3 gevalideerde TradingView-tickers opgehaald. |
-| Follow Thrue | CURRENT | 7 | 2026-12-17T23:57:11+00:00 | 11.5 | 7 gevalideerde TradingView-tickers opgehaald. |
-| Blue Sky | CURRENT | 18 | 2026-12-17T23:56:33+00:00 | 11.5 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 15 | 2026-12-17T23:56:33+00:00 | 12.1 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 3 | 2026-12-17T23:56:52+00:00 | 12.1 | 3 gevalideerde TradingView-tickers opgehaald. |
+| Follow Thrue | CURRENT | 7 | 2026-12-17T23:57:11+00:00 | 12.1 | 7 gevalideerde TradingView-tickers opgehaald. |
+| Blue Sky | CURRENT | 18 | 2026-12-17T23:56:33+00:00 | 12.1 | Blue Sky fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **26**. Fundamenteel PASS: **24**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **2**.
@@ -42,10 +42,9 @@ Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en S
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 0; news UNKNOWN: 0; review vereist: 2.
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 2; news UNKNOWN: 2; review vereist: 1.
 Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
 - **FTNT (LONG):** [Fortinet Stock: Session Move, Earnings and Momentum Readings - Kalkine India](https://news.google.com/rss/articles/CBMi0gFBVV95cUxQQUhMc2ZaUkt1a2s0UkpORW1uNVEyNHoxcmM0azdKdllobXEtSnZucHp2NnVWT2RPd1RqU1kyV0E2aWZ4YTRrX1phVmZ6QTZkMFBYTG5maEh5V1RTTUtlSl9tQk9jX1ZIVlQ4MG4xdFRRLU15dWdOVlcxdmU1ODJCUnpWTWRmVllFZlJ6YzczYmxpRjB3Nl9BNnVKczBLNVU1WTNTaS1lZGdEOW1iXzRuaW1mREJ1U2h5dlZsSTVlUGc2ajl1TjI3VGZUeUlINXlWUlE?oc=5) — Kalkine India, 2026-12-17T11:48:00+00:00; signalen: earnings
-- **TMO (LONG):** [Thermo Fisher Scientific Stock: Session Move, Earnings and Momentum Readings - Kalkine India](https://news.google.com/rss/articles/CBMi7AFBVV95cUxQZkp6Nm1PWVFKbXNyUm5XNkRXLUMzVDJjdE1SQkxMbDM5Vzl5REs3SGZJbkpiTmhhcmxhQ3k0MmJtYWh6eXZFQXFoZVB0Mkp4enI2R1hWY3BacUw1ckRob2JwbmpBUE5LWnRySFdTaGtGc2dQNWludXZaU2pKZ3JTaVIzUFc2ZnJiZnVXc1llVXBaRVE5cmJCX2tyRWZlbTBFMFp3RVNjZ0cwODkxZDF0RjdZdno0ZGFqLUFWbWJTR2o4YnpmeExFRHl3U2NnZm5yRm00Sl9rbGVGZWwwMnhjdEVvWW9IMnlnY3ViLQ?oc=5) — Kalkine India, 2026-12-17T06:32:00+00:00; signalen: earnings
 
 ## 7. Nog niet volledig uitgevoerd
 - Technische Long/Short-scores zijn niet volledig berekend.

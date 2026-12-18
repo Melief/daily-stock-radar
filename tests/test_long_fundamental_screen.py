@@ -1,12 +1,45 @@
 """Tests for the DSR Long fundamental checks."""
 import tempfile
 import unittest
+import pandas as pd
 from pathlib import Path
 
 from scripts import long_fundamental_screen as lf
 
 
 class LongFundamentalTests(unittest.TestCase):
+
+    def test_annual_eps_growth_uses_latest_two_reported_years(self):
+        class FakeTicker:
+            income_stmt = pd.DataFrame(
+                [[2.42, 2.26, 1.90]],
+                index=["Diluted EPS"],
+                columns=pd.to_datetime(["2025-12-31", "2024-12-31", "2023-12-31"]),
+            )
+        result = lf.annual_eps_metrics(FakeTicker())
+        self.assertEqual(result["diluted_eps_latest"], 2.42)
+        self.assertEqual(result["diluted_eps_previous"], 2.26)
+        self.assertAlmostEqual(result["eps_growth_pct"], 7.079646, places=4)
+        self.assertEqual(result["eps_growth_status"], "CURRENT")
+
+    def test_annual_eps_missing_data_remains_unknown(self):
+        class FakeTicker:
+            income_stmt = pd.DataFrame()
+        result = lf.annual_eps_metrics(FakeTicker())
+        self.assertIsNone(result["eps_growth_pct"])
+        self.assertEqual(result["eps_growth_status"], "UNKNOWN")
+
+    def test_nonpositive_prior_eps_does_not_create_growth_percentage(self):
+        class FakeTicker:
+            income_stmt = pd.DataFrame(
+                [[1.0, -0.5]],
+                index=["Diluted EPS"],
+                columns=pd.to_datetime(["2025-12-31", "2024-12-31"]),
+            )
+        result = lf.annual_eps_metrics(FakeTicker())
+        self.assertIsNone(result["eps_growth_pct"])
+        self.assertEqual(result["eps_growth_status"], "UNKNOWN")
+
     def passing_info(self):
         return {
             "marketCap": 3_000_000_000,

@@ -10,7 +10,10 @@ from pathlib import Path
 import pandas as pd
 import yfinance as yf
 
-from yahoo_symbols import download_with_fallback
+try:
+    from scripts.yahoo_symbols import download_with_fallback
+except ModuleNotFoundError:
+    from yahoo_symbols import download_with_fallback
 
 ROOT = Path(__file__).resolve().parents[1]
 HA_INPUT = ROOT / "data" / "ha_signals.csv"

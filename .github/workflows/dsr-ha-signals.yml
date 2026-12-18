@@ -124,8 +124,8 @@ jobs:
         if: always() && steps.schedule.outputs.run == 'true' && steps.long_fundamentals.outcome != 'skipped' && steps.short_borrow.outcome != 'skipped'
         continue-on-error: true
         run: python scripts/candidate_risk_news.py
-      - name: Calculate HA stop, risk percentage and 2R watchlist levels
-        id: entry_risk
+      - name: Calculate Long entry eligibility
+        id: entry_eligibility
         if: always() && steps.schedule.outputs.run == 'true' && steps.technical_score.outcome == 'success'
         continue-on-error: true
         run: python scripts/entry_risk.py
@@ -220,7 +220,7 @@ jobs:
           CALCULATE_OUTCOME: ${{ steps.calculate.outcome }}
           MARKET_CONTEXT_OUTCOME: ${{ steps.market_context.outcome }}
           TECHNICAL_SCORE_OUTCOME: ${{ steps.technical_score.outcome }}
-          ENTRY_RISK_OUTCOME: ${{ steps.entry_risk.outcome }}
+          ENTRY_ELIGIBILITY_OUTCOME: ${{ steps.entry_eligibility.outcome }}
           REPORT_OUTCOME: ${{ steps.dsr_report.outcome }}
           COMMIT_OUTCOME: ${{ steps.commit_outputs.outcome }}
           ARTIFACT_OUTCOME: ${{ steps.upload_artifact.outcome }}
@@ -246,7 +246,7 @@ jobs:
             "HA calculation:$CALCULATE_OUTCOME" \
             "Market context:$MARKET_CONTEXT_OUTCOME" \
             "Technical scores:$TECHNICAL_SCORE_OUTCOME" \
-            "Entry risk:$ENTRY_RISK_OUTCOME" \
+            "Entry eligibility:$ENTRY_ELIGIBILITY_OUTCOME" \
             "DSR report:$REPORT_OUTCOME" \
             "Commit outputs:$COMMIT_OUTCOME" \
             "Upload DSR artifact:$ARTIFACT_OUTCOME"; do

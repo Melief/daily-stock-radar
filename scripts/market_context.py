@@ -110,22 +110,6 @@ def analyse_symbol(frame: pd.DataFrame, symbol: str, expected_session: date) -> 
             raise ValueError(f"onvoldoende historie voor momentum over {sessions} sessies")
         return (last_close / float(close.iloc[-sessions - 1]) - 1.0) * 100.0
 
-    # Confirmed five-session swing pivots: two completed bars on either side.
-    recent = data.tail(126)
-    highs = recent["High"].tolist()
-    lows = recent["Low"].tolist()
-    swing_highs = []
-    swing_lows = []
-    for i in range(2, len(recent) - 2):
-        if highs[i] > max(highs[i - 2:i]) and highs[i] >= max(highs[i + 1:i + 3]):
-            swing_highs.append((float(highs[i]), recent.index[i].date().isoformat()))
-        if lows[i] < min(lows[i - 2:i]) and lows[i] <= min(lows[i + 1:i + 3]):
-            swing_lows.append((float(lows[i]), recent.index[i].date().isoformat()))
-    support_levels = [level for level in swing_lows if level[0] < last_close]
-    resistance_levels = [level for level in swing_highs if level[0] > last_close]
-    support = max(support_levels, key=lambda item: item[0]) if support_levels else None
-    resistance = min(resistance_levels, key=lambda item: item[0]) if resistance_levels else None
-
     return {
         "symbol": symbol,
         "date": actual_session.isoformat(),
@@ -143,16 +127,6 @@ def analyse_symbol(frame: pd.DataFrame, symbol: str, expected_session: date) -> 
         "sma_alignment": alignment,
         "momentum_5d_pct": round(pct_change(5), 2),
         "momentum_21d_pct": round(pct_change(21), 2),
-        "support": round(support[0], 4) if support else None,
-        "support_date": support[1] if support else None,
-        "resistance": round(resistance[0], 4) if resistance else None,
-        "resistance_date": resistance[1] if resistance else None,
-        "support_resistance_method": "confirmed 5-session swing pivots; 126-session lookback",
-        "support_resistance": (
-            f"Steun {support[0]:.2f} ({support[1]})" if support else "Geen bevestigde swing-steun"
-        ) + " | " + (
-            f"Weerstand {resistance[0]:.2f} ({resistance[1]})" if resistance else "Geen bevestigde swing-weerstand"
-        ),
         "status": "OK",
     }
 
@@ -228,7 +202,6 @@ def build_context(expected_session: date, results: dict[str, dict], errors: dict
         "market_regime": regime,
         "errors": errors,
         "limitations": [
-            "Steun en weerstand zijn afgeleid van bevestigde vijf-sessie swing-pivots; het zijn referentieniveaus, geen automatische entrysignalen.",
             "Marktregime is bepaald op basis van SPX en QQQ ten opzichte van SMA20 en SMA50.",
         ],
     }

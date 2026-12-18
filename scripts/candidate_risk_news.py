@@ -183,28 +183,9 @@ def calculate_history_extremes(frame: pd.DataFrame, expected_date: str) -> dict:
         raise ValueError("geen voorafgaande sessies voor high-referenties")
     ath_position = int(prior["High"].to_numpy().argmax())
     ath = float(prior["High"].iloc[ath_position])
-    recent_swings = data.tail(126)
-    highs = recent_swings["High"].tolist()
-    lows = recent_swings["Low"].tolist()
-    swing_highs = []
-    swing_lows = []
-    for i in range(2, len(recent_swings) - 2):
-        if highs[i] > max(highs[i - 2:i]) and highs[i] >= max(highs[i + 1:i + 3]):
-            swing_highs.append((float(highs[i]), recent_swings.index[i].strftime("%Y-%m-%d")))
-        if lows[i] < min(lows[i - 2:i]) and lows[i] <= min(lows[i + 1:i + 3]):
-            swing_lows.append((float(lows[i]), recent_swings.index[i].strftime("%Y-%m-%d")))
-    support_levels = [level for level in swing_lows if level[0] < close]
-    resistance_levels = [level for level in swing_highs if level[0] > close]
-    nearest_support = max(support_levels, key=lambda item: item[0]) if support_levels else None
-    nearest_resistance = min(resistance_levels, key=lambda item: item[0]) if resistance_levels else None
-
     result = {
         "history_date": actual_date,
         "history_sessions": int(len(data)),
-        "nearest_support": round(nearest_support[0], 4) if nearest_support else "",
-        "nearest_support_date": nearest_support[1] if nearest_support else "",
-        "nearest_resistance": round(nearest_resistance[0], 4) if nearest_resistance else "",
-        "nearest_resistance_date": nearest_resistance[1] if nearest_resistance else "",
         "high_52w": "",
         "high_52w_date": "",
         "low_52w": "",
@@ -233,95 +214,6 @@ def calculate_history_extremes(frame: pd.DataFrame, expected_date: str) -> dict:
     return result
 
  
-def calculate_consolidation_pivot(frame: pd.DataFrame, expected_date: str,
-                                  candidate_type: str) -> dict:
-    """Build the consolidation from regular OHLC and confirm breaks with official closes.
-
-    The latest completed session is excluded from pivot construction and evaluated
-    separately. Heikin-Ashi values are retained only as supplemental audit data.
-    """
-    side = candidate_type.upper()
-    if side not in {"LONG", "SHORT"}:
-        raise ValueError("candidate_type moet LONG of SHORT zijn")
-    data = _normalise_price_history(frame)
-    data = data.loc[data.index.strftime("%Y-%m-%d") <= expected_date]
-    if data.empty or data.index[-1].strftime("%Y-%m-%d") != expected_date:
-        raise ValueError("consolidatiepivot gebruikt geen actuele voltooide koerssessie")
-
-    ha_close = (data["Open"] + data["High"] + data["Low"] + data["Close"]) / 4.0
-    ha_open_values = [float((data["Open"].iloc[0] + data["Close"].iloc[0]) / 2.0)]
-    for i in range(1, len(data)):
-        ha_open_values.append((ha_open_values[i - 1] + float(ha_close.iloc[i - 1])) / 2.0)
-    ha_open = pd.Series(ha_open_values, index=data.index)
-
-    prior = data.iloc[:-1].tail(21)
-    unknown = {
-        "consolidation_pivot": "", "consolidation_pivot_date": "",
-        "consolidation_sessions": "", "consolidation_pivot_status": "ONBEKEND",
-        "prior_breakout_date": "", "prior_breakout_close": "",
-        "prior_breakout_ha_close": "", "prior_breakout_volume": "",
-        "current_close": round(float(data["Close"].iloc[-1]), 4),
-        "current_ha_close": round(float(ha_close.iloc[-1]), 4),
-    }
-    if len(prior) < 5:
-        return unknown
-
-    highs, lows = prior["High"].tolist(), prior["Low"].tolist()
-    eligible = []
-    for i in range(2, len(prior) - 2):
-        is_origin = (
-            lows[i] < min(lows[i - 2:i]) and lows[i] <= min(lows[i + 1:i + 3])
-            if side == "LONG" else
-            highs[i] > max(highs[i - 2:i]) and highs[i] >= max(highs[i + 1:i + 3])
-        )
-        sessions = len(prior) - i
-        if is_origin and 5 <= sessions <= 21:
-            eligible.append(i)
-    if not eligible:
-        return {**unknown, "consolidation_pivot_status": "GEEN_GELDIGE_PIVOT"}
-
-    index = max(eligible)
-    breakout = None
-    for j in range(index + 5, len(prior)):
-        base = prior.iloc[index:j]
-        pivot = float(base["High"].max() if side == "LONG" else base["Low"].min())
-        official_close = float(prior["Close"].iloc[j])
-        broken = official_close > pivot if side == "LONG" else official_close < pivot
-        if broken:
-            breakout = (j, pivot)
-            break
-
-    if breakout is not None:
-        j, level = breakout
-        segment = prior.iloc[index:j]
-        sessions = j - index
-        breakout_date = prior.index[j].strftime("%Y-%m-%d")
-        breakout_close = float(prior["Close"].iloc[j])
-        breakout_ha_close = float(ha_close.loc[prior.index[j]])
-        breakout_volume = (
-            float(prior["Volume"].iloc[j])
-            if "Volume" in prior.columns and pd.notna(prior["Volume"].iloc[j]) else ""
-        )
-    else:
-        segment = prior.iloc[index:]
-        level = float(segment["High"].max() if side == "LONG" else segment["Low"].min())
-        sessions = len(prior) - index
-        breakout_date = breakout_close = breakout_ha_close = breakout_volume = ""
-
-    level_series = segment["High"] if side == "LONG" else segment["Low"]
-    level_date = level_series.idxmax() if side == "LONG" else level_series.idxmin()
-    return {
-        "consolidation_pivot": round(level, 4),
-        "consolidation_pivot_date": level_date.strftime("%Y-%m-%d"),
-        "consolidation_sessions": int(sessions),
-        "consolidation_pivot_status": "OK",
-        "prior_breakout_date": breakout_date,
-        "prior_breakout_close": round(breakout_close, 4) if breakout_close != "" else "",
-        "prior_breakout_ha_close": round(breakout_ha_close, 4) if breakout_ha_close != "" else "",
-        "prior_breakout_volume": int(breakout_volume) if breakout_volume != "" else "",
-        "current_close": round(float(data["Close"].iloc[-1]), 4),
-        "current_ha_close": round(float(ha_close.iloc[-1]), 4),
-    }
 
 def _earnings_date(info: dict, today: datetime | None = None) -> str:
     today = (today or datetime.now(timezone.utc)).date()
@@ -399,9 +291,6 @@ def _fetch_candidate(candidate: dict) -> dict:
             progress=False, threads=False, timeout=25,
         )
         history_extremes = calculate_history_extremes(frame, candidate["score_date"])
-        history_extremes.update(calculate_consolidation_pivot(
-            frame, candidate["score_date"], candidate["candidate_type"]
-        ))
         if candidate["candidate_type"] == "SHORT":
             price = calculate_price_risk(frame, candidate["score_date"])
     except Exception as exc:
@@ -458,7 +347,6 @@ def _fetch_candidate(candidate: dict) -> dict:
         "_short_metrics_ok": short_metrics_ok,
         "_earnings_date_known": earnings_date_known,
         "_history_ok": history_extremes.get("history_extremes_status") == "FULL",
-        "_pivot_ok": history_extremes.get("consolidation_pivot_status") in {"OK", "GEEN_GELDIGE_PIVOT"},
     }
 
 
@@ -506,21 +394,18 @@ def load_candidates() -> list[dict]:
 
 
 def summarise_results(results: list[dict], candidate_count: int) -> dict:
-    """Separate mandatory history/pivot coverage from optional risk/news enrichment."""
-    history_pivot_unknown = sum(
-        not row.get("_history_ok", False) or not row.get("_pivot_ok", False)
-        for row in results
-    )
+    """Separate mandatory historical price coverage from optional risk/news enrichment."""
+    history_unknown = sum(not row.get("_history_ok", False) for row in results)
     risk_unknown = sum(row.get("risk_status") == "UNKNOWN" for row in results)
     news_unknown = sum(row.get("news_status") == "UNKNOWN" for row in results)
     review = sum(row.get("risk_status") == "REVIEW" for row in results)
     return {
-        "status": "FULL" if history_pivot_unknown == 0 and len(results) == candidate_count else "PARTIAL",
-        "status_scope": "HISTORICAL_PRICE_AND_PIVOT",
+        "status": "FULL" if history_unknown == 0 and len(results) == candidate_count else "PARTIAL",
+        "status_scope": "HISTORICAL_PRICE",
         "candidate_count": candidate_count,
-        "checked": len(results) - history_pivot_unknown,
-        "unknown": history_pivot_unknown,
-        "history_pivot_unknown": history_pivot_unknown,
+        "checked": len(results) - history_unknown,
+        "unknown": history_unknown,
+        "history_unknown": history_unknown,
         "risk_unknown": risk_unknown,
         "news_unknown": news_unknown,
         "review_required": review,
@@ -530,7 +415,6 @@ def summarise_results(results: list[dict], candidate_count: int) -> dict:
         "limitations": [
             "NO_RESULTS betekent geen geïndexeerde Google News RSS-resultaten binnen 7 dagen; het bewijst niet dat er geen nieuws of gebeurtenisrisico bestaat.",
             "Short interest, days-to-cover, ATR en gaps zijn bronafhankelijke ruwe gegevens; er worden geen niet-afgesproken risicodrempels toegepast.",
-            "Geen geldige consolidatiepivot is een expliciete negatieve uitkomst (GEEN_GELDIGE_PIVOT); alleen ontbrekende of onvoldoende historische koersdata maakt de historische/pivotcontrole PARTIAL.",
             "Nieuws-, short-interest- en earningsgegevens blijven afzonderlijke verrijkingen; UNKNOWN wordt expliciet gerapporteerd en nooit als PASS behandeld.",
         ],
     }
@@ -573,7 +457,7 @@ def main() -> int:
 
     payload = summarise_results(results, len(candidates))
     write_status(payload)
-    print(f"News/risk: {payload['checked']} historie/pivot gecontroleerd, {payload['risk_unknown']} risk UNKNOWN, {payload['news_unknown']} news UNKNOWN, {payload['review_required']} REVIEW.")
+    print(f"News/risk: {payload['checked']} historische koerscontroles uitgevoerd, {payload['risk_unknown']} risk UNKNOWN, {payload['news_unknown']} news UNKNOWN, {payload['review_required']} REVIEW.")
     return 0 if payload["status"] == "FULL" else 1
 
 

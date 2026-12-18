@@ -15,10 +15,10 @@
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 15 | 2026-12-17T23:56:33+00:00 | 13.7 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 3 | 2026-12-17T23:56:52+00:00 | 13.7 | 3 gevalideerde TradingView-tickers opgehaald. |
-| Follow Thrue | CURRENT | 7 | 2026-12-17T23:57:11+00:00 | 13.7 | 7 gevalideerde TradingView-tickers opgehaald. |
-| Blue Sky | CURRENT | 18 | 2026-12-17T23:56:33+00:00 | 13.7 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 15 | 2026-12-17T23:56:33+00:00 | 15.6 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 3 | 2026-12-17T23:56:52+00:00 | 15.6 | 3 gevalideerde TradingView-tickers opgehaald. |
+| Follow Thrue | CURRENT | 7 | 2026-12-17T23:57:11+00:00 | 15.6 | 7 gevalideerde TradingView-tickers opgehaald. |
+| Blue Sky | CURRENT | 18 | 2026-12-17T23:56:33+00:00 | 15.6 | Blue Sky fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **26**. Fundamenteel PASS: **24**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **2**.
@@ -33,17 +33,18 @@ _Geen kandidaten._
 
 ## 5. HA-signalen
 De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.
-Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **1**.
+Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **2**.
 | Ticker | Sector | Industry | Close | Afstand HA Low % | Pivotleeftijd (dagen) | RVOL 5/21 |
 | --- | --- | --- | --- | --- | --- | --- |
-| TMO | Healthcare | Diagnostics & Research | 712.05 | 5.3 | 1 | 1.051 |
+| CTAS | Industrials | Specialty Business Services | 226.01 | 2.5 | 2 | 1.037 |
+| TMO | Healthcare | Diagnostics & Research | 714.775 | 3.3 | 2 | 1.051 |
 Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en SMA50): **0**.
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 0; news UNKNOWN: 0; review vereist: 0.
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 0; news UNKNOWN: 0; review vereist: 1.
 Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
-_Geen nieuwsitems met de ingestelde event-zoektermen aangetroffen. Dit is geen bewijs dat er geen risico bestaat._
+- **TMO (LONG):** [Thermo Fisher Scientific Stock: Session Move, Earnings and Momentum Readings - Kalkine India](https://news.google.com/rss/articles/CBMi7AFBVV95cUxQZkp6Nm1PWVFKbXNyUm5XNkRXLUMzVDJjdE1SQkxMbDM5Vzl5REs3SGZJbkpiTmhhcmxhQ3k0MmJtYWh6eXZFQXFoZVB0Mkp4enI2R1hWY3BacUw1ckRob2JwbmpBUE5LWnRySFdTaGtGc2dQNWludXZaU2pKZ3JTaVIzUFc2ZnJiZnVXc1llVXBaRVE5cmJCX2tyRWZlbTBFMFp3RVNjZ0cwODkxZDF0RjdZdno0ZGFqLUFWbWJTR2o4YnpmeExFRHl3U2NnZm5yRm00Sl9rbGVGZWwwMnhjdEVvWW9IMnlnY3ViLQ?oc=5) — Kalkine India, 2026-12-17T06:32:00+00:00; signalen: earnings
 
 ## 7. Nog niet volledig uitgevoerd
 - Technische Long/Short-scores zijn niet volledig berekend.

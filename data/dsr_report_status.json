@@ -53,10 +53,12 @@
   "short_technical_candidates": 0,
   "short_borrow_available": 0,
   "short_borrow_unknown": 0,
-  "ha_long_signals": 1,
+  "ha_long_signals": 2,
   "ha_short_signals": 0,
   "pending_components": [
     "Technische Long/Short-scores zijn niet volledig berekend."
   ],
-  "non_blocking_components": []
+  "non_blocking_components": [
+    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=1; deze optionele gegevens worden niet als PASS behandeld."
+  ]
 }

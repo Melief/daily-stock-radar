@@ -6,7 +6,7 @@
   "pending_components": [
     "Technische Long/Short-scores zijn niet volledig berekend."
   ],
-  "generated_at": "2026-12-18T13:39:47+00:00",
+  "generated_at": "2026-12-18T15:32:41+00:00",
   "unique_tickers": 30,
   "unknown_market_data_tickers": 2,
   "source_count": 4,
@@ -62,5 +62,7 @@
       ]
     }
   },
-  "non_blocking_components": []
+  "non_blocking_components": [
+    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=1; deze optionele gegevens worden niet als PASS behandeld."
+  ]
 }

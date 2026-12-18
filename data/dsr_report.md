@@ -16,10 +16,10 @@
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
 | Sector Top Tickers | ON_HOLD | 0 | ONBEKEND | ONBEKEND | ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd. |
-| FV Momentum Darvas | CURRENT | 15 | 2026-12-17T23:56:33+00:00 | 8.3 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 3 | 2026-12-17T23:56:52+00:00 | 8.2 | 3 gevalideerde TradingView-tickers opgehaald. |
-| Follow Thrue | CURRENT | 7 | 2026-12-17T23:57:11+00:00 | 8.2 | 7 gevalideerde TradingView-tickers opgehaald. |
-| Blue Sky | CURRENT | 18 | 2026-12-17T23:56:33+00:00 | 8.3 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 15 | 2026-12-17T23:56:33+00:00 | 8.5 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 3 | 2026-12-17T23:56:52+00:00 | 8.5 | 3 gevalideerde TradingView-tickers opgehaald. |
+| Follow Thrue | CURRENT | 7 | 2026-12-17T23:57:11+00:00 | 8.5 | 7 gevalideerde TradingView-tickers opgehaald. |
+| Blue Sky | CURRENT | 18 | 2026-12-17T23:56:33+00:00 | 8.5 | Blue Sky fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **26**. Fundamenteel PASS: **24**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. SW PASS: **4**; SW uitgesloten: **2**; onbekend: **18**. Goedgekeurd voor verdere Long-beoordeling: **2**. SW is aanvullende informatie en heeft geen invloed op Long-toelating.

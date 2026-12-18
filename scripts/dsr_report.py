@@ -102,6 +102,7 @@ def calculate_quality_scores(
     technical_total = as_float(tech_status.get("total_tickers"))
     technical_scored = as_float(tech_status.get("scored"))
     technical_unknown = as_float(tech_status.get("unknown"))
+    technical_coverage = _coverage_ratio(technical_total, technical_unknown)
     technical_ok = (
         tech_status.get("status") == "FULL"
         and technical_total is not None and technical_total > 0
@@ -115,7 +116,8 @@ def calculate_quality_scores(
 
     core_components = [
         {"name": "Marktcontext", "weight": 20, "coverage_pct": 100.0 if market_ok else 0.0},
-        {"name": "Technische analyse", "weight": 25, "coverage_pct": 100.0 if technical_ok else 0.0},
+        {"name": "Technische analyse", "weight": 25,
+         "coverage_pct": round(technical_coverage * 100.0, 1) if technical_coverage is not None else 0.0},
         {"name": "Bronintegriteit", "weight": 15, "coverage_pct": source_ratio * 100.0},
     ]
     core_score = round(sum(

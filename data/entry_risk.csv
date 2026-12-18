@@ -8,17 +8,17 @@ CSCO,LONG,Technology,Communication Equipment,Blue Sky,4.0,UP,True,True,5.89,WATC
 DGX,LONG,Healthcare,Diagnostics & Research,Blue Sky;FV Momentum Darvas,4.0,UP,True,True,1.54,WATCHLIST_LONG_CONDITIONS,271.33,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-17
 ETON,LONG,Healthcare,Drug Manufacturers - Specialty & Generic,Blue Sky;FV Momentum Darvas,4.0,UP,True,True,6.58,WATCHLIST_LONG_CONDITIONS,70.35,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-17
 EXEL,LONG,Healthcare,Biotechnology,Blue Sky;FV Momentum Darvas,3.0,UP,False,False,0.36,WATCHLIST_LONG_CONDITIONS,68.0,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-17
-FFIV,LONG,Technology,Software - Infrastructure,Blue Sky,4.0,UP,True,True,7.48,WATCHLIST_LONG_CONDITIONS,441.85,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-17
+FFIV,LONG,Technology,Software - Infrastructure,Blue Sky,4.0,UP,True,True,7.48,WATCHLIST_LONG_CONDITIONS,441.85,,UNKNOWN,WATCHLIST: Long-voorwaarden ontbreken,2026-12-17
 FIGS,LONG,Consumer Cyclical,Apparel Manufacturing,Follow Thrue;Simpel Monsters,3.0,UP,True,True,0.82,WATCHLIST_LONG_CONDITIONS,22.16,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-17
 FTNT,LONG,Technology,Software - Infrastructure,Blue Sky,4.0,UP,True,True,4.23,WATCHLIST_LONG_CONDITIONS,179.48,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-17
 IBN,LONG,Financial Services,Banks - Regional,FV Momentum Darvas,4.0,UP,False,False,0.23,WATCHLIST_LONG_CONDITIONS,37.09,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-17
 ITT,LONG,Industrials,Specialty Industrial Machinery,Blue Sky,3.0,UP,True,True,0.79,WATCHLIST_LONG_CONDITIONS,224.51,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-17
-KNSA,LONG,Healthcare,Drug Manufacturers - Specialty & Generic,Blue Sky,4.0,DOWN,False,False,-0.13,WATCHLIST_LONG_CONDITIONS,104.3,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-17
+KNSA,LONG,Healthcare,Drug Manufacturers - Specialty & Generic,Blue Sky,4.0,DOWN,False,False,-0.13,WATCHLIST_LONG_CONDITIONS,104.3,,NO_RESULTS,WATCHLIST: Long-voorwaarden ontbreken,2026-12-17
 LH,LONG,Healthcare,Diagnostics & Research,Blue Sky;FV Momentum Darvas,4.0,UP,True,True,0.78,WATCHLIST_LONG_CONDITIONS,381.89,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-17
 MGNI,LONG,Communication Services,Advertising Agencies,Follow Thrue,5.0,UP,True,True,6.44,WATCHLIST_LONG_CONDITIONS,32.97,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-17
 NDAQ,LONG,Financial Services,Financial Data & Stock Exchanges,FV Momentum Darvas,4.0,UP,True,True,-0.12,WATCHLIST_EMA8,110.45,,CHECKED,WATCHLIST: EMA8-afstand buiten instapzone,2026-12-17
 P,LONG,Technology,Computer Hardware,Follow Thrue,4.0,UP,True,True,10.59,WATCHLIST_LONG_CONDITIONS,127.02,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-17
-PLTR,LONG,Technology,Software - Infrastructure,FV Momentum Darvas,4.0,UP,True,True,6.4,WATCHLIST_EMA8,194.8,,CHECKED,WATCHLIST: EMA8-afstand buiten instapzone,2026-12-17
+PLTR,LONG,Technology,Software - Infrastructure,FV Momentum Darvas,4.0,UP,True,True,6.4,WATCHLIST_EMA8,194.8,,REVIEW,WATCHLIST: EMA8-afstand buiten instapzone,2026-12-17
 PTGX,LONG,Healthcare,Biotechnology,Blue Sky;FV Momentum Darvas,5.0,UP,True,True,5.23,WATCHLIST_LONG_CONDITIONS,152.92,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-17
 SHOP,LONG,Technology,Software - Application,FV Momentum Darvas;Follow Thrue,5.0,UP,False,False,3.76,WATCHLIST_LONG_CONDITIONS,166.63,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-17
 SN,LONG,Consumer Cyclical,"Furnishings, Fixtures & Appliances",Blue Sky,4.0,UP,True,True,1.14,WATCHLIST_LONG_CONDITIONS,248.44,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-17

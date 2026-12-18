@@ -4,7 +4,7 @@
 
 ## DSR-kwaliteit
 - **Kernkwaliteit:** 88.9/100 — GOED BRUIKBAAR
-- **Datadekking:** 75.0/100 — GOED BRUIKBAAR
+- **Datadekking:** 100.0/100 — ZEER GOED BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -16,17 +16,17 @@
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
 | Sector Top Tickers | ON_HOLD | 0 | ONBEKEND | ONBEKEND | ON_HOLD: tijdelijk overgeslagen op verzoek; bronbestand blijft ongewijzigd. |
-| FV Momentum Darvas | CURRENT | 15 | 2026-12-17T23:56:33+00:00 | 8.5 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 3 | 2026-12-17T23:56:52+00:00 | 8.5 | 3 gevalideerde TradingView-tickers opgehaald. |
-| Follow Thrue | CURRENT | 7 | 2026-12-17T23:57:11+00:00 | 8.5 | 7 gevalideerde TradingView-tickers opgehaald. |
-| Blue Sky | CURRENT | 18 | 2026-12-17T23:56:33+00:00 | 8.5 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 15 | 2026-12-17T23:56:33+00:00 | 9.0 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 3 | 2026-12-17T23:56:52+00:00 | 9.0 | 3 gevalideerde TradingView-tickers opgehaald. |
+| Follow Thrue | CURRENT | 7 | 2026-12-17T23:57:11+00:00 | 9.0 | 7 gevalideerde TradingView-tickers opgehaald. |
+| Blue Sky | CURRENT | 18 | 2026-12-17T23:56:33+00:00 | 9.0 | Blue Sky fetch step |
 
 ## 3. Long
-Technisch gekwalificeerd: **26**. Fundamenteel PASS: **24**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. SW PASS: **4**; SW uitgesloten: **2**; onbekend: **18**. Goedgekeurd voor verdere Long-beoordeling: **2**. SW is aanvullende informatie en heeft geen invloed op Long-toelating.
-| Ticker | Bron | Sector | Industry | HA | Score | EMA8/21 | SW | Entrystatus | Afstand EMA8 % | Afstand EMA21 % | Koers | 52w high (prior) | Afstand % | ATH (prior) | Afstand % | RVOL 5/21 | Nieuws | Actie |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| NDAQ | FV Momentum Darvas | Financial Services | Financial Data & Stock Exchanges | UP | 4 | 110.58/109.80 · BEAR-TRAP +0.71% NARROWING | ONBEKEND | WATCHLIST_EMA8 | -0.12 | 0.6 | 110.45 | 117.92 | 🔴 93.7% █████████░ | 117.92 | 🟢 93.7% █████████░ | 1.125 | CHECKED | WATCHLIST: EMA8-afstand buiten instapzone |
-| PLTR | FV Momentum Darvas | Technology | Software - Infrastructure | UP | 4 | 183.08/178.29 · BULLISH +2.68% WIDENING | ONBEKEND | WATCHLIST_EMA8 | 6.4 | 9.26 | 194.8 | 212.94 | 🔴 91.5% █████████░ | 212.94 | 🟢 91.5% █████████░ | 0.862 | CHECKED | WATCHLIST: EMA8-afstand buiten instapzone |
+Technisch gekwalificeerd: **26**. Fundamenteel PASS: **24**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **2**.
+| Ticker | Bron | Sector | Industry | HA | Score | EMA8/21 | Entrystatus | Afstand EMA8 % | Afstand EMA21 % | Koers | 52w high (prior) | Afstand % | ATH (prior) | Afstand % | RVOL 5/21 | Nieuws | Actie |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| NDAQ | FV Momentum Darvas | Financial Services | Financial Data & Stock Exchanges | UP | 4 | 110.58/109.80 · BEAR-TRAP +0.71% NARROWING | WATCHLIST_EMA8 | -0.12 | 0.6 | 110.45 | 117.92 | 🔴 93.7% █████████░ | 117.92 | 🟢 93.7% █████████░ | 1.125 | CHECKED | WATCHLIST: EMA8-afstand buiten instapzone |
+| PLTR | FV Momentum Darvas | Technology | Software - Infrastructure | UP | 4 | 183.08/178.29 · BULLISH +2.68% WIDENING | WATCHLIST_EMA8 | 6.4 | 9.26 | 194.8 | 212.94 | 🔴 91.5% █████████░ | 212.94 | 🟢 91.5% █████████░ | 0.862 | CHECKED | WATCHLIST: EMA8-afstand buiten instapzone |
 
 ## 4. Short
 Technisch gekwalificeerd: **0**. IBKR beschikbaar: **0**; IBKR onbekend: **0**.
@@ -43,7 +43,7 @@ _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
 Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 0; news UNKNOWN: 0; review vereist: 5.
-Long fundamentals: **CURRENT**; SW Financial Health: **PARTIAL**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
+Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
 - **A (LONG):** [S&P 500 Stock in Focus: Agilent (NYSE:A) Reports Its Fiscal Year and Sets New Guidance - Kalkine Media](https://news.google.com/rss/articles/CBMixgFBVV95cUxOd2ZFWGV4MWRKbjZuUERHX3hfYmRwRzVueVhWOU16OWRSc0w4VW9FTEtvWkd5bHBqVVh0Mmw0RTNSTVV4amhlMVRqV2FEaWZEaVlTQ09jdXE4RkEzbTFDcl9YOGpNYmt5SS05RDVXWHItYlBuVTJnS1BpcnRsTjhXUW4td0lZRUdFYXVkOGtOUmxqMU5RYzNnSmNOeVVNNHlsSUFfYjZXMEtEalRoLTZrM3NqZjYzM2tRM0E4TkZIN04tU2RoQ2c?oc=5) — Kalkine Media, 2026-12-16T03:54:00+00:00; signalen: guidance
 - **ANF (LONG):** [Abercrombie & Fitch Co. (NYSE:ANF) Cools Off As Twin Downgrades Trail Its Rally - Kalkine Media](https://news.google.com/rss/articles/CBMitgFBVV95cUxPcFU3dTlPLURrb2RGTXcza0hESFBLYkc2T1Fnei0wTm54dE5xM1BTWlpxZXJFcGF3bmx1OUFwSTRISkh4N1VGV1JrdEp4RjhFZURXYWdhWnFKQS1fbGowWGI0bDZyZ0owdlRzTWhxdTdubU1OcHpobDdKRlVzYmdESFFMWGFqenJPSnRRdjlMOExCVVBmUmY3QmpoODhJMHB4aWdPNHJUNGwzbmJ6RTZGaGNTLWhOdw?oc=5) — Kalkine Media, 2026-12-14T18:53:00+00:00; signalen: downgrade
 - **ETON (LONG):** [Is Eton Pharmaceuticals (ETON) Getting Too Expensive On Earnings? - Yahoo Finance](https://news.google.com/rss/articles/CBMipAFBVV95cUxNbG1zdEd4ZldFb3ZyQTJBYXg5WjFTYWFsVnRlQUNia1E0cklhRWx5dVpQNGNXRWJjTldQWGNXRGdFVjRGbm90dlpFTVplMkN3VXdocG8tRWR3REdqV2ZLaUNjV1l6WXZiWWl3Tm5WUlhpMVpiOU1tdDZ0NFNFbm95My1HalpHczhhbXRSX3AtMFJhVl9paGp6NWU4cU14M1JfRjFVNA?oc=5) — Yahoo Finance, 2026-12-11T09:14:09+00:00; signalen: earnings

@@ -56,7 +56,7 @@
   "candidate_risk_unknown": 1,
   "candidate_news_unknown": 0,
   "long_technical_candidates": 31,
-  "long_approved_candidates": 5,
+  "long_approved_candidates": 7,
   "short_technical_candidates": 1,
   "short_borrow_available": 1,
   "short_borrow_unknown": 0,
@@ -67,6 +67,6 @@
   ],
   "non_blocking_components": [
     "Technische analyse: 94.7% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "News/event review en risicoverrijking: risk UNKNOWN=1, news UNKNOWN=0, REVIEW=7; deze optionele gegevens worden niet als PASS behandeld."
+    "News/event review en risicoverrijking: risk UNKNOWN=1, news UNKNOWN=0, REVIEW=8; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

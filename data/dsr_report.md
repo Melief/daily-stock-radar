@@ -36,7 +36,7 @@ Technisch gekwalificeerd: **31**. Fundamenteel PASS: **29**; FAIL: **2**; onbeke
 Technisch gekwalificeerd: **1**. IBKR beschikbaar: **1**; IBKR onbekend: **0**.
 | Ticker | Bron | Sector | Industry | HA | Score | EMA8/21 | Koers | Borrow | Fee % | Shares | Short float % | DTC | 52w high (prior) | Afstand % | ATH (prior) | Afstand % | Nieuws | Actie |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| AUB | Simpel Monsters | Financial Services | Banks - Regional | UP | 5 | 32.70/34.60 · BULL-TRAP -5.49% NARROWING |  | 32.09 | AVAILABLE | 0.2891 | 1000000 | ONBEKEND | ONBEKEND | 43.62 | 🔴 73.6% ███████░░░ | 44.54 | 🔴 72.0% ███████░░░ | UNKNOWN | ONBEKEND |
+| AUB | Simpel Monsters | Financial Services | Banks - Regional | UP | 5 | 32.70/34.60 · BULL-TRAP -5.49% NARROWING |  | 32.09 | AVAILABLE | 0.2891 | 1000000 | 6.31 | 5.8 | 43.62 | 🔴 73.6% ███████░░░ | 44.54 | 🔴 72.0% ███████░░░ | UNKNOWN | ONBEKEND |
 
 ## 5. HA-signalen
 De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.

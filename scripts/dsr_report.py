@@ -307,6 +307,7 @@ def build_report() -> tuple[str, dict]:
     fundamentals = read_csv("long_fundamentals.csv")
     borrow_rows = read_csv("short_borrow.csv")
     risk_rows = read_csv("candidate_risk_news.csv")
+    inside_day_rows = read_csv("inside_day.csv")
     entry_risk_rows = read_csv("entry_risk.csv")
     market = read_json("market_context.json")
     run_status = read_json("dsr_run_status.json")
@@ -322,6 +323,7 @@ def build_report() -> tuple[str, dict]:
         (row.get("ticker", "").upper(), row.get("candidate_type", "").upper()): row
         for row in risk_rows
     }
+    inside_day_by_ticker = {row.get("ticker", "").upper(): row for row in inside_day_rows}
     entry_risk_by_key = {
         (row.get("ticker", "").upper(), row.get("candidate_type", "").upper()): row
         for row in entry_risk_rows
@@ -368,6 +370,16 @@ def build_report() -> tuple[str, dict]:
             proximity_bar(risk.get("distance_to_52w_high_pct"), "52w"), risk.get("all_time_high", ""),
             proximity_bar(risk.get("distance_to_ath_pct"), "ath"), risk.get("risk_status", "ONBEKEND"),
             entry.get("action", "ONBEKEND"),
+        ])
+
+    inside_day_table = []
+    for ticker in sorted(tech_by_ticker):
+        signal = inside_day_by_ticker.get(ticker, {})
+        inside_day_table.append([
+            ticker,
+            clean(signal.get("session_date")),
+            "JA" if as_bool(signal.get("inside_day")) is True else "NEE" if as_bool(signal.get("inside_day")) is False else "ONBEKEND",
+            "JA" if as_bool(signal.get("up_day")) is True else "NEE" if as_bool(signal.get("up_day")) is False else "ONBEKEND",
         ])
 
     ha_long = select_ha_long_signals(ha_rows)
@@ -537,6 +549,10 @@ def build_report() -> tuple[str, dict]:
         f"Technisch gekwalificeerd: **{short_tech_count}**. IBKR beschikbaar: **{borrow_available}**; "
         f"IBKR onbekend: **{borrow_unknown}**.",
         _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Score", "EMA8/21", "Koers", "Borrow", "Fee %", "Shares", "Short float %", "DTC", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "Nieuws", "Actie"], short_table),
+        "",
+        "## Inside Day",
+        "Alle tickers uit de technische DSR-universum; dit is uitsluitend informatief en verandert Long/Short-selectie niet.",
+        _table(["Ticker", "Koersdatum", "Inside Day", "Up Day"], inside_day_table),
         "",
         "## 5. HA-signalen",
         "De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.",

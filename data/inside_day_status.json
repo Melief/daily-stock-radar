@@ -1,0 +1,10 @@
+{
+  "status": "PARTIAL",
+  "ticker_count": 38,
+  "checked": 36,
+  "unknown": 2,
+  "errors": [
+    "008930: geen OHLC-data ontvangen",
+    "DTL: geen OHLC-data ontvangen"
+  ]
+}

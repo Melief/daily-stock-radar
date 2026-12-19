@@ -1,5 +1,5 @@
 source,source_id,status,last_attempt_at,last_success_at,age_hours,included,ticker_count,detail
-FV Momentum Darvas,fv_momentum_darvas,STALE_FALLBACK,2026-12-18T23:56:24+00:00,2026-12-18T19:19:54+00:00,12.8,True,7,Finviz fetch step | Laatste refresh mislukte; vorige succesvolle data gebruikt.
-Simpel Monsters,simpel_monsters,CURRENT,2026-12-18T23:56:42+00:00,2026-12-18T23:56:42+00:00,8.2,True,5,5 gevalideerde TradingView-tickers opgehaald.
-Follow Thrue,follow_thrue,CURRENT,2026-12-18T23:57:01+00:00,2026-12-18T23:57:01+00:00,8.2,True,13,13 gevalideerde TradingView-tickers opgehaald.
-Blue Sky,blue_sky,STALE_FALLBACK,2026-12-18T23:56:24+00:00,2026-12-18T19:19:54+00:00,12.8,True,20,Blue Sky fetch step | Laatste refresh mislukte; vorige succesvolle data gebruikt.
+FV Momentum Darvas,fv_momentum_darvas,STALE_FALLBACK,2026-12-18T23:56:24+00:00,2026-12-18T19:19:54+00:00,13.0,True,7,Finviz fetch step | Laatste refresh mislukte; vorige succesvolle data gebruikt.
+Simpel Monsters,simpel_monsters,CURRENT,2026-12-18T23:56:42+00:00,2026-12-18T23:56:42+00:00,8.4,True,5,5 gevalideerde TradingView-tickers opgehaald.
+Follow Thrue,follow_thrue,CURRENT,2026-12-18T23:57:01+00:00,2026-12-18T23:57:01+00:00,8.4,True,13,13 gevalideerde TradingView-tickers opgehaald.
+Blue Sky,blue_sky,STALE_FALLBACK,2026-12-18T23:56:24+00:00,2026-12-18T19:19:54+00:00,13.0,True,20,Blue Sky fetch step | Laatste refresh mislukte; vorige succesvolle data gebruikt.

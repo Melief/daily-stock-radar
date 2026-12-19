@@ -4,7 +4,7 @@
 
 ## DSR-kwaliteit
 - **Kernkwaliteit:** 81.1/100 — GOED BRUIKBAAR
-- **Datadekking:** 99.4/100 — ZEER GOED BRUIKBAAR
+- **Datadekking:** 95.0/100 — ZEER GOED BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -15,28 +15,71 @@
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | STALE_FALLBACK | 7 | 2026-12-18T19:19:54+00:00 | 12.8 | Finviz fetch step / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
-| Simpel Monsters | CURRENT | 5 | 2026-12-18T23:56:42+00:00 | 8.2 | 5 gevalideerde TradingView-tickers opgehaald. |
-| Follow Thrue | CURRENT | 13 | 2026-12-18T23:57:01+00:00 | 8.2 | 13 gevalideerde TradingView-tickers opgehaald. |
-| Blue Sky | STALE_FALLBACK | 20 | 2026-12-18T19:19:54+00:00 | 12.8 | Blue Sky fetch step / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
+| FV Momentum Darvas | STALE_FALLBACK | 7 | 2026-12-18T19:19:54+00:00 | 13.0 | Finviz fetch step / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
+| Simpel Monsters | CURRENT | 5 | 2026-12-18T23:56:42+00:00 | 8.4 | 5 gevalideerde TradingView-tickers opgehaald. |
+| Follow Thrue | CURRENT | 13 | 2026-12-18T23:57:01+00:00 | 8.4 | 13 gevalideerde TradingView-tickers opgehaald. |
+| Blue Sky | STALE_FALLBACK | 20 | 2026-12-18T19:19:54+00:00 | 13.0 | Blue Sky fetch step / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
 
 ## 3. Long
 Technisch gekwalificeerd: **31**. Fundamenteel PASS: **29**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **7**.
 | Ticker | Bron | Sector | Industry | HA | Inside Day + Up Day | Score | EMA8/21 | Entrystatus | Afstand EMA8 % | Afstand EMA21 % | Koers | 52w high (prior) | Afstand % | ATH (prior) | Afstand % | RVOL 5/21 | Nieuws | Actie |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FFIV | Blue Sky | Technology | Software - Infrastructure | UP | NEE | 5 | 420.60/389.76 · BULLISH +7.91% WIDENING | ENTRYWAARDIG | 7.92 | 16.46 | 453.9 | 483.3 | 🔴 93.9% █████████░ | 483.3 | 🟢 93.9% █████████░ | 1.367 | CHECKED | ENTRYWAARDIG |
+| FFIV | Blue Sky | Technology | Software - Infrastructure | UP | NEE | 5 | 420.60/389.76 · BULLISH +7.91% WIDENING | ENTRYWAARDIG | 7.92 | 16.46 | 453.9 | 483.3 | 🔴 93.9% █████████░ | 483.3 | 🟢 93.9% █████████░ | 1.367 | UNKNOWN | ENTRYWAARDIG |
 | FIGS | Follow Thrue;Simpel Monsters | Consumer Cyclical | Apparel Manufacturing | UP | NEE | 3 | 22.18/21.81 · BULLISH +1.70% WIDENING | ENTRYWAARDIG | 3.09 | 4.84 | 22.86 | 24.26 | 🔴 94.2% █████████░ | 50.4 | 🔴 45.4% █████░░░░░ | 1.101 | CHECKED | ENTRYWAARDIG |
 | HNGE | Follow Thrue | Healthcare | Health Information Services | UP | NEE | 5 | 123.07/118.79 · BULLISH +3.60% WIDENING | ENTRYWAARDIG | 6.56 | 10.4 | 131.15 | 128.81 | 🟢 101.8% ██████████ | 128.81 | 🟢 101.8% ██████████ | 1.275 | CHECKED | ENTRYWAARDIG |
 | PGNY | Follow Thrue | Healthcare | Healthcare Plans | UP | NEE | 3 | 36.30/35.95 · BULLISH +0.98% WIDENING | ENTRYWAARDIG | 2.3 | 3.3 | 37.14 | 38.4 | 🟠 96.7% ██████████ | 68.32 | 🔴 54.4% █████░░░░░ | 1.308 | REVIEW | ENTRYWAARDIG |
 | QLYS | Blue Sky;FV Momentum Darvas | Technology | Software - Infrastructure | UP | NEE | 4 | 231.55/222.81 · BULLISH +3.93% WIDENING | ENTRYWAARDIG | 3.85 | 7.93 | 240.47 | 255.98 | 🔴 93.9% █████████░ | 255.98 | 🟢 93.9% █████████░ | 1.231 | CHECKED | ENTRYWAARDIG |
 | SONO | Follow Thrue | Technology | Consumer Electronics | UP | NEE | 5 | 19.05/18.57 · BULLISH +2.58% WIDENING | ENTRYWAARDIG | 4.04 | 6.73 | 19.82 | 20.32 | 🟠 97.5% ██████████ | 44.72 | 🔴 44.3% ████░░░░░░ | 1.476 | CHECKED | ENTRYWAARDIG |
-| TPC | Blue Sky | Industrials | Engineering & Construction | UP | NEE | 5 | 96.73/95.55 · BULLISH +1.24% WIDENING | ENTRYWAARDIG | 2.86 | 4.13 | 99.5 | 102.3 | 🟠 97.3% ██████████ | 102.3 | 🟢 97.3% ██████████ | 1.333 | CHECKED | ENTRYWAARDIG |
+| TPC | Blue Sky | Industrials | Engineering & Construction | UP | NEE | 5 | 96.73/95.55 · BULLISH +1.24% WIDENING | ENTRYWAARDIG | 2.86 | 4.13 | 99.5 | 102.3 | 🟠 97.3% ██████████ | 102.3 | 🟢 97.3% ██████████ | 1.333 | UNKNOWN | ENTRYWAARDIG |
 
 ## 4. Short
 Technisch gekwalificeerd: **1**. IBKR beschikbaar: **1**; IBKR onbekend: **0**.
 | Ticker | Bron | Sector | Industry | HA | Score | EMA8/21 | Koers | Borrow | Fee % | Shares | Short float % | DTC | 52w high (prior) | Afstand % | ATH (prior) | Afstand % | Nieuws | Actie |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | AUB | Simpel Monsters | Financial Services | Banks - Regional | UP | 5 | 32.70/34.60 · BULL-TRAP -5.49% NARROWING |  | 32.09 | AVAILABLE | 0.2891 | 1000000 | 6.31 | 5.8 | 43.62 | 🔴 73.6% ███████░░░ | 44.54 | 🔴 72.0% ███████░░░ | UNKNOWN | ONBEKEND |
+
+## Inside Day
+Alle tickers uit de technische DSR-universum; dit is uitsluitend informatief en verandert Long/Short-selectie niet.
+| Ticker | Koersdatum | Inside Day | Up Day |
+| --- | --- | --- | --- |
+| 008930 | 2026-12-18 | ONBEKEND | ONBEKEND |
+| A | 2026-12-18 | NEE | JA |
+| ANF | 2026-12-18 | NEE | NEE |
+| ARGX | 2026-12-18 | NEE | NEE |
+| AUB | 2026-12-18 | NEE | JA |
+| AVPT | 2026-12-18 | NEE | JA |
+| CBOE | 2026-12-18 | NEE | JA |
+| CDNA | 2026-12-18 | JA | NEE |
+| DGX | 2026-12-18 | NEE | JA |
+| DTL | 2026-12-18 | ONBEKEND | ONBEKEND |
+| EXEL | 2026-12-18 | NEE | JA |
+| EXPD | 2026-12-18 | NEE | NEE |
+| EXPO | 2026-12-18 | NEE | JA |
+| FFIV | 2026-12-18 | NEE | JA |
+| FIGS | 2026-12-18 | NEE | JA |
+| FOX | 2026-12-18 | NEE | JA |
+| FTNT | 2026-12-18 | NEE | JA |
+| HNGE | 2026-12-18 | NEE | JA |
+| ICE | 2026-12-18 | NEE | JA |
+| ITT | 2026-12-18 | NEE | JA |
+| KNSA | 2026-12-18 | JA | JA |
+| LH | 2026-12-18 | NEE | NEE |
+| MGNI | 2026-12-18 | NEE | JA |
+| NDAQ | 2026-12-18 | NEE | JA |
+| NUE | 2026-12-18 | NEE | JA |
+| PBA | 2026-12-18 | NEE | JA |
+| PGNY | 2026-12-18 | NEE | JA |
+| PLMR | 2026-12-18 | NEE | JA |
+| PLTR | 2026-12-18 | NEE | JA |
+| PTGX | 2026-12-18 | JA | NEE |
+| QLYS | 2026-12-18 | NEE | JA |
+| SHOP | 2026-12-18 | NEE | JA |
+| SLDE | 2026-12-18 | NEE | JA |
+| SN | 2026-12-18 | NEE | JA |
+| SONO | 2026-12-18 | NEE | JA |
+| SPG | 2026-12-18 | NEE | NEE |
+| TMO | 2026-12-18 | NEE | NEE |
+| TPC | 2026-12-18 | NEE | JA |
 
 ## 5. HA-signalen
 De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.
@@ -48,7 +91,7 @@ Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en S
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 1; news UNKNOWN: 0; review vereist: 8.
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 5; news UNKNOWN: 4; review vereist: 8.
 Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
 - **CBOE (LONG):** [Cboe Global Markets (CBOE) earnings date: Feb 5, 2027 - Quantisnow](https://news.google.com/rss/articles/CBMiUkFVX3lxTE1uZjVGWVdkdmU3d3FkVU1mbXpZdXBqUTZXQk1vRUhZcDN6Y21uQXlwWTM2UFJaYUd4djFyaFpXbG9fTDRWWUhUNlBhYVQ1VlVjcmc?oc=5) — Quantisnow, 2026-12-18T03:37:34+00:00; signalen: earnings
 - **CBOE (LONG):** [Cboe Sets Q4 2026 Earnings for Feb. 5, 2027 - StockTitan](https://news.google.com/rss/articles/CBMivgFBVV95cUxNYlNNU0Y5Z3hoUTFGZkFGUFEtOEFlblVUVzlNX0tDald6cFZrVENNeUJwUGtNVTZfQ1h3OUFhUVVMbTBJczJkMmszV1hkOFAxQ0lMTFd5aWZFQzZ0Zk5hcGJOQ3Bfbk0wTFNPVGpIUi1zMHlXUWtPbnY5bzJCWm12Y2pobld5VEFjSGRUcXFoQ2dxNmw2NHhFYXBCR21sRXFjVFZlWmdhaFVfQkNDZFJsZHZ5a212dEEwb1FQMHd3?oc=5) — StockTitan, 2026-12-17T21:30:00+00:00; signalen: earnings

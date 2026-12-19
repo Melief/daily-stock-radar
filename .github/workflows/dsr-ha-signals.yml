@@ -26,6 +26,7 @@ on:
       - "scripts/dsr_schedule_guard.py"
       - "scripts/short_borrow.py"
       - "scripts/candidate_risk_news.py"
+      - "scripts/inside_day.py"
       - "scripts/dsr_report.py"
       - "scripts/source_status.py"
       - "data/dsr_ticker_sources.json"
@@ -55,7 +56,7 @@ jobs:
           cache-dependency-path: requirements-dsr.txt
       - name: Test DSR schedule guard
         run: |
-          python -m py_compile scripts/dsr_schedule_guard.py scripts/ha_signals.py scripts/technical_score.py scripts/entry_risk.py scripts/dsr_report.py
+          python -m py_compile scripts/dsr_schedule_guard.py scripts/ha_signals.py scripts/technical_score.py scripts/entry_risk.py scripts/dsr_report.py scripts/inside_day.py
           python - <<'PY'
           from scripts.dsr_schedule_guard import should_run
           cases = [
@@ -102,6 +103,11 @@ jobs:
         if: always() && steps.schedule.outputs.run == 'true' && steps.calculate.outcome != 'skipped' && steps.market_context.outcome == 'success'
         continue-on-error: true
         run: python scripts/technical_score.py
+      - name: Calculate Inside Day and Up Day for all technical tickers
+        id: inside_day
+        if: always() && steps.schedule.outputs.run == 'true' && steps.technical_score.outcome == 'success'
+        continue-on-error: true
+        run: python scripts/inside_day.py
       - name: Check Long fundamental criteria
         id: long_fundamentals
         if: always() && steps.schedule.outputs.run == 'true' && steps.technical_score.outcome == 'success'
@@ -161,7 +167,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for output in data/ha_signals.csv data/ha_source_coverage.csv data/dsr_source_status.csv data/dsr_run_status.json data/dsr_report_status.json data/dsr_report.md data/market_context.json data/technical_scores.csv data/technical_score_status.json data/short_borrow.csv data/short_borrow_status.json data/long_fundamentals.csv data/long_fundamental_status.json data/candidate_risk_news.csv data/candidate_risk_news_status.json data/entry_risk.csv data/entry_risk_status.json; do
+          for output in data/ha_signals.csv data/ha_source_coverage.csv data/dsr_source_status.csv data/dsr_run_status.json data/dsr_report_status.json data/dsr_report.md data/market_context.json data/technical_scores.csv data/technical_score_status.json data/short_borrow.csv data/short_borrow_status.json data/long_fundamentals.csv data/long_fundamental_status.json data/candidate_risk_news.csv data/candidate_risk_news_status.json data/inside_day.csv data/inside_day_status.json data/entry_risk.csv data/entry_risk_status.json; do
             if [ -f "$output" ]; then git add "$output"; fi
           done
           if git diff --cached --quiet; then
@@ -220,6 +226,8 @@ jobs:
             data/ha_signals.csv
             data/technical_scores.csv
             data/candidate_risk_news.csv
+            data/inside_day.csv
+            data/inside_day_status.json
             data/entry_risk.csv
             data/entry_risk_status.json
             data/dsr_report.md

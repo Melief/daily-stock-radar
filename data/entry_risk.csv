@@ -23,8 +23,8 @@ PBA,LONG,Energy,Oil & Gas Midstream,Blue Sky,5.0,UP,True,True,1.42,WATCHLIST_LON
 PGNY,LONG,Healthcare,Healthcare Plans,Follow Thrue,3.0,UP,False,False,2.3,ENTRYWAARDIG,37.14,,REVIEW,ENTRYWAARDIG,2026-12-18
 PLTR,LONG,Technology,Software - Infrastructure,FV Momentum Darvas,4.0,UP,True,True,8.77,WATCHLIST_LONG_CONDITIONS,204.26,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-18
 PTGX,LONG,Healthcare,Biotechnology,Blue Sky,4.0,UP,True,True,1.23,WATCHLIST_LONG_CONDITIONS,147.62,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-18
-QLYS,LONG,Technology,Software - Infrastructure,Blue Sky;FV Momentum Darvas,4.0,UP,True,True,3.85,ENTRYWAARDIG,240.47,,CHECKED,ENTRYWAARDIG,2026-12-18
-SHOP,LONG,Technology,Software - Application,FV Momentum Darvas,5.0,UP,False,False,2.46,WATCHLIST_LONG_CONDITIONS,165.71,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-18
+QLYS,LONG,Technology,Software - Infrastructure,Blue Sky;FV Momentum Darvas,4.0,UP,True,True,3.85,ENTRYWAARDIG,240.47,,UNKNOWN,ENTRYWAARDIG,2026-12-18
+SHOP,LONG,Technology,Software - Application,FV Momentum Darvas,5.0,UP,False,False,2.46,WATCHLIST_LONG_CONDITIONS,165.71,,UNKNOWN,WATCHLIST: Long-voorwaarden ontbreken,2026-12-18
 SN,LONG,Consumer Cyclical,"Furnishings, Fixtures & Appliances",Blue Sky;Follow Thrue;Simpel Monsters,4.0,UP,True,True,2.32,WATCHLIST_LONG_CONDITIONS,253.02,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-18
 SONO,LONG,Technology,Consumer Electronics,Follow Thrue,5.0,UP,True,True,4.04,ENTRYWAARDIG,19.82,,CHECKED,ENTRYWAARDIG,2026-12-18
 TMO,LONG,Healthcare,Diagnostics & Research,FV Momentum Darvas,3.0,UP,True,True,2.45,WATCHLIST_LONG_CONDITIONS,712.39,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-18

@@ -252,13 +252,17 @@ def select_long_candidates(
 
 
 def select_short_candidates(technical_rows: list[dict]) -> list[dict]:
+    """Require technical Short criteria and a confirmed DOWN Heikin-Ashi day."""
     result = []
     for row in technical_rows:
         short_score = as_float(row.get("short_score"))
         sma20, sma50 = as_float(row.get("sma20")), as_float(row.get("sma50"))
-        if row.get("score_status") == "OK" and short_score is not None and short_score >= 3:
-            if sma20 is not None and sma50 is not None and sma20 < sma50:
-                result.append(row)
+        ha_day_type = str(row.get("ha_day_type", "")).strip().upper()
+        if (row.get("score_status") == "OK"
+                and short_score is not None and short_score >= 3
+                and sma20 is not None and sma50 is not None and sma20 < sma50
+                and ha_day_type == "DOWN"):
+            result.append(row)
     return result
 
 

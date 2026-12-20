@@ -137,6 +137,7 @@ Gebruik dezelfde zes tickerbronnen, maar voer de technische Short-selectie onafh
 Technische kenmerken:
 - koers onder SMA20 en SMA50;
 - SMA20 < SMA50;
+- actuele HA-dagstatus moet DOWN zijn; HA UP of ONBEKEND wordt niet in de Short-kandidatenlijst opgenomen.
 - lagere toppen en lagere bodems;
 - negatieve relatieve sterkte tegenover QQQ, SPX en/of sector;
 - steunbreuk en volumeconfirmatie;

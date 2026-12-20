@@ -41,12 +41,14 @@ class DsrReportTests(unittest.TestCase):
         )
         self.assertEqual([row["ticker"] for row in selected], ["AAA"])
 
-    def test_short_requires_technical_score_and_existing_sma_alignment(self):
+    def test_short_requires_technical_score_sma_alignment_and_ha_down(self):
         rows = [
-            {"ticker": "AAA", "score_status": "OK", "short_score": "4", "sma20": "90", "sma50": "100"},
-            {"ticker": "BBB", "score_status": "OK", "short_score": "4", "sma20": "110", "sma50": "100"},
-            {"ticker": "CCC", "score_status": "OK", "short_score": "2", "sma20": "90", "sma50": "100"},
-            {"ticker": "DDD", "score_status": "ONBEKEND", "short_score": "5", "sma20": "90", "sma50": "100"},
+            {"ticker": "AAA", "score_status": "OK", "short_score": "4", "sma20": "90", "sma50": "100", "ha_day_type": "DOWN"},
+            {"ticker": "HA_UP", "score_status": "OK", "short_score": "5", "sma20": "90", "sma50": "100", "ha_day_type": "UP"},
+            {"ticker": "HA_UNKNOWN", "score_status": "OK", "short_score": "5", "sma20": "90", "sma50": "100", "ha_day_type": ""},
+            {"ticker": "BBB", "score_status": "OK", "short_score": "4", "sma20": "110", "sma50": "100", "ha_day_type": "DOWN"},
+            {"ticker": "CCC", "score_status": "OK", "short_score": "2", "sma20": "90", "sma50": "100", "ha_day_type": "DOWN"},
+            {"ticker": "DDD", "score_status": "ONBEKEND", "short_score": "5", "sma20": "90", "sma50": "100", "ha_day_type": "DOWN"},
         ]
         self.assertEqual([r["ticker"] for r in report.select_short_candidates(rows)], ["AAA"])
 

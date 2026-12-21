@@ -6,7 +6,7 @@
   "pending_components": [
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
   ],
-  "generated_at": "2026-12-21T18:03:09+00:00",
+  "generated_at": "2026-12-21T21:58:11+00:00",
   "unique_tickers": 38,
   "unknown_market_data_tickers": 2,
   "source_count": 4,
@@ -21,7 +21,7 @@
   "report_status": "PARTIAL",
   "component_status": {
     "technical_scores": "PARTIAL",
-    "long_fundamentals": "FULL",
+    "long_fundamentals": "PARTIAL",
     "short_borrow": "FULL",
     "candidate_risk_news": "FULL",
     "entry_eligibility": "FULL"
@@ -49,13 +49,13 @@
       ]
     },
     "data_coverage": {
-      "score": 99.4,
-      "band": "ZEER GOED BRUIKBAAR",
+      "score": 62.2,
+      "band": "BEPERKT BRUIKBAAR",
       "components": [
         {
           "name": "Long fundamentals",
           "weight": 10,
-          "coverage_pct": 100.0
+          "coverage_pct": 0.0
         },
         {
           "name": "Short borrow",
@@ -65,13 +65,14 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 98.3
+          "coverage_pct": 86.5
         }
       ]
     }
   },
   "non_blocking_components": [
     "Technische analyse: 94.7% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "News/event review en risicoverrijking: risk UNKNOWN=1, news UNKNOWN=0, REVIEW=5; deze optionele gegevens worden niet als PASS behandeld."
+    "Long fundamentals: STALE_FALLBACK; PASS=0, FAIL=0, UNKNOWN=27.",
+    "News/event review en risicoverrijking: risk UNKNOWN=4, news UNKNOWN=3, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

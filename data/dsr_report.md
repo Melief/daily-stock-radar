@@ -1,27 +1,27 @@
 # DAILY STOCK RADAR — OPERATIONEEL OK
-**Gegevensdatum:** 2026-12-18  
+**Gegevensdatum:** 2026-12-21  
 **Status:** PARTIAL
 
 ## DSR-kwaliteit
 - **Kernkwaliteit:** 81.1/100 — GOED BRUIKBAAR
-- **Datadekking:** 99.4/100 — ZEER GOED BRUIKBAAR
+- **Datadekking:** 62.2/100 — BEPERKT BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
-- **SPX:** close 7301.3301; SMA20 7194.132; SMA50 7439.0226; positie GEMENGD; EMA8 7141.1543; EMA21 7216.8917; EMA-status NEUTRAL; momentum 5d 3.33%; 21d -0.3%; EMA-status NEUTRAL
-- **QQQ:** close 677.9; SMA20 648.34; SMA50 678.133; positie GEMENGD; EMA8 653.0444; EMA21 654.6607; EMA-status NEUTRAL; momentum 5d 5.83%; 21d 2.79%; EMA-status NEUTRAL
+- **SPX:** close 7349.1602; SMA20 7216.0705; SMA50 7429.775; positie GEMENGD; EMA8 7187.3778; EMA21 7228.9161; EMA-status NEUTRAL; momentum 5d 5.22%; 21d 2.42%; EMA-status NEUTRAL
+- **QQQ:** close 677.99; SMA20 651.817; SMA50 676.6674; positie BOVEN_BEIDE; EMA8 658.5879; EMA21 656.7815; EMA-status BULLISH; momentum 5d 7.31%; 21d 5.11%; EMA-status BULLISH
 - **Marktregime:** NEUTRAAL
 
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | STALE_FALLBACK | 7 | 2026-12-18T19:19:54+00:00 | 70.7 | Finviz fetch step / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
-| Simpel Monsters | CURRENT | 5 | 2026-12-18T23:56:42+00:00 | 66.1 | 5 gevalideerde TradingView-tickers opgehaald. |
-| Follow Thrue | CURRENT | 13 | 2026-12-18T23:57:01+00:00 | 66.1 | 13 gevalideerde TradingView-tickers opgehaald. |
-| Blue Sky | STALE_FALLBACK | 20 | 2026-12-18T19:19:54+00:00 | 70.7 | Blue Sky fetch step / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
+| FV Momentum Darvas | STALE_FALLBACK | 7 | 2026-12-18T19:19:54+00:00 | 74.6 | Finviz fetch step / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
+| Simpel Monsters | CURRENT | 5 | 2026-12-18T23:56:42+00:00 | 70.0 | 5 gevalideerde TradingView-tickers opgehaald. |
+| Follow Thrue | CURRENT | 13 | 2026-12-18T23:57:01+00:00 | 70.0 | 13 gevalideerde TradingView-tickers opgehaald. |
+| Blue Sky | STALE_FALLBACK | 20 | 2026-12-18T19:19:54+00:00 | 74.6 | Blue Sky fetch step / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
 
 ## 3. Long
-Technisch gekwalificeerd: **31**. Fundamenteel PASS: **29**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **0**.
+Technisch gekwalificeerd: **27**. Fundamenteel PASS: **0**; FAIL: **0**; onbekend: **27**; data: **STALE_FALLBACK**. Goedgekeurd voor verdere Long-beoordeling: **0**.
 _Geen kandidaten._
 
 ## 4. Short
@@ -32,66 +32,60 @@ _Geen kandidaten._
 Alle tickers uit de technische DSR-universum; dit is uitsluitend informatief en verandert Long/Short-selectie niet.
 | Ticker | Koersdatum | Inside Day | Up Day |
 | --- | --- | --- | --- |
-| 008930 | 2026-12-18 | ONBEKEND | ONBEKEND |
-| A | 2026-12-18 | NEE | JA |
-| ANF | 2026-12-18 | NEE | NEE |
-| ARGX | 2026-12-18 | NEE | NEE |
-| AUB | 2026-12-18 | NEE | JA |
-| AVPT | 2026-12-18 | NEE | JA |
-| CBOE | 2026-12-18 | NEE | JA |
-| CDNA | 2026-12-18 | JA | NEE |
-| DGX | 2026-12-18 | NEE | JA |
-| DTL | 2026-12-18 | ONBEKEND | ONBEKEND |
-| EXEL | 2026-12-18 | NEE | JA |
-| EXPD | 2026-12-18 | NEE | NEE |
-| EXPO | 2026-12-18 | NEE | JA |
-| FFIV | 2026-12-18 | NEE | JA |
-| FIGS | 2026-12-18 | NEE | JA |
-| FOX | 2026-12-18 | NEE | JA |
-| FTNT | 2026-12-18 | NEE | JA |
-| HNGE | 2026-12-18 | NEE | JA |
-| ICE | 2026-12-18 | NEE | JA |
-| ITT | 2026-12-18 | NEE | JA |
-| KNSA | 2026-12-18 | JA | JA |
-| LH | 2026-12-18 | NEE | NEE |
-| MGNI | 2026-12-18 | NEE | JA |
-| NDAQ | 2026-12-18 | NEE | JA |
-| NUE | 2026-12-18 | NEE | JA |
-| PBA | 2026-12-18 | NEE | JA |
-| PGNY | 2026-12-18 | NEE | JA |
-| PLMR | 2026-12-18 | NEE | JA |
-| PLTR | 2026-12-18 | NEE | JA |
-| PTGX | 2026-12-18 | JA | NEE |
-| QLYS | 2026-12-18 | NEE | JA |
-| SHOP | 2026-12-18 | NEE | JA |
-| SLDE | 2026-12-18 | NEE | JA |
-| SN | 2026-12-18 | NEE | JA |
-| SONO | 2026-12-18 | NEE | JA |
-| SPG | 2026-12-18 | NEE | NEE |
-| TMO | 2026-12-18 | NEE | NEE |
-| TPC | 2026-12-18 | NEE | JA |
+| 008930 | 2026-12-21 | ONBEKEND | ONBEKEND |
+| A | 2026-12-21 | NEE | JA |
+| ANF | 2026-12-21 | NEE | NEE |
+| ARGX | 2026-12-21 | NEE | JA |
+| AUB | 2026-12-21 | NEE | NEE |
+| AVPT | 2026-12-21 | NEE | NEE |
+| CBOE | 2026-12-21 | NEE | JA |
+| CDNA | 2026-12-21 | NEE | JA |
+| DGX | 2026-12-21 | NEE | NEE |
+| DTL | 2026-12-21 | ONBEKEND | ONBEKEND |
+| EXEL | 2026-12-21 | NEE | JA |
+| EXPD | 2026-12-21 | NEE | NEE |
+| EXPO | 2026-12-21 | NEE | NEE |
+| FFIV | 2026-12-21 | JA | NEE |
+| FIGS | 2026-12-21 | JA | NEE |
+| FOX | 2026-12-21 | NEE | JA |
+| FTNT | 2026-12-21 | JA | JA |
+| HNGE | 2026-12-21 | NEE | JA |
+| ICE | 2026-12-21 | JA | JA |
+| ITT | 2026-12-21 | JA | JA |
+| KNSA | 2026-12-21 | NEE | NEE |
+| LH | 2026-12-21 | NEE | NEE |
+| MGNI | 2026-12-21 | NEE | JA |
+| NDAQ | 2026-12-21 | JA | NEE |
+| NUE | 2026-12-21 | NEE | NEE |
+| PBA | 2026-12-21 | NEE | JA |
+| PGNY | 2026-12-21 | NEE | JA |
+| PLMR | 2026-12-21 | NEE | JA |
+| PLTR | 2026-12-21 | NEE | JA |
+| PTGX | 2026-12-21 | NEE | JA |
+| QLYS | 2026-12-21 | NEE | NEE |
+| SHOP | 2026-12-21 | NEE | JA |
+| SLDE | 2026-12-21 | NEE | NEE |
+| SN | 2026-12-21 | NEE | NEE |
+| SONO | 2026-12-21 | NEE | JA |
+| SPG | 2026-12-21 | NEE | NEE |
+| TMO | 2026-12-21 | NEE | JA |
+| TPC | 2026-12-21 | NEE | JA |
 
 ## 5. HA-signalen
 De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.
 Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **1**.
 | Ticker | Sector | Industry | Close | Afstand HA Low % | Pivotleeftijd (dagen) | RVOL 5/21 |
 | --- | --- | --- | --- | --- | --- | --- |
-| PGNY | Healthcare | Healthcare Plans | 38.19 | 5.6 | 3 | 1.308 |
+| PGNY | ONBEKEND | ONBEKEND | 38.32 | 6.0 | 3 | 1.306 |
 Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en SMA50): **0**.
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 1; news UNKNOWN: 0; review vereist: 5.
-Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
-- **DGX (LONG):** [Quest Diagnostics says over 2 million people hit by October data breach - www.marketscreener.com](https://news.google.com/rss/articles/CBMiwAJBVV95cUxNTHNiNmdSVEwyaDVlSFlLeDl3aTZSakJaeGNVME9qTlV0c0t3X0I4dTEzbmY3RXJ4N0VVVUpMM1M5SV8tZmg2a3F4WVExMm5xX0NfQ01nVjN1Q1RsOXU5WjZ4QWtRYWUxQTNXVllOcXQzeGRwcTgxcmdzN3FPMjNkUlNIb3BIWDdORWdBcFdrZFctV0d1WGZ4TGZ4SngwVkhWU2xoMkxldnluenEteWdEbkU4MkJmN21QTkpwNlQ0dzg4OFU4Z2lBUHBsYmZVYlRqbUlkQWZiMkQyUmdrb2cxZHZyV0w3SU9YTHNrWG4yWmJkUWd5dUREQ1JhNkdrdlNaUkk4eElMMXVHV2FOX0sxQU1VakJpcFpaZTFTU1U5cUFNZElsWlRYVXg4NEVxb3lfTEVOWmE3b2FGU2NaMUF1Tg?oc=5) — www.marketscreener.com, 2026-12-18T21:55:14+00:00; signalen: data breach
-- **NDAQ (LONG):** [Q2 2025 Nasdaq Inc Earnings Call Transcript - GuruFocus](https://news.google.com/rss/articles/CBMib0FVX3lxTE9tSE1uOEZNSWlrNjU4RzM4b0NiaERkZWh0ZUV3RjhDd3hLVHVWZDZ3Q3VHRGhHRnQ0b3FEb0dYRFRRUFV2VFVsYVhlV2hRQy1wb2x5cThwZ2pPOUdnNE1TM3FCRV9GbHVkQkNCWlFVRQ?oc=5) — GuruFocus, 2026-12-19T21:49:57+00:00; signalen: earnings
-- **NUE (LONG):** [Nucor stock: Q4 earnings outlook points to stronger profit - AD HOC NEWS](https://news.google.com/rss/articles/CBMivAFBVV95cUxOZUxqVEtOekxlQ3lIc1pwZ0xVcFpEcS1WTDZ4T0dLZjFHcEg3WDlDRUtkU1FuN1Q3bzFQVTBXUlpWSVFrc2pHRllVeW9YckpydExSX1hucU1Oek9Jc3duSkpVTkFnQllmdERyQThhc291ZGxKbkVyUW1jNlNIalNTOE42S2dkSWtHRm1BY0dRaXpQVl80dDRNTnB0LUExTHRfUmJhN25zelpBS3JrWE15UkE4MUtyT0pSSm5KMg?oc=5) — AD HOC NEWS, 2026-12-19T10:03:03+00:00; signalen: earnings
-- **NUE (LONG):** [Nucor Projects Strong Q4 Earnings on Steel Mills Unit Strength - Nasdaq](https://news.google.com/rss/articles/CBMilgFBVV95cUxPZmJTSE9NMVRpa2dXQ0RHOXd5RjdPc0lxWm0xM1BNTEFwcXNnVVpvVGNFZ1plM3N1ZFA5Q09fdXh1OEJZQWZZUXFmejFDMmdUZnhwby1fdDd3QmRpS3RkN2hpWTNzTHBoaGtMRTh6eUViQVFjSnBfWjNXbFppTUZxVmNreFpON3JXSzJxWE5vTkxoVFl4dlE?oc=5) — Nasdaq, 2026-12-18T13:57:00+00:00; signalen: earnings
-- **PGNY (LONG):** [Progyny downgraded by Canaccord Genuity with a new price target - Quantisnow](https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbVJ0c3Z1WWJqMS1JRU1VNTdPaVZkVVB3UWt1WmtDSEhpejhWenpIbnpyd0xBNnd2QWFyRzhxcGwzaE1BR3psaURBT1ZjbUJrTHBaLXM0N3JQMHBnYVNLblZqSjZ6cXZFckNfNWFlUC1IYzlqd3BIVUFGQ0dVcXl1VmJ0TnFxbjFmZXduVWlBSTZaM3hVb3lFd3h2SGRLcVFDNjQ3SWE5VXVDdw?oc=5) — Quantisnow, 2026-12-18T12:55:37+00:00; signalen: downgrade
-- **PLTR (LONG):** [Palantir Technologies Inc: Accelerating AI Adoption Drives Earnings Growth Amid Rising Geographic Concentration and Compensation Costs - kalkine.ca](https://news.google.com/rss/articles/CBMi_AFBVV95cUxQaXIwOUk1SktsbVpLV1RFLXpBTWdxVkM5NFVuNXRDU3llVnhhUzA4UFFOS09hQkNMMzlVNGJ6c0MtNVU5WjV4Tk52eFh0ejlKSTVnRWgya2xWR19DUVR4RzhycXZOT1VGT09Lb3A4bVRxUWFPT3VXdFhhSXlpMjhmZ2F5Z2xvTVFDSlgtaVRTTUZ1T1JPaVJ0Mnp4OHBSMVhOSG1MU3huUWI4V0lVME9WaUJmalF3WmxyZDFMRzVFX29GZ21XcU1mVlNSMHRzcnc0dllPME1TNlBibHJfSjNhVW8xNThPQzRfMkQ0b042YkVCcEdiVEtDV0dmbWQ?oc=5) — kalkine.ca, 2026-12-21T15:14:59+00:00; signalen: earnings
-- **PLTR (LONG):** [Palantir Technologies Inc: Accelerating AI Adoption Drives Earnings Growth Amid Rising Geographic Concentration and Compensation Costs - Kalkine](https://news.google.com/rss/articles/CBMiggJBVV95cUxNck1wS2ZHQzlnNk03aVhPdXRuUVJKczJkTnRNajZPUV85aDZzTTNNQ3dDcE5DT3hYUU05MFpQNWVKc3Fjbk9rZVN3RndKMkhQbktZT2h4eEc2VEIxdHBSa2hXUktkQVFIeUtmSjFER0pyRjV0VUdWaVZlWEt5aDU1eDJDR2pLek1PSFNUd3hFNWMxTmRROHpSbE5mY09pRUJsaWVuS0pONDQya183QTVFMWh3TVY2Tkxkbmd6Z1ItWkdLTVJQTlNjNWdVVkEwdkhZWnNWeHR6THU3aFlTREpvbWhiWGo2dVVjRDBZdU1OX2daS0tUZEdKbTBsREkzLXp1VHc?oc=5) — Kalkine, 2026-12-21T14:14:08+00:00; signalen: earnings
-- **PLTR (LONG):** [Palantir Stock Nears 52-Week High on FAA Contract Buzz and Surging Enterprise AI Demand - Benzinga](https://news.google.com/rss/articles/CBMi1wFBVV95cUxQaGtaakpocnlxdWFjeFdNSUdCYWRudTFoaXFTWjFkU2FCem5EdU83cWpieXdqY0ZqWnFBUlp2WGJwTWk2SVR5TXRRaU1CU0ZPMEFxTk5fVnQ3dzFWT1RNUXFneTlLWmp3LVJ6b0tFbkZRSG9jR092NEg0OE11Q3FCRHpCVndxa243dWJkdlJXN2dWWnB6d193Qjlkcm9zbzdpZHhta3lDSTJSVHk0ajdxMjd1bllGSHNNUVNEbGRiUGFHUUdINWVpNS1xNU0yeHNXOUhDbW90VQ?oc=5) — Benzinga, 2026-12-21T13:10:47+00:00; signalen: contract
-- **PLTR (LONG):** [Palantir Stock Nears 52-Week High on FAA Contract Buzz and Surging Enterprise AI Demand - TradingView](https://news.google.com/rss/articles/CBMi3wFBVV95cUxNYkRYRlhLR3hkRzBzai00RjItQkxrMVFBcjRnamZmWlI4aFI3SGNsRWdpaVczMUxqQWJMVmI0YzZZdHJGalFuY3p1SkpJTHVCNURhaUdLYjNFRVJLeDVFSXdlUVFEUlo0d3JJRnh6dXpJME55UUhyVWFLNTZKR3ZyWVJUVmRQeFJaVEF4dERhS1BwR2ZUU2pXbkQ2V1AzWEFuNk5yRHdmTXBjSGdWdFBscE5HNjZXaFVGeXNaWno1MEhsMDlEbnNzcjZyN3NRbmxrMGFHR01EU3FXSnhnZTlB?oc=5) — TradingView, 2026-12-21T13:10:47+00:00; signalen: contract
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 4; news UNKNOWN: 3; review vereist: 2.
+Long fundamentals: **STALE_FALLBACK**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
+- **FIGS (LONG):** [FDA Flags Recalled Nutra-Fig Dried Figs Over Aflatoxin Risk — Check Your Pantry - cedarnews.net](https://news.google.com/rss/articles/CBMijAFBVV95cUxPMkNqRmJoLTYtU3dBWUNiZUtINV9VTVp3QjZtbEZWMW16M2YzMk9ZQ2VqNUpGVVdsTFNFSDdXcm9pZm5tUUJ1UjJ5eEhBNHJoeEFnTEpfSW45REFxOTZXRjNwaTlDMWkwcmdiWlRHOE1Jd21CWmFNbUM2VkRNMnJvcWxqbUJvb05Od192Rw?oc=5) — cedarnews.net, 2026-12-20T01:06:43+00:00; signalen: fda, recall
+- **FIGS (LONG):** [Check Your Pantry: FDA Flags Recalled Nutra-Fig Dried Figs Over Aflatoxin Risk - Medical Daily](https://news.google.com/rss/articles/CBMif0FVX3lxTE9kazRVSmVfTlE0NGFNWlU1eG1TcmRxTWNJbTg3MFZTNmhkbFpBQU04QkhQUDgyYkQ2UDVDaEstUVIyVU9WWmlia3dQcVBiTGdCQVFyREl2QzB5aVFEVnBmTThZalVMVEFpekdSbTFtM2xpMzVXeUxKVHpkQWRhMkU?oc=5) — Medical Daily, 2026-12-20T01:00:26+00:00; signalen: fda, recall
+- **PLTR (LONG):** [Why is Palantir stock rising today? Alex Karp's comments, FAA contract news and JPMorgan's PLTR price targ - The Economic Times](https://news.google.com/rss/articles/CBMikAJBVV95cUxNVGdVdEk0TnhxQU1MZXNSUzJTS1hDLVFsNXF2bWVySEZscjk5MmVVa1FXSXdMaXd0SHFiSVp5LThweWlsbXNab01HYWZwYWVXR0Z1RUozWHlvc0JQRXNQWWVRU05NOVVNX2pyLVY0WUdhTVFwUEhoRXRCX0RGSGNRLUVUSUhpUl8yaG5mVVhPSjJHTllXRm00bFBNMDlYQWhuX1ZWS21uazY4ZnZQRHJPNGNEcHhsYXV3Njh6YnAyUEtxSnpEazQ5NXV4cHpaamVSVHZPQUR4Y1VYeGNTMVVvOHRtTl9paFJvNDdWWm5uSVJNcEYxTklQM3FlQXR0X3ZBa2c0Y3J5M3NwS05zTHZhbdIBlgJBVV95cUxPa2tONk9hclVfVlQyTVgwSkd3T2hERmtLdzFvc3Z0djdaVm5jeG5HN2EyOGFXSC04TGF4Q3ZoenFxbDBLbktfS3A3VUd6TDdtM3Jsd0VVdjNobUtRUGhBcGN5NTVxZllRVGUtZUlGdEE2bzY2WWJkalFkaDZKMEl1TjhtZFpXbUQ0Ukpxc0tHMjA1eFNDbTR6Y1Mtcm1seVJOclk2ajJudWg4LUd2b1VKRUkwaWxpVkYwQlY5QWJoRmltN3ZORE1UZlVQTzktQS1NVS1HWElMaUJNdlVZeFZoQTRKTDhHVHlLNFlybzdiT01icFhXX3hGVDc1d2xWMVdXV2VZdWQ0Um5jcV9vRkV5bXg5eXVnZw?oc=5) — The Economic Times, 2026-12-21T16:23:07+00:00; signalen: contract
 
 ## 7. Nog niet volledig uitgevoerd
 - Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.

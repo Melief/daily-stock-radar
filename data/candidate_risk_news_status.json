@@ -1,16 +1,20 @@
 {
   "status": "FULL",
   "status_scope": "HISTORICAL_PRICE",
-  "candidate_count": 30,
-  "checked": 30,
+  "candidate_count": 26,
+  "checked": 26,
   "unknown": 0,
   "history_unknown": 0,
-  "risk_unknown": 1,
-  "news_unknown": 0,
-  "review_required": 5,
-  "long_candidates": 29,
+  "risk_unknown": 4,
+  "news_unknown": 3,
+  "review_required": 2,
+  "long_candidates": 25,
   "short_candidates": 1,
-  "errors": [],
+  "errors": [
+    "A: geen betrouwbare bedrijfsnaam/ticker voor nieuwsrelevantie",
+    "LH: geen betrouwbare bedrijfsnaam/ticker voor nieuwsrelevantie",
+    "SN: geen betrouwbare bedrijfsnaam/ticker voor nieuwsrelevantie"
+  ],
   "limitations": [
     "NO_RESULTS betekent geen geïndexeerde Google News RSS-resultaten binnen 7 dagen; het bewijst niet dat er geen nieuws of gebeurtenisrisico bestaat.",
     "Short interest, days-to-cover, ATR en gaps zijn bronafhankelijke ruwe gegevens; er worden geen niet-afgesproken risicodrempels toegepast.",

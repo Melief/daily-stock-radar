@@ -1,7 +1,7 @@
 {
   "source_id": "simpel_monsters",
-  "last_attempt_status": "failure",
-  "last_attempt_at": "2026-12-22T02:26:59+00:00",
-  "last_success_at": "2026-12-18T23:56:42+00:00",
-  "detail": "Simpel Monsters: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden."
+  "last_attempt_status": "success",
+  "last_attempt_at": "2026-12-22T09:45:07+00:00",
+  "last_success_at": "2026-12-22T09:45:07+00:00",
+  "detail": "0 actuele tickers; 5 uitsluitend behouden uit de vorige run; 5 unieke tickers in de DSR-bronlijst."
 }

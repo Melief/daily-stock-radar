@@ -1,10 +1,10 @@
-# DAILY STOCK RADAR — OPERATIONEEL OK
+# DAILY STOCK RADAR — GEDEELTELIJKE DSR
 **Gegevensdatum:** 2026-12-21  
 **Status:** PARTIAL
 
 ## DSR-kwaliteit
-- **Kernkwaliteit:** 81.1/100 — GOED BRUIKBAAR
-- **Datadekking:** 62.2/100 — BEPERKT BRUIKBAAR
+- **Kernkwaliteit:** 50.0/100 — ONVOLDOENDE BASIS
+- **Datadekking:** ONBEKEND/100 — ONBEKEND
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -15,17 +15,17 @@
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | STALE_FALLBACK | 7 | 2026-12-18T19:19:54+00:00 | 74.6 | Finviz fetch step / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
-| Simpel Monsters | CURRENT | 5 | 2026-12-18T23:56:42+00:00 | 70.0 | 5 gevalideerde TradingView-tickers opgehaald. |
-| Follow Thrue | CURRENT | 13 | 2026-12-18T23:57:01+00:00 | 70.0 | 13 gevalideerde TradingView-tickers opgehaald. |
-| Blue Sky | STALE_FALLBACK | 20 | 2026-12-18T19:19:54+00:00 | 74.6 | Blue Sky fetch step / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
+| FV Momentum Darvas | CURRENT | 13 | 2026-12-21T22:16:11+00:00 | 3.6 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 5 | 2026-12-18T23:56:42+00:00 | 73.9 | 5 gevalideerde TradingView-tickers opgehaald. |
+| Follow Thrue | CURRENT | 13 | 2026-12-18T23:57:01+00:00 | 73.9 | 13 gevalideerde TradingView-tickers opgehaald. |
+| Blue Sky | CURRENT | 20 | 2026-12-21T22:16:11+00:00 | 3.6 | Blue Sky fetch step |
 
 ## 3. Long
-Technisch gekwalificeerd: **27**. Fundamenteel PASS: **0**; FAIL: **0**; onbekend: **27**; data: **STALE_FALLBACK**. Goedgekeurd voor verdere Long-beoordeling: **0**.
+Technisch gekwalificeerd: **0**. Fundamenteel PASS: **0**; FAIL: **0**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **0**.
 _Geen kandidaten._
 
 ## 4. Short
-Technisch gekwalificeerd: **0**. IBKR beschikbaar: **1**; IBKR onbekend: **0**.
+Technisch gekwalificeerd: **0**. IBKR beschikbaar: **0**; IBKR onbekend: **0**.
 _Geen kandidaten._
 
 ## Inside Day
@@ -33,61 +33,58 @@ Alle tickers uit de technische DSR-universum; dit is uitsluitend informatief en 
 | Ticker | Koersdatum | Inside Day | Up Day |
 | --- | --- | --- | --- |
 | 008930 | 2026-12-21 | ONBEKEND | ONBEKEND |
-| A | 2026-12-21 | NEE | JA |
-| ANF | 2026-12-21 | NEE | NEE |
-| ARGX | 2026-12-21 | NEE | JA |
-| AUB | 2026-12-21 | NEE | NEE |
-| AVPT | 2026-12-21 | NEE | NEE |
-| CBOE | 2026-12-21 | NEE | JA |
-| CDNA | 2026-12-21 | NEE | JA |
-| DGX | 2026-12-21 | NEE | NEE |
+| A | 2026-12-21 | ONBEKEND | ONBEKEND |
+| ANF | 2026-12-21 | ONBEKEND | ONBEKEND |
+| AUB | 2026-12-21 | ONBEKEND | ONBEKEND |
+| AVPT | 2026-12-21 | ONBEKEND | ONBEKEND |
+| CDNA | 2026-12-21 | ONBEKEND | ONBEKEND |
+| CSCO | 2026-12-21 | ONBEKEND | ONBEKEND |
+| CTAS | 2026-12-21 | ONBEKEND | ONBEKEND |
+| DGX | 2026-12-21 | ONBEKEND | ONBEKEND |
 | DTL | 2026-12-21 | ONBEKEND | ONBEKEND |
-| EXEL | 2026-12-21 | NEE | JA |
-| EXPD | 2026-12-21 | NEE | NEE |
-| EXPO | 2026-12-21 | NEE | NEE |
-| FFIV | 2026-12-21 | JA | NEE |
-| FIGS | 2026-12-21 | JA | NEE |
-| FOX | 2026-12-21 | NEE | JA |
-| FTNT | 2026-12-21 | JA | JA |
-| HNGE | 2026-12-21 | NEE | JA |
-| ICE | 2026-12-21 | JA | JA |
-| ITT | 2026-12-21 | JA | JA |
-| KNSA | 2026-12-21 | NEE | NEE |
-| LH | 2026-12-21 | NEE | NEE |
-| MGNI | 2026-12-21 | NEE | JA |
-| NDAQ | 2026-12-21 | JA | NEE |
-| NUE | 2026-12-21 | NEE | NEE |
-| PBA | 2026-12-21 | NEE | JA |
-| PGNY | 2026-12-21 | NEE | JA |
-| PLMR | 2026-12-21 | NEE | JA |
-| PLTR | 2026-12-21 | NEE | JA |
-| PTGX | 2026-12-21 | NEE | JA |
-| QLYS | 2026-12-21 | NEE | NEE |
-| SHOP | 2026-12-21 | NEE | JA |
-| SLDE | 2026-12-21 | NEE | NEE |
-| SN | 2026-12-21 | NEE | NEE |
-| SONO | 2026-12-21 | NEE | JA |
-| SPG | 2026-12-21 | NEE | NEE |
-| TMO | 2026-12-21 | NEE | JA |
-| TPC | 2026-12-21 | NEE | JA |
+| ETON | 2026-12-21 | ONBEKEND | ONBEKEND |
+| EXEL | 2026-12-21 | ONBEKEND | ONBEKEND |
+| EXPO | 2026-12-21 | ONBEKEND | ONBEKEND |
+| FFIV | 2026-12-21 | ONBEKEND | ONBEKEND |
+| FIGS | 2026-12-21 | ONBEKEND | ONBEKEND |
+| FOX | 2026-12-21 | ONBEKEND | ONBEKEND |
+| FOXA | 2026-12-21 | ONBEKEND | ONBEKEND |
+| FTNT | 2026-12-21 | ONBEKEND | ONBEKEND |
+| GCT | 2026-12-21 | ONBEKEND | ONBEKEND |
+| HNGE | 2026-12-21 | ONBEKEND | ONBEKEND |
+| ITT | 2026-12-21 | ONBEKEND | ONBEKEND |
+| LH | 2026-12-21 | ONBEKEND | ONBEKEND |
+| MGNI | 2026-12-21 | ONBEKEND | ONBEKEND |
+| NDAQ | 2026-12-21 | ONBEKEND | ONBEKEND |
+| NUE | 2026-12-21 | ONBEKEND | ONBEKEND |
+| PBA | 2026-12-21 | ONBEKEND | ONBEKEND |
+| PGNY | 2026-12-21 | ONBEKEND | ONBEKEND |
+| PLMR | 2026-12-21 | ONBEKEND | ONBEKEND |
+| PLTR | 2026-12-21 | ONBEKEND | ONBEKEND |
+| PTGX | 2026-12-21 | ONBEKEND | ONBEKEND |
+| QLYS | 2026-12-21 | ONBEKEND | ONBEKEND |
+| SHOP | 2026-12-21 | ONBEKEND | ONBEKEND |
+| SLDE | 2026-12-21 | ONBEKEND | ONBEKEND |
+| SN | 2026-12-21 | ONBEKEND | ONBEKEND |
+| SONO | 2026-12-21 | ONBEKEND | ONBEKEND |
+| SPG | 2026-12-21 | ONBEKEND | ONBEKEND |
+| TPC | 2026-12-21 | ONBEKEND | ONBEKEND |
 
 ## 5. HA-signalen
 De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.
 Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **1**.
 | Ticker | Sector | Industry | Close | Afstand HA Low % | Pivotleeftijd (dagen) | RVOL 5/21 |
 | --- | --- | --- | --- | --- | --- | --- |
-| PGNY | ONBEKEND | ONBEKEND | 38.32 | 6.0 | 3 | 1.306 |
+| PGNY | Healthcare | Healthcare Plans | 38.32 | 6.0 | 3 | 1.306 |
 Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en SMA50): **0**.
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 4; news UNKNOWN: 3; review vereist: 2.
-Long fundamentals: **STALE_FALLBACK**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
-- **FIGS (LONG):** [FDA Flags Recalled Nutra-Fig Dried Figs Over Aflatoxin Risk — Check Your Pantry - cedarnews.net](https://news.google.com/rss/articles/CBMijAFBVV95cUxPMkNqRmJoLTYtU3dBWUNiZUtINV9VTVp3QjZtbEZWMW16M2YzMk9ZQ2VqNUpGVVdsTFNFSDdXcm9pZm5tUUJ1UjJ5eEhBNHJoeEFnTEpfSW45REFxOTZXRjNwaTlDMWkwcmdiWlRHOE1Jd21CWmFNbUM2VkRNMnJvcWxqbUJvb05Od192Rw?oc=5) — cedarnews.net, 2026-12-20T01:06:43+00:00; signalen: fda, recall
-- **FIGS (LONG):** [Check Your Pantry: FDA Flags Recalled Nutra-Fig Dried Figs Over Aflatoxin Risk - Medical Daily](https://news.google.com/rss/articles/CBMif0FVX3lxTE9kazRVSmVfTlE0NGFNWlU1eG1TcmRxTWNJbTg3MFZTNmhkbFpBQU04QkhQUDgyYkQ2UDVDaEstUVIyVU9WWmlia3dQcVBiTGdCQVFyREl2QzB5aVFEVnBmTThZalVMVEFpekdSbTFtM2xpMzVXeUxKVHpkQWRhMkU?oc=5) — Medical Daily, 2026-12-20T01:00:26+00:00; signalen: fda, recall
-- **PLTR (LONG):** [Why is Palantir stock rising today? Alex Karp's comments, FAA contract news and JPMorgan's PLTR price targ - The Economic Times](https://news.google.com/rss/articles/CBMikAJBVV95cUxNVGdVdEk0TnhxQU1MZXNSUzJTS1hDLVFsNXF2bWVySEZscjk5MmVVa1FXSXdMaXd0SHFiSVp5LThweWlsbXNab01HYWZwYWVXR0Z1RUozWHlvc0JQRXNQWWVRU05NOVVNX2pyLVY0WUdhTVFwUEhoRXRCX0RGSGNRLUVUSUhpUl8yaG5mVVhPSjJHTllXRm00bFBNMDlYQWhuX1ZWS21uazY4ZnZQRHJPNGNEcHhsYXV3Njh6YnAyUEtxSnpEazQ5NXV4cHpaamVSVHZPQUR4Y1VYeGNTMVVvOHRtTl9paFJvNDdWWm5uSVJNcEYxTklQM3FlQXR0X3ZBa2c0Y3J5M3NwS05zTHZhbdIBlgJBVV95cUxPa2tONk9hclVfVlQyTVgwSkd3T2hERmtLdzFvc3Z0djdaVm5jeG5HN2EyOGFXSC04TGF4Q3ZoenFxbDBLbktfS3A3VUd6TDdtM3Jsd0VVdjNobUtRUGhBcGN5NTVxZllRVGUtZUlGdEE2bzY2WWJkalFkaDZKMEl1TjhtZFpXbUQ0Ukpxc0tHMjA1eFNDbTR6Y1Mtcm1seVJOclk2ajJudWg4LUd2b1VKRUkwaWxpVkYwQlY5QWJoRmltN3ZORE1UZlVQTzktQS1NVS1HWElMaUJNdlVZeFZoQTRKTDhHVHlLNFlybzdiT01icFhXX3hGVDc1d2xWMVdXV2VZdWQ0Um5jcV9vRkV5bXg5eXVnZw?oc=5) — The Economic Times, 2026-12-21T16:23:07+00:00; signalen: contract
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 0; news UNKNOWN: 0; review vereist: ONBEKEND.
+Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
+_Geen nieuwsitems met de ingestelde event-zoektermen aangetroffen. Dit is geen bewijs dat er geen risico bestaat._
 
 ## 7. Nog niet volledig uitgevoerd
-- Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.
+- Technische Long/Short-scores hebben minder dan 90% datadekking.
 
 De DSR berekent geen pivot, stop-loss of 2R-koersdoel. De weergegeven entrystatus volgt uitsluitend uit de overgebleven selectievoorwaarden.

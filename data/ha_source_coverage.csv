@@ -1,11 +1,17 @@
 source,ticker,ha_row_present,ha_status
+FV Momentum Darvas,ANF,True,OK
+FV Momentum Darvas,CDNA,True,OK
+FV Momentum Darvas,CTAS,True,OK
+FV Momentum Darvas,ETON,True,OK
+FV Momentum Darvas,EXEL,True,OK
 FV Momentum Darvas,FOX,True,OK
+FV Momentum Darvas,FOXA,True,OK
 FV Momentum Darvas,FTNT,True,OK
-FV Momentum Darvas,ICE,True,OK
+FV Momentum Darvas,NDAQ,True,OK
 FV Momentum Darvas,PLTR,True,OK
 FV Momentum Darvas,QLYS,True,OK
 FV Momentum Darvas,SHOP,True,OK
-FV Momentum Darvas,TMO,True,OK
+FV Momentum Darvas,SLDE,True,OK
 Simpel Monsters,AUB,True,OK
 Simpel Monsters,CDNA,True,OK
 Simpel Monsters,DTL,True,ONBEKEND: geen dagkoersen ontvangen
@@ -26,16 +32,16 @@ Follow Thrue,SONO,True,OK
 Follow Thrue,SPG,True,OK
 Blue Sky,A,True,OK
 Blue Sky,ANF,True,OK
-Blue Sky,ARGX,True,OK
 Blue Sky,AVPT,True,OK
-Blue Sky,CBOE,True,OK
+Blue Sky,CDNA,True,OK
+Blue Sky,CSCO,True,OK
 Blue Sky,DGX,True,OK
+Blue Sky,ETON,True,OK
 Blue Sky,EXEL,True,OK
-Blue Sky,EXPD,True,OK
 Blue Sky,FFIV,True,OK
 Blue Sky,FTNT,True,OK
+Blue Sky,GCT,True,OK
 Blue Sky,ITT,True,OK
-Blue Sky,KNSA,True,OK
 Blue Sky,LH,True,OK
 Blue Sky,NUE,True,OK
 Blue Sky,PBA,True,OK

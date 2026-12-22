@@ -1,39 +1,38 @@
 ticker,session_date,inside_day,up_day,status,error
 008930,2026-12-21,,,ONBEKEND,geen OHLC-data ontvangen
-A,2026-12-21,False,True,OK,
-ANF,2026-12-21,False,False,OK,
-ARGX,2026-12-21,False,True,OK,
-AUB,2026-12-21,False,False,OK,
-AVPT,2026-12-21,False,False,OK,
-CBOE,2026-12-21,False,True,OK,
-CDNA,2026-12-21,False,True,OK,
-DGX,2026-12-21,False,False,OK,
+A,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+ANF,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+AUB,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+AVPT,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+CDNA,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+CSCO,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+CTAS,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+DGX,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
 DTL,2026-12-21,,,ONBEKEND,geen OHLC-data ontvangen
-EXEL,2026-12-21,False,True,OK,
-EXPD,2026-12-21,False,False,OK,
-EXPO,2026-12-21,False,False,OK,
-FFIV,2026-12-21,True,False,OK,
-FIGS,2026-12-21,True,False,OK,
-FOX,2026-12-21,False,True,OK,
-FTNT,2026-12-21,True,True,OK,
-HNGE,2026-12-21,False,True,OK,
-ICE,2026-12-21,True,True,OK,
-ITT,2026-12-21,True,True,OK,
-KNSA,2026-12-21,False,False,OK,
-LH,2026-12-21,False,False,OK,
-MGNI,2026-12-21,False,True,OK,
-NDAQ,2026-12-21,True,False,OK,
-NUE,2026-12-21,False,False,OK,
-PBA,2026-12-21,False,True,OK,
-PGNY,2026-12-21,False,True,OK,
-PLMR,2026-12-21,False,True,OK,
-PLTR,2026-12-21,False,True,OK,
-PTGX,2026-12-21,False,True,OK,
-QLYS,2026-12-21,False,False,OK,
-SHOP,2026-12-21,False,True,OK,
-SLDE,2026-12-21,False,False,OK,
-SN,2026-12-21,False,False,OK,
-SONO,2026-12-21,False,True,OK,
-SPG,2026-12-21,False,False,OK,
-TMO,2026-12-21,False,True,OK,
-TPC,2026-12-21,False,True,OK,
+ETON,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+EXEL,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+EXPO,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+FFIV,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+FIGS,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+FOX,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+FOXA,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+FTNT,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+GCT,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+HNGE,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+ITT,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+LH,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+MGNI,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+NDAQ,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+NUE,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+PBA,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+PGNY,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+PLMR,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+PLTR,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+PTGX,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+QLYS,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+SHOP,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+SLDE,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+SN,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+SONO,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+SPG,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"
+TPC,2026-12-21,,,ONBEKEND,"koersdata loopt achter: verwacht 2026-12-21, ontvangen 2026-12-18"

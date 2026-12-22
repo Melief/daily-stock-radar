@@ -1,35 +1,32 @@
 {
   "status": "PARTIAL",
   "ha_pipeline_status": "PARTIAL",
-  "source_status": "PARTIAL",
+  "source_status": "FULL",
   "analysis_status": "PARTIAL",
   "pending_components": [
-    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
+    "Technische Long/Short-scores hebben minder dan 90% datadekking."
   ],
-  "generated_at": "2026-12-21T21:58:11+00:00",
-  "unique_tickers": 38,
+  "generated_at": "2026-12-22T01:53:21+00:00",
+  "unique_tickers": 37,
   "unknown_market_data_tickers": 2,
   "source_count": 4,
   "source_errors": {},
-  "source_warnings": {
-    "FV Momentum Darvas": "STALE_FALLBACK: Finviz fetch step | Laatste refresh mislukte; vorige succesvolle data gebruikt.",
-    "Blue Sky": "STALE_FALLBACK: Blue Sky fetch step | Laatste refresh mislukte; vorige succesvolle data gebruikt."
-  },
+  "source_warnings": {},
   "missing_ha_rows": 0,
   "market_context_status": "FULL",
   "market_context_data_status": "FULL",
   "report_status": "PARTIAL",
   "component_status": {
     "technical_scores": "PARTIAL",
-    "long_fundamentals": "PARTIAL",
+    "long_fundamentals": "FULL",
     "short_borrow": "FULL",
     "candidate_risk_news": "FULL",
     "entry_eligibility": "FULL"
   },
   "quality_scores": {
     "core_quality": {
-      "score": 81.1,
-      "band": "GOED BRUIKBAAR",
+      "score": 50.0,
+      "band": "ONVOLDOENDE BASIS",
       "components": [
         {
           "name": "Marktcontext",
@@ -39,40 +36,20 @@
         {
           "name": "Technische analyse",
           "weight": 25,
-          "coverage_pct": 94.7
+          "coverage_pct": 0.0
         },
         {
           "name": "Bronintegriteit",
           "weight": 15,
-          "coverage_pct": 33.33333333333333
+          "coverage_pct": 66.66666666666666
         }
       ]
     },
     "data_coverage": {
-      "score": 62.2,
-      "band": "BEPERKT BRUIKBAAR",
-      "components": [
-        {
-          "name": "Long fundamentals",
-          "weight": 10,
-          "coverage_pct": 0.0
-        },
-        {
-          "name": "Short borrow",
-          "weight": 10,
-          "coverage_pct": 100.0
-        },
-        {
-          "name": "Risico- en nieuwsdata",
-          "weight": 10,
-          "coverage_pct": 86.5
-        }
-      ]
+      "score": null,
+      "band": "ONBEKEND",
+      "components": []
     }
   },
-  "non_blocking_components": [
-    "Technische analyse: 94.7% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "Long fundamentals: STALE_FALLBACK; PASS=0, FAIL=0, UNKNOWN=27.",
-    "News/event review en risicoverrijking: risk UNKNOWN=4, news UNKNOWN=3, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
-  ]
+  "non_blocking_components": []
 }

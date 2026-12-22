@@ -1,7 +1,7 @@
 {
   "source_id": "follow_thrue",
   "last_attempt_status": "success",
-  "last_attempt_at": "2026-12-22T09:45:26+00:00",
-  "last_success_at": "2026-12-22T09:45:26+00:00",
-  "detail": "12 actuele tickers; 1 uitsluitend behouden uit de vorige run; 13 unieke tickers in de DSR-bronlijst."
+  "last_attempt_at": "2026-12-22T09:47:09+00:00",
+  "last_success_at": "2026-12-22T09:47:09+00:00",
+  "detail": "12 actuele tickers; 0 uitsluitend behouden uit de vorige run; 12 unieke tickers in de DSR-bronlijst."
 }

@@ -3,7 +3,7 @@
 **Status:** PARTIAL
 
 ## DSR-kwaliteit
-- **Kernkwaliteit:** 83.1/100 — GOED BRUIKBAAR
+- **Kernkwaliteit:** 87.3/100 — GOED BRUIKBAAR
 - **Datadekking:** 99.4/100 — ZEER GOED BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
@@ -15,10 +15,10 @@
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 14 | 2026-12-22T03:34:32+00:00 | 6.1 | Finviz fetch step |
-| Simpel Monsters | STALE_FALLBACK | 5 | 2026-12-18T23:56:42+00:00 | 81.7 | Simpel Monsters: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
-| Follow Thrue | CURRENT | 13 | 2026-12-22T02:27:18+00:00 | 7.2 | 13 gevalideerde TradingView-tickers opgehaald. |
-| Blue Sky | CURRENT | 20 | 2026-12-22T03:34:32+00:00 | 6.1 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 14 | 2026-12-22T03:34:32+00:00 | 6.2 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 5 | 2026-12-22T09:45:07+00:00 | 0.0 | 0 actuele tickers; 5 uitsluitend behouden uit de vorige run; 5 unieke tickers in de DSR-bronlijst. |
+| Follow Thrue | CURRENT | 13 | 2026-12-22T09:45:26+00:00 | 0.0 | 12 actuele tickers; 1 uitsluitend behouden uit de vorige run; 13 unieke tickers in de DSR-bronlijst. |
+| Blue Sky | CURRENT | 20 | 2026-12-22T03:34:32+00:00 | 6.2 | Blue Sky fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **30**. Fundamenteel PASS: **29**; FAIL: **1**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **1**.
@@ -92,6 +92,5 @@ Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen
 
 ## 7. Nog niet volledig uitgevoerd
 - Technische Long/Short-scores hebben minder dan 90% datadekking.
-- Bronverversing/dekking bevat waarschuwingen of verouderde bronnen.
 
 De DSR berekent geen pivot, stop-loss of 2R-koersdoel. De weergegeven entrystatus volgt uitsluitend uit de overgebleven selectievoorwaarden.

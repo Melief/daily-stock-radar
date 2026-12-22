@@ -5,7 +5,7 @@
   "session_date": "2026-12-21",
   "quality_scores": {
     "core_quality": {
-      "score": 83.1,
+      "score": 87.3,
       "band": "GOED BRUIKBAAR",
       "components": [
         {
@@ -21,7 +21,7 @@
         {
           "name": "Bronintegriteit",
           "weight": 15,
-          "coverage_pct": 50.0
+          "coverage_pct": 66.66666666666666
         }
       ]
     },
@@ -63,8 +63,7 @@
   "ha_long_signals": 1,
   "ha_short_signals": 0,
   "pending_components": [
-    "Technische Long/Short-scores hebben minder dan 90% datadekking.",
-    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
+    "Technische Long/Short-scores hebben minder dan 90% datadekking."
   ],
   "non_blocking_components": [
     "News/event review en risicoverrijking: risk UNKNOWN=1, news UNKNOWN=0, REVIEW=3; deze optionele gegevens worden niet als PASS behandeld."

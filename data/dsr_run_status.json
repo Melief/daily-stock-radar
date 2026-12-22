@@ -1,20 +1,17 @@
 {
   "status": "PARTIAL",
   "ha_pipeline_status": "PARTIAL",
-  "source_status": "PARTIAL",
+  "source_status": "FULL",
   "analysis_status": "PARTIAL",
   "pending_components": [
-    "Technische Long/Short-scores hebben minder dan 90% datadekking.",
-    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
+    "Technische Long/Short-scores hebben minder dan 90% datadekking."
   ],
-  "generated_at": "2026-12-22T09:41:40+00:00",
+  "generated_at": "2026-12-22T09:46:52+00:00",
   "unique_tickers": 38,
   "unknown_market_data_tickers": 4,
   "source_count": 4,
   "source_errors": {},
-  "source_warnings": {
-    "Simpel Monsters": "STALE_FALLBACK: Simpel Monsters: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. | Laatste refresh mislukte; vorige succesvolle data gebruikt."
-  },
+  "source_warnings": {},
   "missing_ha_rows": 0,
   "market_context_status": "FULL",
   "market_context_data_status": "FULL",
@@ -28,7 +25,7 @@
   },
   "quality_scores": {
     "core_quality": {
-      "score": 83.1,
+      "score": 87.3,
       "band": "GOED BRUIKBAAR",
       "components": [
         {
@@ -44,7 +41,7 @@
         {
           "name": "Bronintegriteit",
           "weight": 15,
-          "coverage_pct": 50.0
+          "coverage_pct": 66.66666666666666
         }
       ]
     },

@@ -4,7 +4,7 @@
 
 ## DSR-kwaliteit
 - **Kernkwaliteit:** 83.1/100 — GOED BRUIKBAAR
-- **Datadekking:** 98.3/100 — ZEER GOED BRUIKBAAR
+- **Datadekking:** 99.4/100 — ZEER GOED BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -15,10 +15,10 @@
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 13 | 2026-12-21T22:16:11+00:00 | 4.2 | Finviz fetch step |
-| Simpel Monsters | STALE_FALLBACK | 5 | 2026-12-18T23:56:42+00:00 | 74.5 | Simpel Monsters: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
-| Follow Thrue | CURRENT | 13 | 2026-12-22T02:27:18+00:00 | 0.0 | 13 gevalideerde TradingView-tickers opgehaald. |
-| Blue Sky | CURRENT | 20 | 2026-12-21T22:16:11+00:00 | 4.2 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 14 | 2026-12-22T03:34:32+00:00 | 6.1 | Finviz fetch step |
+| Simpel Monsters | STALE_FALLBACK | 5 | 2026-12-18T23:56:42+00:00 | 81.7 | Simpel Monsters: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
+| Follow Thrue | CURRENT | 13 | 2026-12-22T02:27:18+00:00 | 7.2 | 13 gevalideerde TradingView-tickers opgehaald. |
+| Blue Sky | CURRENT | 20 | 2026-12-22T03:34:32+00:00 | 6.1 | Blue Sky fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **30**. Fundamenteel PASS: **29**; FAIL: **1**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **1**.
@@ -83,13 +83,12 @@ Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en S
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 2; news UNKNOWN: 1; review vereist: 3.
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 1; news UNKNOWN: 0; review vereist: 3.
 Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
+- **NDAQ (LONG):** [Allient Inc. Enters Into Agreement and Plan of Merger to Acquire Micronix USA, LLC - Nasdaq](https://news.google.com/rss/articles/CBMiowFBVV95cUxQbHdMbW9xaHQ3LW05VnFfendmR1VLc203TG9MTkhJdlkzWnBSZ1JyUHJZQXByWlZHc29QZGx6Y0NTRWFnRldmR0t1UjdIZEcxdllwZ2lxSXY0UDhTeGlWT2h5aVlmaGNkOURfTFRjdmVMODl3T3NnZmJucDV6M29OVGlWVWN1cEtZelRielIzd1lxdXl0aWRLc1Z0MmxqRWJHRmFr?oc=5) — Nasdaq, 2026-12-22T00:08:00+00:00; signalen: merger
 - **NUE (LONG):** [Nucor stock: Q4 earnings outlook points to stronger profit - AD HOC NEWS](https://news.google.com/rss/articles/CBMivAFBVV95cUxOZUxqVEtOekxlQ3lIc1pwZ0xVcFpEcS1WTDZ4T0dLZjFHcEg3WDlDRUtkU1FuN1Q3bzFQVTBXUlpWSVFrc2pHRllVeW9YckpydExSX1hucU1Oek9Jc3duSkpVTkFnQllmdERyQThhc291ZGxKbkVyUW1jNlNIalNTOE42S2dkSWtHRm1BY0dRaXpQVl80dDRNTnB0LUExTHRfUmJhN25zelpBS3JrWE15UkE4MUtyT0pSSm5KMg?oc=5) — AD HOC NEWS, 2026-12-19T10:03:03+00:00; signalen: earnings
 - **NUE (LONG):** [Nucor Projects Strong Q4 Earnings on Steel Mills Unit Strength - Nasdaq](https://news.google.com/rss/articles/CBMilgFBVV95cUxPZmJTSE9NMVRpa2dXQ0RHOXd5RjdPc0lxWm0xM1BNTEFwcXNnVVpvVGNFZ1plM3N1ZFA5Q09fdXh1OEJZQWZZUXFmejFDMmdUZnhwby1fdDd3QmRpS3RkN2hpWTNzTHBoaGtMRTh6eUViQVFjSnBfWjNXbFppTUZxVmNreFpON3JXSzJxWE5vTkxoVFl4dlE?oc=5) — Nasdaq, 2026-12-18T13:57:00+00:00; signalen: earnings
 - **PGNY (LONG):** [Progyny downgraded by Canaccord Genuity with a new price target - Quantisnow](https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbVJ0c3Z1WWJqMS1JRU1VNTdPaVZkVVB3UWt1WmtDSEhpejhWenpIbnpyd0xBNnd2QWFyRzhxcGwzaE1BR3psaURBT1ZjbUJrTHBaLXM0N3JQMHBnYVNLblZqSjZ6cXZFckNfNWFlUC1IYzlqd3BIVUFGQ0dVcXl1VmJ0TnFxbjFmZXduVWlBSTZaM3hVb3lFd3h2SGRLcVFDNjQ3SWE5VXVDdw?oc=5) — Quantisnow, 2026-12-18T12:55:37+00:00; signalen: downgrade
-- **PLTR (LONG):** [Palantir Technologies Inc: Accelerating AI Adoption Drives Earnings Growth Amid Rising Geographic Concentration and Compensation Costs - kalkine.ca](https://news.google.com/rss/articles/CBMi_AFBVV95cUxQaXIwOUk1SktsbVpLV1RFLXpBTWdxVkM5NFVuNXRDU3llVnhhUzA4UFFOS09hQkNMMzlVNGJ6c0MtNVU5WjV4Tk52eFh0ejlKSTVnRWgya2xWR19DUVR4RzhycXZOT1VGT09Lb3A4bVRxUWFPT3VXdFhhSXlpMjhmZ2F5Z2xvTVFDSlgtaVRTTUZ1T1JPaVJ0Mnp4OHBSMVhOSG1MU3huUWI4V0lVME9WaUJmalF3WmxyZDFMRzVFX29GZ21XcU1mVlNSMHRzcnc0dllPME1TNlBibHJfSjNhVW8xNThPQzRfMkQ0b042YkVCcEdiVEtDV0dmbWQ?oc=5) — kalkine.ca, 2026-12-21T15:14:59+00:00; signalen: earnings
-- **PLTR (LONG):** [Palantir Technologies Inc: Accelerating AI Adoption Drives Earnings Growth Amid Rising Geographic Concentration and Compensation Costs - Kalkine](https://news.google.com/rss/articles/CBMiggJBVV95cUxNck1wS2ZHQzlnNk03aVhPdXRuUVJKczJkTnRNajZPUV85aDZzTTNNQ3dDcE5DT3hYUU05MFpQNWVKc3Fjbk9rZVN3RndKMkhQbktZT2h4eEc2VEIxdHBSa2hXUktkQVFIeUtmSjFER0pyRjV0VUdWaVZlWEt5aDU1eDJDR2pLek1PSFNUd3hFNWMxTmRROHpSbE5mY09pRUJsaWVuS0pONDQya183QTVFMWh3TVY2Tkxkbmd6Z1ItWkdLTVJQTlNjNWdVVkEwdkhZWnNWeHR6THU3aFlTREpvbWhiWGo2dVVjRDBZdU1OX2daS0tUZEdKbTBsREkzLXp1VHc?oc=5) — Kalkine, 2026-12-21T14:14:08+00:00; signalen: earnings
 
 ## 7. Nog niet volledig uitgevoerd
 - Technische Long/Short-scores hebben minder dan 90% datadekking.

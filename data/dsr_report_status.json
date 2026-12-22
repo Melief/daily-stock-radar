@@ -26,7 +26,7 @@
       ]
     },
     "data_coverage": {
-      "score": 98.3,
+      "score": 99.4,
       "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
@@ -42,7 +42,7 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 95.0
+          "coverage_pct": 98.3
         }
       ]
     }
@@ -53,8 +53,8 @@
   "unresolved_fundamental_unknown": [],
   "short_borrow_status": "FULL",
   "candidate_risk_news_status": "FULL",
-  "candidate_risk_unknown": 2,
-  "candidate_news_unknown": 1,
+  "candidate_risk_unknown": 1,
+  "candidate_news_unknown": 0,
   "long_technical_candidates": 30,
   "long_approved_candidates": 1,
   "short_technical_candidates": 0,
@@ -67,6 +67,6 @@
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
   ],
   "non_blocking_components": [
-    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=1, REVIEW=3; deze optionele gegevens worden niet als PASS behandeld."
+    "News/event review en risicoverrijking: risk UNKNOWN=1, news UNKNOWN=0, REVIEW=3; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

@@ -1,5 +1,5 @@
 source,source_id,status,last_attempt_at,last_success_at,age_hours,included,ticker_count,detail
-FV Momentum Darvas,fv_momentum_darvas,CURRENT,2026-12-21T22:16:11+00:00,2026-12-21T22:16:11+00:00,4.2,True,13,Finviz fetch step
-Simpel Monsters,simpel_monsters,STALE_FALLBACK,2026-12-22T02:26:59+00:00,2026-12-18T23:56:42+00:00,74.5,True,5,Simpel Monsters: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. | Laatste refresh mislukte; vorige succesvolle data gebruikt.
-Follow Thrue,follow_thrue,CURRENT,2026-12-22T02:27:18+00:00,2026-12-22T02:27:18+00:00,0.0,True,13,13 gevalideerde TradingView-tickers opgehaald.
-Blue Sky,blue_sky,CURRENT,2026-12-21T22:16:11+00:00,2026-12-21T22:16:11+00:00,4.2,True,20,Blue Sky fetch step
+FV Momentum Darvas,fv_momentum_darvas,CURRENT,2026-12-22T03:34:32+00:00,2026-12-22T03:34:32+00:00,6.1,True,14,Finviz fetch step
+Simpel Monsters,simpel_monsters,STALE_FALLBACK,2026-12-22T02:26:59+00:00,2026-12-18T23:56:42+00:00,81.7,True,5,Simpel Monsters: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. | Laatste refresh mislukte; vorige succesvolle data gebruikt.
+Follow Thrue,follow_thrue,CURRENT,2026-12-22T02:27:18+00:00,2026-12-22T02:27:18+00:00,7.2,True,13,13 gevalideerde TradingView-tickers opgehaald.
+Blue Sky,blue_sky,CURRENT,2026-12-22T03:34:32+00:00,2026-12-22T03:34:32+00:00,6.1,True,20,Blue Sky fetch step

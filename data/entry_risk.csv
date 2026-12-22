@@ -16,13 +16,13 @@ FTNT,LONG,Technology,Software - Infrastructure,Blue Sky;FV Momentum Darvas,4.0,U
 GCT,LONG,Technology,Software - Infrastructure,Blue Sky,4.0,UP,False,False,0.46,WATCHLIST_LONG_CONDITIONS,68.56,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-21
 HNGE,LONG,Healthcare,Health Information Services,Follow Thrue,4.0,UP,True,True,6.19,WATCHLIST_LONG_CONDITIONS,133.05,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-21
 ITT,LONG,Industrials,Specialty Industrial Machinery,Blue Sky,3.0,UP,True,True,1.95,WATCHLIST_LONG_CONDITIONS,229.67,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-21
-LH,LONG,Healthcare,Diagnostics & Research,Blue Sky,3.0,UP,False,False,0.25,WATCHLIST_LONG_CONDITIONS,380.49,,UNKNOWN,WATCHLIST: Long-voorwaarden ontbreken,2026-12-21
+LH,LONG,Healthcare,Diagnostics & Research,Blue Sky;FV Momentum Darvas,3.0,UP,False,False,0.25,WATCHLIST_LONG_CONDITIONS,380.49,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-21
 MGNI,LONG,Communication Services,Advertising Agencies,Follow Thrue,5.0,UP,True,True,4.39,WATCHLIST_LONG_CONDITIONS,33.19,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-21
-NDAQ,LONG,Financial Services,Financial Data & Stock Exchanges,FV Momentum Darvas,4.0,UP,True,True,0.92,WATCHLIST_LONG_CONDITIONS,112.27,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-21
+NDAQ,LONG,Financial Services,Financial Data & Stock Exchanges,FV Momentum Darvas,4.0,UP,True,True,0.92,WATCHLIST_LONG_CONDITIONS,112.27,,REVIEW,WATCHLIST: Long-voorwaarden ontbreken,2026-12-21
 NUE,LONG,Basic Materials,Steel,Blue Sky,4.0,UP,True,True,3.32,WATCHLIST_LONG_CONDITIONS,265.7,,REVIEW,WATCHLIST: Long-voorwaarden ontbreken,2026-12-21
 PBA,LONG,Energy,Oil & Gas Midstream,Blue Sky,5.0,UP,True,True,2.07,WATCHLIST_LONG_CONDITIONS,51.44,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-21
 PGNY,LONG,Healthcare,Healthcare Plans,Follow Thrue,4.0,UP,True,True,4.26,WATCHLIST_LONG_CONDITIONS,38.32,,REVIEW,WATCHLIST: Long-voorwaarden ontbreken,2026-12-21
-PLTR,LONG,Technology,Software - Infrastructure,FV Momentum Darvas,4.0,UP,True,True,7.8,WATCHLIST_LONG_CONDITIONS,207.04,,REVIEW,WATCHLIST: Long-voorwaarden ontbreken,2026-12-21
+PLTR,LONG,Technology,Software - Infrastructure,FV Momentum Darvas,4.0,UP,True,True,7.8,WATCHLIST_LONG_CONDITIONS,207.04,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-21
 PTGX,LONG,Healthcare,Biotechnology,Blue Sky,4.0,DOWN,False,False,0.83,WATCHLIST_LONG_CONDITIONS,147.39,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-21
 QLYS,LONG,Technology,Software - Infrastructure,Blue Sky;FV Momentum Darvas;Follow Thrue,5.0,UP,False,False,0.81,WATCHLIST_LONG_CONDITIONS,233.96,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-21
 SHOP,LONG,Technology,Software - Application,FV Momentum Darvas,5.0,UP,False,False,5.64,WATCHLIST_LONG_CONDITIONS,173.65,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-21

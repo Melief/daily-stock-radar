@@ -5,14 +5,12 @@
   "checked": 30,
   "unknown": 0,
   "history_unknown": 0,
-  "risk_unknown": 2,
-  "news_unknown": 1,
+  "risk_unknown": 1,
+  "news_unknown": 0,
   "review_required": 3,
   "long_candidates": 29,
   "short_candidates": 1,
-  "errors": [
-    "LH: HTTP Error 429: Too Many Requests"
-  ],
+  "errors": [],
   "limitations": [
     "NO_RESULTS betekent geen geïndexeerde Google News RSS-resultaten binnen 7 dagen; het bewijst niet dat er geen nieuws of gebeurtenisrisico bestaat.",
     "Short interest, days-to-cover, ATR en gaps zijn bronafhankelijke ruwe gegevens; er worden geen niet-afgesproken risicodrempels toegepast.",

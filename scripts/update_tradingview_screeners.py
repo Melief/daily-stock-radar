@@ -30,7 +30,7 @@ DATA_DIR.mkdir(exist_ok=True)
 
 
 def has_screener_results(captured):
-    return any(isinstance(result, list) and bool(result) for result in captured)
+    return any((isinstance(result, list) and bool(result)) or is_valid_empty_payload(result) for result in captured)
 
 
 def ensure_results_visible(label, visible_text, has_results=False):
@@ -46,25 +46,53 @@ def ensure_results_visible(label, visible_text, has_results=False):
         )
 
 
-def save_rows(label, rows):
-    valid_empty_payload = (
-        isinstance(rows, dict)
-        and type(rows.get("totalCount")) is int
-        and rows.get("totalCount") == 0
-        and isinstance(rows.get("symbols"), list)
-        and not rows.get("symbols")
-        and isinstance(rows.get("data"), list)
-        and all(
-            isinstance(row, dict)
-            and isinstance(row.get("rawValues"), list)
-            and not row.get("rawValues")
-            for row in rows.get("data")
-        )
+def read_ticker_rows(path):
+    if not path.exists():
+        return []
+    with path.open(encoding="utf-8-sig", newline="") as f:
+        return list(csv.DictReader(f))
+
+
+def write_ticker_rows(path, rows):
+    temporary = path.with_suffix(path.suffix + ".tmp")
+    with temporary.open("w", newline="", encoding="utf-8-sig") as f:
+        writer = csv.DictWriter(f, fieldnames=["ticker", "exchange", "symbol", "description", "retrieved_at"])
+        writer.writeheader()
+        writer.writerows(rows)
+    temporary.replace(path)
+
+
+def unique_ticker_rows(*groups):
+    result, seen = [], set()
+    for group in groups:
+        for row in group:
+            ticker = str(row.get("ticker", "")).strip().upper()
+            if ticker and ticker not in seen:
+                seen.add(ticker)
+                result.append(row)
+    return result
+
+
+def is_valid_empty_payload(payload):
+    return (
+        isinstance(payload, dict)
+        and type(payload.get("totalCount")) is int
+        and payload.get("totalCount") == 0
+        and isinstance(payload.get("symbols"), list) and not payload["symbols"]
+        and isinstance(payload.get("data"), list)
+        and all(isinstance(row, dict) and isinstance(row.get("rawValues"), list)
+                and not row["rawValues"] for row in payload["data"])
     )
+
+
+def save_rows(label, rows):
+    explicit_empty = is_valid_empty_payload(rows)
     if isinstance(rows, dict):
-        rows = rows.get("symbols") or rows.get("data") or []
+        rows = [] if explicit_empty else (rows.get("symbols") or rows.get("data") or [])
     slug = re.sub(r"[^a-z0-9]+", "_", label.lower()).strip("_")
     output = DATA_DIR / f"{slug}_tickers.csv"
+    current_path = DATA_DIR / f"{slug}_current.csv"
+    previous_path = DATA_DIR / f"{slug}_previous.csv"
     retrieved_at = datetime.now(ZoneInfo("Europe/Amsterdam")).isoformat(timespec="seconds")
     parsed = []
 
@@ -77,47 +105,39 @@ def save_rows(label, rows):
         else:
             ticker = symbol
         ticker = ticker.strip().upper()
-        if not ticker or ticker in {"TICKER", "SYMBOL", "NONE", "NAN"}:
-            return
-        parsed.append([ticker, str(exchange or "").strip(), symbol, str(description or "").strip(), retrieved_at])
+        if ticker and ticker not in {"TICKER", "SYMBOL", "NONE", "NAN"}:
+            parsed.append({"ticker": ticker, "exchange": str(exchange or "").strip(),
+                           "symbol": symbol, "description": str(description or "").strip(),
+                           "retrieved_at": retrieved_at})
 
     for row in rows:
         if isinstance(row, str):
             add_symbol(row)
-            continue
-        if not isinstance(row, dict):
-            continue
-        symbol = row.get("s") or row.get("symbol") or row.get("ticker") or ""
-        if symbol:
-            add_symbol(symbol, row.get("description", ""), row.get("exchange", ""))
-            continue
-        raw_values = row.get("rawValues")
-        if isinstance(raw_values, list):
-            for value in raw_values:
-                if isinstance(value, dict):
-                    name = value.get("name") or value.get("symbol") or value.get("ticker")
-                    exchange = value.get("exchange", "")
-                    if name:
-                        add_symbol(f"{exchange}:{name}" if exchange else name,
-                                   value.get("description", ""), exchange)
+        elif isinstance(row, dict):
+            symbol = row.get("s") or row.get("symbol") or row.get("ticker") or ""
+            if symbol:
+                add_symbol(symbol, row.get("description", ""), row.get("exchange", ""))
+            elif isinstance(row.get("rawValues"), list):
+                for value in row["rawValues"]:
+                    if isinstance(value, dict):
+                        name = value.get("name") or value.get("symbol") or value.get("ticker")
+                        exchange = value.get("exchange", "")
+                        if name:
+                            add_symbol(f"{exchange}:{name}" if exchange else name,
+                                       value.get("description", ""), exchange)
 
-    # Remove duplicates without changing the source's ordering.
-    unique = []
-    seen = set()
-    for item in parsed:
-        key = item[0]
-        if key not in seen:
-            seen.add(key)
-            unique.append(item)
-    if not unique and not valid_empty_payload:
-        raise RuntimeError(f"{label}: TradingView retourneerde {len(rows)} records maar geen herkenbare tickers; bestaand CSV-bestand blijft behouden.")
-    with output.open("w", newline="", encoding="utf-8-sig") as f:
-        writer = csv.writer(f)
-        writer.writerow(["ticker", "exchange", "symbol", "description", "retrieved_at"])
-        writer.writerows(unique)
-    print(f"{label}: {len(unique)} gevalideerde tickers -> {output.relative_to(ROOT)}")
+    current_rows = unique_ticker_rows(parsed)
+    if not current_rows and not explicit_empty:
+        raise RuntimeError(f"{label}: TradingView retourneerde geen herkenbare tickers; bestaande snapshots blijven behouden.")
+
+    # First rollout seeds from the existing validated CSV; later runs rotate actual snapshots.
+    prior_rows = read_ticker_rows(current_path) if current_path.exists() else read_ticker_rows(output)
+    write_ticker_rows(previous_path, prior_rows)
+    write_ticker_rows(current_path, current_rows)
+    merged = unique_ticker_rows(current_rows, prior_rows)
+    write_ticker_rows(output, merged)
+    print(f"{label}: {len(current_rows)} actueel + {len(merged)-len(current_rows)} alleen vorige run = {len(merged)} unieke tickers.")
     return output
-
 
 def retrieve_screener(context, label, url):
     captured = []
@@ -156,7 +176,7 @@ def retrieve_screener(context, label, url):
                         ]
                     if isinstance(symbols, list) and symbols:
                         captured.append(symbols)
-                    elif payload.get("totalCount") == 0:
+                    elif is_valid_empty_payload(payload):
                         captured.append(payload)
                     elif rows:
                         captured.append(rows)
@@ -204,7 +224,8 @@ def retrieve_screener(context, label, url):
         output = save_rows(label, captured[-1])
         with output.open(encoding="utf-8-sig", newline="") as f:
             ticker_count = sum(1 for _ in csv.DictReader(f))
-        record_status(source_id, "success", f"{ticker_count} gevalideerde TradingView-tickers opgehaald.")
+        current_count = len(read_ticker_rows(DATA_DIR / f"{re.sub(r'[^a-z0-9]+', '_', label.lower()).strip('_')}_current.csv"))
+        record_status(source_id, "success", f"{current_count} actuele tickers; {ticker_count-current_count} uitsluitend behouden uit de vorige run; {ticker_count} unieke tickers in de DSR-bronlijst.")
     except Exception as exc:
         record_status(source_id, "failure", str(exc))
         raise

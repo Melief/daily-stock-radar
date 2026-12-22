@@ -1,7 +1,21 @@
 {
   "status": "FULL",
-  "candidate_count": 0,
-  "checked": 0,
+  "status_scope": "HISTORICAL_PRICE",
+  "candidate_count": 30,
+  "checked": 30,
   "unknown": 0,
-  "detail": "Geen volledig gekwalificeerde Long- of Short-kandidaten."
+  "history_unknown": 0,
+  "risk_unknown": 2,
+  "news_unknown": 1,
+  "review_required": 3,
+  "long_candidates": 29,
+  "short_candidates": 1,
+  "errors": [
+    "LH: HTTP Error 429: Too Many Requests"
+  ],
+  "limitations": [
+    "NO_RESULTS betekent geen geïndexeerde Google News RSS-resultaten binnen 7 dagen; het bewijst niet dat er geen nieuws of gebeurtenisrisico bestaat.",
+    "Short interest, days-to-cover, ATR en gaps zijn bronafhankelijke ruwe gegevens; er worden geen niet-afgesproken risicodrempels toegepast.",
+    "Nieuws-, short-interest- en earningsgegevens blijven afzonderlijke verrijkingen; UNKNOWN wordt expliciet gerapporteerd en nooit als PASS behandeld."
+  ]
 }

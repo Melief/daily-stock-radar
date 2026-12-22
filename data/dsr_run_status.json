@@ -1,17 +1,20 @@
 {
   "status": "PARTIAL",
   "ha_pipeline_status": "PARTIAL",
-  "source_status": "FULL",
+  "source_status": "PARTIAL",
   "analysis_status": "PARTIAL",
   "pending_components": [
-    "Technische Long/Short-scores hebben minder dan 90% datadekking."
+    "Technische Long/Short-scores hebben minder dan 90% datadekking.",
+    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
   ],
-  "generated_at": "2026-12-22T01:53:21+00:00",
-  "unique_tickers": 37,
-  "unknown_market_data_tickers": 2,
+  "generated_at": "2026-12-22T02:28:26+00:00",
+  "unique_tickers": 38,
+  "unknown_market_data_tickers": 4,
   "source_count": 4,
   "source_errors": {},
-  "source_warnings": {},
+  "source_warnings": {
+    "Simpel Monsters": "STALE_FALLBACK: Simpel Monsters: TradingView verbergt screenerresultaten achter een login; laatste gevalideerde CSV blijft behouden. | Laatste refresh mislukte; vorige succesvolle data gebruikt."
+  },
   "missing_ha_rows": 0,
   "market_context_status": "FULL",
   "market_context_data_status": "FULL",
@@ -25,8 +28,8 @@
   },
   "quality_scores": {
     "core_quality": {
-      "score": 50.0,
-      "band": "ONVOLDOENDE BASIS",
+      "score": 83.1,
+      "band": "GOED BRUIKBAAR",
       "components": [
         {
           "name": "Marktcontext",
@@ -36,20 +39,38 @@
         {
           "name": "Technische analyse",
           "weight": 25,
-          "coverage_pct": 0.0
+          "coverage_pct": 89.5
         },
         {
           "name": "Bronintegriteit",
           "weight": 15,
-          "coverage_pct": 66.66666666666666
+          "coverage_pct": 50.0
         }
       ]
     },
     "data_coverage": {
-      "score": null,
-      "band": "ONBEKEND",
-      "components": []
+      "score": 98.3,
+      "band": "ZEER GOED BRUIKBAAR",
+      "components": [
+        {
+          "name": "Long fundamentals",
+          "weight": 10,
+          "coverage_pct": 100.0
+        },
+        {
+          "name": "Short borrow",
+          "weight": 10,
+          "coverage_pct": 100.0
+        },
+        {
+          "name": "Risico- en nieuwsdata",
+          "weight": 10,
+          "coverage_pct": 95.0
+        }
+      ]
     }
   },
-  "non_blocking_components": []
+  "non_blocking_components": [
+    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=1, REVIEW=3; deze optionele gegevens worden niet als PASS behandeld."
+  ]
 }

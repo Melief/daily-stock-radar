@@ -1,47 +1,34 @@
 source,ticker,ha_row_present,ha_status
-FV Momentum Darvas,ANF,True,OK_INTRADAY
-FV Momentum Darvas,CDNA,True,OK_INTRADAY
-FV Momentum Darvas,CTAS,True,OK_INTRADAY
-FV Momentum Darvas,ETON,True,OK_INTRADAY
-FV Momentum Darvas,EXEL,True,OK_INTRADAY
-FV Momentum Darvas,FOX,True,OK_INTRADAY
-FV Momentum Darvas,FOXA,True,OK_INTRADAY
-FV Momentum Darvas,FTNT,True,OK_INTRADAY
-FV Momentum Darvas,LH,True,OK_INTRADAY
-FV Momentum Darvas,NDAQ,True,OK_INTRADAY
-FV Momentum Darvas,PLTR,True,OK_INTRADAY
-FV Momentum Darvas,QLYS,True,OK_INTRADAY
-FV Momentum Darvas,SHOP,True,OK_INTRADAY
-FV Momentum Darvas,SLDE,True,OK_INTRADAY
+FV Momentum Darvas,ATEN,True,OK
 Follow Thrue,028050,True,ONBEKEND: geen dagkoersen ontvangen
-Follow Thrue,AVPT,True,OK_INTRADAY
-Follow Thrue,FIGS,True,OK_INTRADAY
+Follow Thrue,AVPT,True,OK
+Follow Thrue,FIGS,True,OK
 Follow Thrue,G24,True,ONBEKEND: geen dagkoersen ontvangen
-Follow Thrue,HNGE,True,OK_INTRADAY
-Follow Thrue,MGNI,True,OK_INTRADAY
-Follow Thrue,PGNY,True,OK_INTRADAY
-Follow Thrue,PLMR,True,OK_INTRADAY
-Follow Thrue,QLYS,True,OK_INTRADAY
-Follow Thrue,SN,True,OK_INTRADAY
-Follow Thrue,SONO,True,OK_INTRADAY
+Follow Thrue,HNGE,True,OK
+Follow Thrue,MGNI,True,OK
+Follow Thrue,PGNY,True,OK
+Follow Thrue,PLMR,True,OK
+Follow Thrue,QLYS,True,OK
+Follow Thrue,SN,True,OK
+Follow Thrue,SONO,True,OK
 Follow Thrue,SOP,True,ONBEKEND: geen dagkoersen ontvangen
-Blue Sky,A,True,OK_INTRADAY
-Blue Sky,ANF,True,OK_INTRADAY
-Blue Sky,AVPT,True,OK_INTRADAY
-Blue Sky,CDNA,True,OK_INTRADAY
-Blue Sky,CSCO,True,OK_INTRADAY
-Blue Sky,DGX,True,OK_INTRADAY
-Blue Sky,ETON,True,OK_INTRADAY
-Blue Sky,EXEL,True,OK_INTRADAY
-Blue Sky,FFIV,True,OK_INTRADAY
-Blue Sky,FTNT,True,OK_INTRADAY
-Blue Sky,GCT,True,OK_INTRADAY
-Blue Sky,ITT,True,OK_INTRADAY
-Blue Sky,LH,True,OK_INTRADAY
-Blue Sky,NUE,True,OK_INTRADAY
-Blue Sky,PBA,True,OK_INTRADAY
-Blue Sky,PTGX,True,OK_INTRADAY
-Blue Sky,QLYS,True,OK_INTRADAY
-Blue Sky,SLDE,True,OK_INTRADAY
-Blue Sky,SN,True,OK_INTRADAY
-Blue Sky,TPC,True,OK_INTRADAY
+Blue Sky,A,True,OK
+Blue Sky,ANET,True,OK
+Blue Sky,ANF,True,OK
+Blue Sky,ARGX,True,OK
+Blue Sky,ATEN,True,OK
+Blue Sky,AVPT,True,OK
+Blue Sky,CBOE,True,OK
+Blue Sky,CSCO,True,OK
+Blue Sky,DGX,True,OK
+Blue Sky,FFIV,True,OK
+Blue Sky,FTNT,True,OK
+Blue Sky,GCT,True,OK
+Blue Sky,HAFN,True,OK
+Blue Sky,LH,True,OK
+Blue Sky,NUE,True,OK
+Blue Sky,PBA,True,OK
+Blue Sky,PTGX,True,OK
+Blue Sky,QLYS,True,OK
+Blue Sky,SLDE,True,OK
+Blue Sky,TPC,True,OK

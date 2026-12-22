@@ -4,8 +4,8 @@
   "source_status": "FULL",
   "analysis_status": "PARTIAL",
   "pending_components": [],
-  "generated_at": "2026-12-22T20:15:13+00:00",
-  "unique_tickers": 35,
+  "generated_at": "2026-12-22T23:58:15+00:00",
+  "unique_tickers": 30,
   "unknown_market_data_tickers": 3,
   "source_count": 4,
   "source_errors": {},
@@ -16,14 +16,14 @@
   "report_status": "FULL",
   "component_status": {
     "technical_scores": "PARTIAL",
-    "long_fundamentals": "FULL",
+    "long_fundamentals": "PARTIAL",
     "short_borrow": "FULL",
     "candidate_risk_news": "FULL",
     "entry_eligibility": "FULL"
   },
   "quality_scores": {
     "core_quality": {
-      "score": 88.1,
+      "score": 87.5,
       "band": "GOED BRUIKBAAR",
       "components": [
         {
@@ -34,7 +34,7 @@
         {
           "name": "Technische analyse",
           "weight": 25,
-          "coverage_pct": 91.4
+          "coverage_pct": 90.0
         },
         {
           "name": "Bronintegriteit",
@@ -44,24 +44,30 @@
       ]
     },
     "data_coverage": {
-      "score": 96.4,
+      "score": 98.5,
       "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
           "name": "Long fundamentals",
+          "weight": 10,
+          "coverage_pct": 95.5
+        },
+        {
+          "name": "Short borrow",
           "weight": 10,
           "coverage_pct": 100.0
         },
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 92.9
+          "coverage_pct": 100.0
         }
       ]
     }
   },
   "non_blocking_components": [
-    "Technische analyse: 91.4% datadekking; 3 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=2, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
+    "Technische analyse: 90.0% datadekking; 3 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
+    "Long fundamentals: CURRENT; PASS=20, FAIL=1, UNKNOWN=1.",
+    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

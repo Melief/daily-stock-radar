@@ -73,8 +73,6 @@ jobs:
           git add data/simpel_monsters_tickers.csv data/follow_thrue_tickers.csv
           git add data/simpel_monsters_current.csv data/simpel_monsters_previous.csv
           git add data/follow_thrue_current.csv data/follow_thrue_previous.csv
-          git add data/simpel_monsters_current.csv data/simpel_monsters_previous.csv
-          git add data/follow_thrue_current.csv data/follow_thrue_previous.csv
           if compgen -G "data/source_status/*.json" > /dev/null; then
             git add data/source_status/*.json
           fi

@@ -1,10 +1,10 @@
-# DAILY STOCK RADAR — GEDEELTELIJKE DSR
+# DAILY STOCK RADAR — OPERATIONEEL OK
 **Gegevensdatum:** 2026-12-21  
-**Status:** PARTIAL
+**Status:** OK
 
 ## DSR-kwaliteit
-- **Kernkwaliteit:** 87.3/100 — GOED BRUIKBAAR
-- **Datadekking:** 99.4/100 — ZEER GOED BRUIKBAAR
+- **Kernkwaliteit:** 88.1/100 — GOED BRUIKBAAR
+- **Datadekking:** 100.0/100 — ZEER GOED BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -16,8 +16,8 @@
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
 | FV Momentum Darvas | CURRENT | 14 | 2026-12-22T03:34:32+00:00 | 6.2 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 5 | 2026-12-22T09:45:07+00:00 | 0.0 | 0 actuele tickers; 5 uitsluitend behouden uit de vorige run; 5 unieke tickers in de DSR-bronlijst. |
-| Follow Thrue | CURRENT | 13 | 2026-12-22T09:45:26+00:00 | 0.0 | 12 actuele tickers; 1 uitsluitend behouden uit de vorige run; 13 unieke tickers in de DSR-bronlijst. |
+| Simpel Monsters | CURRENT | 0 | 2026-12-22T09:46:51+00:00 | 0.0 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
+| Follow Thrue | CURRENT | 12 | 2026-12-22T09:47:09+00:00 | 0.0 | 12 actuele tickers; 0 uitsluitend behouden uit de vorige run; 12 unieke tickers in de DSR-bronlijst. |
 | Blue Sky | CURRENT | 20 | 2026-12-22T03:34:32+00:00 | 6.2 | Blue Sky fetch step |
 
 ## 3. Long
@@ -27,7 +27,7 @@ Technisch gekwalificeerd: **30**. Fundamenteel PASS: **29**; FAIL: **1**; onbeke
 | FOX | FV Momentum Darvas | Communication Services | Entertainment | UP | NEE | 5 | 62.25/61.38 · BULLISH +1.41% WIDENING | ENTRYWAARDIG | 3.02 | 4.48 | 64.13 | 68.175 | 🔴 94.1% █████████░ | 68.175 | 🟢 94.1% █████████░ | 1.327 | CHECKED | ENTRYWAARDIG |
 
 ## 4. Short
-Technisch gekwalificeerd: **0**. IBKR beschikbaar: **1**; IBKR onbekend: **0**.
+Technisch gekwalificeerd: **0**. IBKR beschikbaar: **0**; IBKR onbekend: **0**.
 _Geen kandidaten._
 
 ## Inside Day
@@ -37,13 +37,11 @@ Alle tickers uit de technische DSR-universum; dit is uitsluitend informatief en 
 | 028050 | 2026-12-21 | ONBEKEND | ONBEKEND |
 | A | 2026-12-21 | NEE | JA |
 | ANF | 2026-12-21 | NEE | NEE |
-| AUB | 2026-12-21 | NEE | NEE |
 | AVPT | 2026-12-21 | NEE | NEE |
 | CDNA | 2026-12-21 | NEE | JA |
 | CSCO | 2026-12-21 | NEE | JA |
 | CTAS | 2026-12-21 | NEE | NEE |
 | DGX | 2026-12-21 | NEE | NEE |
-| DTL | 2026-12-21 | ONBEKEND | ONBEKEND |
 | ETON | 2026-12-21 | NEE | NEE |
 | EXEL | 2026-12-21 | NEE | NEE |
 | FFIV | 2026-12-21 | JA | NEE |
@@ -70,7 +68,6 @@ Alle tickers uit de technische DSR-universum; dit is uitsluitend informatief en 
 | SN | 2026-12-21 | NEE | NEE |
 | SONO | 2026-12-21 | NEE | JA |
 | SOP | 2026-12-21 | ONBEKEND | ONBEKEND |
-| SPG | 2026-12-21 | NEE | NEE |
 | TPC | 2026-12-21 | NEE | JA |
 
 ## 5. HA-signalen
@@ -83,14 +80,13 @@ Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en S
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 1; news UNKNOWN: 0; review vereist: 3.
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 0; news UNKNOWN: 0; review vereist: 3.
 Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
-- **NDAQ (LONG):** [Allient Inc. Enters Into Agreement and Plan of Merger to Acquire Micronix USA, LLC - Nasdaq](https://news.google.com/rss/articles/CBMiowFBVV95cUxQbHdMbW9xaHQ3LW05VnFfendmR1VLc203TG9MTkhJdlkzWnBSZ1JyUHJZQXByWlZHc29QZGx6Y0NTRWFnRldmR0t1UjdIZEcxdllwZ2lxSXY0UDhTeGlWT2h5aVlmaGNkOURfTFRjdmVMODl3T3NnZmJucDV6M29OVGlWVWN1cEtZelRielIzd1lxdXl0aWRLc1Z0MmxqRWJHRmFr?oc=5) — Nasdaq, 2026-12-22T00:08:00+00:00; signalen: merger
+- **NDAQ (LONG):** [TPG Mortgage Investment Trust, Inc. Completes Acquisition of Cherry Hill Mortgage Investment Corporation - Nasdaq](https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVHFBSTFaekJzN0tuc0pCRklpYkFQVm81TS10VjN0T2ZfS3pYWHJaVFR0Vy13M1dHVHhJeU1CZWFLRnZmYWJTR0YtOEYyUFdIcC0zUWdIZXdTVFBjcWxWYmRENzZvOHVOUDNFMHh3LVNmT3NiVk9WNmQzd01sY3FVU1I0MUJJS21ua0k3ZGRVNUZ3R0VHaDYzb0RLbTJ2QmhCTXMwVGQ4Wi14WTdtRXpXSVVjcWVhZ0lCRktB?oc=5) — Nasdaq, 2026-12-22T00:28:00+00:00; signalen: acquisition
 - **NUE (LONG):** [Nucor stock: Q4 earnings outlook points to stronger profit - AD HOC NEWS](https://news.google.com/rss/articles/CBMivAFBVV95cUxOZUxqVEtOekxlQ3lIc1pwZ0xVcFpEcS1WTDZ4T0dLZjFHcEg3WDlDRUtkU1FuN1Q3bzFQVTBXUlpWSVFrc2pHRllVeW9YckpydExSX1hucU1Oek9Jc3duSkpVTkFnQllmdERyQThhc291ZGxKbkVyUW1jNlNIalNTOE42S2dkSWtHRm1BY0dRaXpQVl80dDRNTnB0LUExTHRfUmJhN25zelpBS3JrWE15UkE4MUtyT0pSSm5KMg?oc=5) — AD HOC NEWS, 2026-12-19T10:03:03+00:00; signalen: earnings
 - **NUE (LONG):** [Nucor Projects Strong Q4 Earnings on Steel Mills Unit Strength - Nasdaq](https://news.google.com/rss/articles/CBMilgFBVV95cUxPZmJTSE9NMVRpa2dXQ0RHOXd5RjdPc0lxWm0xM1BNTEFwcXNnVVpvVGNFZ1plM3N1ZFA5Q09fdXh1OEJZQWZZUXFmejFDMmdUZnhwby1fdDd3QmRpS3RkN2hpWTNzTHBoaGtMRTh6eUViQVFjSnBfWjNXbFppTUZxVmNreFpON3JXSzJxWE5vTkxoVFl4dlE?oc=5) — Nasdaq, 2026-12-18T13:57:00+00:00; signalen: earnings
 - **PGNY (LONG):** [Progyny downgraded by Canaccord Genuity with a new price target - Quantisnow](https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbVJ0c3Z1WWJqMS1JRU1VNTdPaVZkVVB3UWt1WmtDSEhpejhWenpIbnpyd0xBNnd2QWFyRzhxcGwzaE1BR3psaURBT1ZjbUJrTHBaLXM0N3JQMHBnYVNLblZqSjZ6cXZFckNfNWFlUC1IYzlqd3BIVUFGQ0dVcXl1VmJ0TnFxbjFmZXduVWlBSTZaM3hVb3lFd3h2SGRLcVFDNjQ3SWE5VXVDdw?oc=5) — Quantisnow, 2026-12-18T12:55:37+00:00; signalen: downgrade
 
 ## 7. Nog niet volledig uitgevoerd
-- Technische Long/Short-scores hebben minder dan 90% datadekking.
 
 De DSR berekent geen pivot, stop-loss of 2R-koersdoel. De weergegeven entrystatus volgt uitsluitend uit de overgebleven selectievoorwaarden.

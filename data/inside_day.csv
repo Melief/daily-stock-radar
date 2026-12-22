@@ -2,13 +2,11 @@ ticker,session_date,inside_day,up_day,status,error
 028050,2026-12-21,,,ONBEKEND,geen OHLC-data ontvangen
 A,2026-12-21,False,True,OK,
 ANF,2026-12-21,False,False,OK,
-AUB,2026-12-21,False,False,OK,
 AVPT,2026-12-21,False,False,OK,
 CDNA,2026-12-21,False,True,OK,
 CSCO,2026-12-21,False,True,OK,
 CTAS,2026-12-21,False,False,OK,
 DGX,2026-12-21,False,False,OK,
-DTL,2026-12-21,,,ONBEKEND,geen OHLC-data ontvangen
 ETON,2026-12-21,False,False,OK,
 EXEL,2026-12-21,False,False,OK,
 FFIV,2026-12-21,True,False,OK,
@@ -35,5 +33,4 @@ SLDE,2026-12-21,False,False,OK,
 SN,2026-12-21,False,False,OK,
 SONO,2026-12-21,False,True,OK,
 SOP,2026-12-21,,,ONBEKEND,geen OHLC-data ontvangen
-SPG,2026-12-21,False,False,OK,
 TPC,2026-12-21,False,True,OK,

@@ -4,7 +4,7 @@
 
 ## DSR-kwaliteit
 - **Kernkwaliteit:** 88.1/100 — GOED BRUIKBAAR
-- **Datadekking:** 100.0/100 — ZEER GOED BRUIKBAAR
+- **Datadekking:** 96.4/100 — ZEER GOED BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -15,16 +15,16 @@
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 14 | 2026-12-22T03:34:32+00:00 | 6.2 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 0 | 2026-12-22T09:46:51+00:00 | 0.0 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
-| Follow Thrue | CURRENT | 12 | 2026-12-22T09:47:09+00:00 | 0.0 | 12 actuele tickers; 0 uitsluitend behouden uit de vorige run; 12 unieke tickers in de DSR-bronlijst. |
-| Blue Sky | CURRENT | 20 | 2026-12-22T03:34:32+00:00 | 6.2 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 14 | 2026-12-22T03:34:32+00:00 | 16.7 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 0 | 2026-12-22T09:46:51+00:00 | 10.5 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
+| Follow Thrue | CURRENT | 12 | 2026-12-22T09:47:09+00:00 | 10.5 | 12 actuele tickers; 0 uitsluitend behouden uit de vorige run; 12 unieke tickers in de DSR-bronlijst. |
+| Blue Sky | CURRENT | 20 | 2026-12-22T03:34:32+00:00 | 16.7 | Blue Sky fetch step |
 
 ## 3. Long
-Technisch gekwalificeerd: **30**. Fundamenteel PASS: **29**; FAIL: **1**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **1**.
+Technisch gekwalificeerd: **30**. Fundamenteel PASS: **28**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **1**.
 | Ticker | Bron | Sector | Industry | HA | Inside Day + Up Day | Score | EMA8/21 | Entrystatus | Afstand EMA8 % | Afstand EMA21 % | Koers | 52w high (prior) | Afstand % | ATH (prior) | Afstand % | RVOL 5/21 | Nieuws | Actie |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FOX | FV Momentum Darvas | Communication Services | Entertainment | UP | NEE | 5 | 62.25/61.38 · BULLISH +1.41% WIDENING | ENTRYWAARDIG | 3.02 | 4.48 | 64.13 | 68.175 | 🔴 94.1% █████████░ | 68.175 | 🟢 94.1% █████████░ | 1.327 | CHECKED | ENTRYWAARDIG |
+| FOXA | FV Momentum Darvas | Communication Services | Entertainment | UP | NEE | 4 | 69.65/68.64 · BULLISH +1.47% WIDENING | ENTRYWAARDIG | 3.03 | 4.55 | 71.76 | 76.39 | 🔴 93.9% █████████░ | 76.39 | 🟢 93.9% █████████░ | 1.164 | CHECKED | ENTRYWAARDIG |
 
 ## 4. Short
 Technisch gekwalificeerd: **0**. IBKR beschikbaar: **0**; IBKR onbekend: **0**.
@@ -75,17 +75,15 @@ De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt
 Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **1**.
 | Ticker | Sector | Industry | Close | Afstand HA Low % | Pivotleeftijd (dagen) | RVOL 5/21 |
 | --- | --- | --- | --- | --- | --- | --- |
-| PGNY | Healthcare | Healthcare Plans | 38.32 | 6.0 | 3 | 1.311 |
+| PGNY | Healthcare | Healthcare Plans | 38.415 | 3.5 | 4 | 1.311 |
 Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en SMA50): **0**.
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 0; news UNKNOWN: 0; review vereist: 3.
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 2; news UNKNOWN: 2; review vereist: 2.
 Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
-- **NDAQ (LONG):** [TPG Mortgage Investment Trust, Inc. Completes Acquisition of Cherry Hill Mortgage Investment Corporation - Nasdaq](https://news.google.com/rss/articles/CBMiuwFBVV95cUxPVHFBSTFaekJzN0tuc0pCRklpYkFQVm81TS10VjN0T2ZfS3pYWHJaVFR0Vy13M1dHVHhJeU1CZWFLRnZmYWJTR0YtOEYyUFdIcC0zUWdIZXdTVFBjcWxWYmRENzZvOHVOUDNFMHh3LVNmT3NiVk9WNmQzd01sY3FVU1I0MUJJS21ua0k3ZGRVNUZ3R0VHaDYzb0RLbTJ2QmhCTXMwVGQ4Wi14WTdtRXpXSVVjcWVhZ0lCRktB?oc=5) — Nasdaq, 2026-12-22T00:28:00+00:00; signalen: acquisition
-- **NUE (LONG):** [Nucor stock: Q4 earnings outlook points to stronger profit - AD HOC NEWS](https://news.google.com/rss/articles/CBMivAFBVV95cUxOZUxqVEtOekxlQ3lIc1pwZ0xVcFpEcS1WTDZ4T0dLZjFHcEg3WDlDRUtkU1FuN1Q3bzFQVTBXUlpWSVFrc2pHRllVeW9YckpydExSX1hucU1Oek9Jc3duSkpVTkFnQllmdERyQThhc291ZGxKbkVyUW1jNlNIalNTOE42S2dkSWtHRm1BY0dRaXpQVl80dDRNTnB0LUExTHRfUmJhN25zelpBS3JrWE15UkE4MUtyT0pSSm5KMg?oc=5) — AD HOC NEWS, 2026-12-19T10:03:03+00:00; signalen: earnings
-- **NUE (LONG):** [Nucor Projects Strong Q4 Earnings on Steel Mills Unit Strength - Nasdaq](https://news.google.com/rss/articles/CBMilgFBVV95cUxPZmJTSE9NMVRpa2dXQ0RHOXd5RjdPc0lxWm0xM1BNTEFwcXNnVVpvVGNFZ1plM3N1ZFA5Q09fdXh1OEJZQWZZUXFmejFDMmdUZnhwby1fdDd3QmRpS3RkN2hpWTNzTHBoaGtMRTh6eUViQVFjSnBfWjNXbFppTUZxVmNreFpON3JXSzJxWE5vTkxoVFl4dlE?oc=5) — Nasdaq, 2026-12-18T13:57:00+00:00; signalen: earnings
-- **PGNY (LONG):** [Progyny downgraded by Canaccord Genuity with a new price target - Quantisnow](https://news.google.com/rss/articles/CBMiqgFBVV95cUxPbVJ0c3Z1WWJqMS1JRU1VNTdPaVZkVVB3UWt1WmtDSEhpejhWenpIbnpyd0xBNnd2QWFyRzhxcGwzaE1BR3psaURBT1ZjbUJrTHBaLXM0N3JQMHBnYVNLblZqSjZ6cXZFckNfNWFlUC1IYzlqd3BIVUFGQ0dVcXl1VmJ0TnFxbjFmZXduVWlBSTZaM3hVb3lFd3h2SGRLcVFDNjQ3SWE5VXVDdw?oc=5) — Quantisnow, 2026-12-18T12:55:37+00:00; signalen: downgrade
+- **ANF (LONG):** [Abercrombie & Fitch: A Tough 2027 Setup Behind The Tariff-Boosted Earnings (Downgrade) - Seeking Alpha](https://news.google.com/rss/articles/CBMiygFBVV95cUxNSG1BNm5kdzREc1BaOEM0QWlTZHJZb2FQTG5YcTJxSkFNd3hpN0hXM3dXS3FtU2lnNjE1QXZObjNWSVZjMEVLdkNZcUplazRCaGZVVllXUGtWY2stRXpyWlQycW84ODNjQXgwTXgxSmw4cTVtWHVhQXgxLTktVGhYUkN3em1YYjBxSlVadl91bVRtYy1XVEM1eS1iZ01fNjlsZWJEMzFXenZkbFFPQzZtSVNYdG1TMmNidW5LRHphQ01vSExKU2lmaW1n?oc=5) — Seeking Alpha, 2026-12-22T13:40:24+00:00; signalen: earnings, downgrade
+- **NDAQ (LONG):** [Allient Inc. Enters Into Agreement and Plan of Merger to Acquire Micronix USA, LLC - Nasdaq](https://news.google.com/rss/articles/CBMiowFBVV95cUxQbHdMbW9xaHQ3LW05VnFfendmR1VLc203TG9MTkhJdlkzWnBSZ1JyUHJZQXByWlZHc29QZGx6Y0NTRWFnRldmR0t1UjdIZEcxdllwZ2lxSXY0UDhTeGlWT2h5aVlmaGNkOURfTFRjdmVMODl3T3NnZmJucDV6M29OVGlWVWN1cEtZelRielIzd1lxdXl0aWRLc1Z0MmxqRWJHRmFr?oc=5) — Nasdaq, 2026-12-22T00:08:00+00:00; signalen: merger
 
 ## 7. Nog niet volledig uitgevoerd
 

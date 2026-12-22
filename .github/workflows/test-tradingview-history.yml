@@ -1,0 +1,29 @@
+name: Test TradingView ticker history
+
+on:
+  pull_request:
+    paths:
+      - "scripts/update_tradingview_screeners.py"
+      - "tests/test_tradingview_partial_refresh.py"
+      - ".github/workflows/test-tradingview-history.yml"
+  push:
+    branches:
+      - "fix/tradingview-one-session-retention"
+    paths:
+      - "scripts/update_tradingview_screeners.py"
+      - "tests/test_tradingview_partial_refresh.py"
+      - ".github/workflows/test-tradingview-history.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  test-tradingview-history:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run TradingView source tests
+        run: python -m unittest tests.test_tradingview_partial_refresh -v

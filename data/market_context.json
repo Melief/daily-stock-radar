@@ -1,8 +1,27 @@
 {
-  "status": "PARTIAL",
-  "data_status": "PARTIAL",
+  "status": "FULL",
+  "data_status": "FULL",
   "session_date": "2026-12-22",
   "symbols": {
+    "SPX": {
+      "symbol": "^GSPC",
+      "date": "2026-12-22",
+      "close": 7318.0698,
+      "sma20": 7220.1155,
+      "sma50": 7419.9916,
+      "ema8": 7216.4205,
+      "ema21": 7237.021,
+      "ema_gap_pct": -0.285,
+      "ema_gap_direction": "NARROWING",
+      "ema_momentum_status": "NEUTRAL",
+      "close_above_sma20": true,
+      "close_above_sma50": false,
+      "position": "GEMENGD",
+      "sma_alignment": "BEARISH",
+      "momentum_5d_pct": 6.16,
+      "momentum_21d_pct": 5.9,
+      "status": "OK"
+    },
     "QQQ": {
       "symbol": "QQQ",
       "date": "2026-12-22",
@@ -23,11 +42,9 @@
       "status": "OK"
     }
   },
-  "qqq_minus_spx_momentum_21d_pct": null,
-  "market_regime": "ONBEKEND",
-  "errors": {
-    "SPX": "koersdata loopt achter: verwacht 2026-12-22, ontvangen 2026-12-21"
-  },
+  "qqq_minus_spx_momentum_21d_pct": 4.08,
+  "market_regime": "NEUTRAAL",
+  "errors": {},
   "limitations": [
     "Marktregime is bepaald op basis van SPX en QQQ ten opzichte van SMA20 en SMA50."
   ]

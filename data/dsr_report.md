@@ -1,10 +1,10 @@
-# DAILY STOCK RADAR — OPERATIONEEL OK
+# DAILY STOCK RADAR — GEDEELTELIJKE DSR
 **Gegevensdatum:** 2026-12-22  
-**Status:** OK
+**Status:** PARTIAL
 
 ## DSR-kwaliteit
-- **Kernkwaliteit:** 87.5/100 — GOED BRUIKBAAR
-- **Datadekking:** 98.5/100 — ZEER GOED BRUIKBAAR
+- **Kernkwaliteit:** 50.0/100 — ONVOLDOENDE BASIS
+- **Datadekking:** ONBEKEND/100 — ONBEKEND
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -15,55 +15,59 @@
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 1 | 2026-12-22T20:35:57+00:00 | 3.4 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 0 | 2026-12-22T09:46:51+00:00 | 14.2 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
-| Follow Thrue | CURRENT | 12 | 2026-12-22T09:47:09+00:00 | 14.2 | 12 actuele tickers; 0 uitsluitend behouden uit de vorige run; 12 unieke tickers in de DSR-bronlijst. |
-| Blue Sky | CURRENT | 20 | 2026-12-22T20:35:57+00:00 | 3.4 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 11 | 2026-12-23T00:48:40+00:00 | 0.3 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 0 | 2026-12-23T00:48:40+00:00 | 0.3 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
+| Follow Thrue | CURRENT | 16 | 2026-12-23T00:48:59+00:00 | 0.3 | 12 actuele tickers; 4 uitsluitend behouden uit de vorige run; 16 unieke tickers in de DSR-bronlijst. |
+| Blue Sky | CURRENT | 20 | 2026-12-23T00:48:40+00:00 | 0.3 | Blue Sky fetch step |
 
 ## 3. Long
-Technisch gekwalificeerd: **22**. Fundamenteel PASS: **20**; FAIL: **1**; onbekend: **1**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **0**. Fundamenteel ONBEKEND (niet goedgekeurd): ANET.
+Technisch gekwalificeerd: **0**. Fundamenteel PASS: **0**; FAIL: **0**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **0**.
 _Geen kandidaten._
 
 ## 4. Short
-Technisch gekwalificeerd: **1**. IBKR beschikbaar: **1**; IBKR onbekend: **0**.
-| Ticker | Bron | Sector | Industry | HA | Score | EMA8/21 | Koers | Borrow | Fee % | Shares | Short float % | DTC | 52w high (prior) | Afstand % | ATH (prior) | Afstand % | Nieuws | Actie |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| HAFN | Blue Sky | Industrials | Marine Shipping | DOWN | 3 | 8.86/9.06 · BEARISH -2.28% WIDENING |  | 8.74 | AVAILABLE | 0.8271 | 350000 | 4.56 | 1.57 | 11.115 | 🔴 78.6% ████████░░ | 11.115 | 🔴 78.6% ████████░░ | CHECKED | ONBEKEND |
+Technisch gekwalificeerd: **0**. IBKR beschikbaar: **0**; IBKR onbekend: **0**.
+_Geen kandidaten._
 
 ## Inside Day
 Alle tickers uit de technische DSR-universum; dit is uitsluitend informatief en verandert Long/Short-selectie niet.
 | Ticker | Koersdatum | Inside Day | Up Day |
 | --- | --- | --- | --- |
 | 028050 | 2026-12-22 | ONBEKEND | ONBEKEND |
-| A | 2026-12-22 | NEE | NEE |
-| ANET | 2026-12-22 | NEE | JA |
-| ANF | 2026-12-22 | JA | JA |
-| ARGX | 2026-12-22 | NEE | JA |
-| ATEN | 2026-12-22 | NEE | JA |
-| AVPT | 2026-12-22 | NEE | JA |
-| CBOE | 2026-12-22 | NEE | JA |
-| CSCO | 2026-12-22 | JA | NEE |
-| DGX | 2026-12-22 | JA | NEE |
-| FFIV | 2026-12-22 | NEE | NEE |
-| FIGS | 2026-12-22 | JA | NEE |
-| FTNT | 2026-12-22 | NEE | JA |
+| A | 2026-12-22 | ONBEKEND | ONBEKEND |
+| ANET | 2026-12-22 | ONBEKEND | ONBEKEND |
+| ANF | 2026-12-22 | ONBEKEND | ONBEKEND |
+| ARGX | 2026-12-22 | ONBEKEND | ONBEKEND |
+| ATEN | 2026-12-22 | ONBEKEND | ONBEKEND |
+| AVPT | 2026-12-22 | ONBEKEND | ONBEKEND |
+| CBOE | 2026-12-22 | ONBEKEND | ONBEKEND |
+| CSCO | 2026-12-22 | ONBEKEND | ONBEKEND |
+| DGX | 2026-12-22 | ONBEKEND | ONBEKEND |
+| EXLS | 2026-12-22 | ONBEKEND | ONBEKEND |
+| EXPO | 2026-12-22 | ONBEKEND | ONBEKEND |
+| FFIV | 2026-12-22 | ONBEKEND | ONBEKEND |
+| FIGS | 2026-12-22 | ONBEKEND | ONBEKEND |
+| FTNT | 2026-12-22 | ONBEKEND | ONBEKEND |
 | G24 | 2026-12-22 | ONBEKEND | ONBEKEND |
-| GCT | 2026-12-22 | NEE | JA |
-| HAFN | 2026-12-22 | NEE | JA |
-| HNGE | 2026-12-22 | NEE | NEE |
-| LH | 2026-12-22 | NEE | NEE |
-| MGNI | 2026-12-22 | NEE | NEE |
-| NUE | 2026-12-22 | JA | JA |
-| PBA | 2026-12-22 | NEE | JA |
-| PGNY | 2026-12-22 | NEE | NEE |
-| PLMR | 2026-12-22 | NEE | NEE |
-| PTGX | 2026-12-22 | NEE | JA |
-| QLYS | 2026-12-22 | NEE | JA |
-| SLDE | 2026-12-22 | NEE | JA |
-| SN | 2026-12-22 | NEE | NEE |
-| SONO | 2026-12-22 | NEE | NEE |
+| GCT | 2026-12-22 | ONBEKEND | ONBEKEND |
+| HAFN | 2026-12-22 | ONBEKEND | ONBEKEND |
+| HNGE | 2026-12-22 | ONBEKEND | ONBEKEND |
+| ICE | 2026-12-22 | ONBEKEND | ONBEKEND |
+| LH | 2026-12-22 | ONBEKEND | ONBEKEND |
+| MGNI | 2026-12-22 | ONBEKEND | ONBEKEND |
+| NDAQ | 2026-12-22 | ONBEKEND | ONBEKEND |
+| NUE | 2026-12-22 | ONBEKEND | ONBEKEND |
+| PBA | 2026-12-22 | ONBEKEND | ONBEKEND |
+| PGNY | 2026-12-22 | ONBEKEND | ONBEKEND |
+| PLMR | 2026-12-22 | ONBEKEND | ONBEKEND |
+| PLTR | 2026-12-22 | ONBEKEND | ONBEKEND |
+| PTGX | 2026-12-22 | ONBEKEND | ONBEKEND |
+| QLYS | 2026-12-22 | ONBEKEND | ONBEKEND |
+| SHOP | 2026-12-22 | ONBEKEND | ONBEKEND |
+| SLDE | 2026-12-22 | ONBEKEND | ONBEKEND |
+| SN | 2026-12-22 | ONBEKEND | ONBEKEND |
+| SONO | 2026-12-22 | ONBEKEND | ONBEKEND |
 | SOP | 2026-12-22 | ONBEKEND | ONBEKEND |
-| TPC | 2026-12-22 | NEE | NEE |
+| TPC | 2026-12-22 | ONBEKEND | ONBEKEND |
 
 ## 5. HA-signalen
 De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.
@@ -75,12 +79,11 @@ Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en S
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 0; news UNKNOWN: 0; review vereist: 2.
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 0; news UNKNOWN: 0; review vereist: ONBEKEND.
 Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
-- **ANF (LONG):** [Abercrombie & Fitch: A Tough 2027 Setup Behind The Tariff-Boosted Earnings (Downgrade) - Seeking Alpha](https://news.google.com/rss/articles/CBMiygFBVV95cUxNSG1BNm5kdzREc1BaOEM0QWlTZHJZb2FQTG5YcTJxSkFNd3hpN0hXM3dXS3FtU2lnNjE1QXZObjNWSVZjMEVLdkNZcUplazRCaGZVVllXUGtWY2stRXpyWlQycW84ODNjQXgwTXgxSmw4cTVtWHVhQXgxLTktVGhYUkN3em1YYjBxSlVadl91bVRtYy1XVEM1eS1iZ01fNjlsZWJEMzFXenZkbFFPQzZtSVNYdG1TMmNidW5LRHphQ01vSExKU2lmaW1n?oc=5) — Seeking Alpha, 2026-12-22T13:40:24+00:00; signalen: earnings, downgrade
-- **NUE (LONG):** [Nucor stock: Q4 earnings outlook points to stronger profit - AD HOC NEWS](https://news.google.com/rss/articles/CBMivAFBVV95cUxOZUxqVEtOekxlQ3lIc1pwZ0xVcFpEcS1WTDZ4T0dLZjFHcEg3WDlDRUtkU1FuN1Q3bzFQVTBXUlpWSVFrc2pHRllVeW9YckpydExSX1hucU1Oek9Jc3duSkpVTkFnQllmdERyQThhc291ZGxKbkVyUW1jNlNIalNTOE42S2dkSWtHRm1BY0dRaXpQVl80dDRNTnB0LUExTHRfUmJhN25zelpBS3JrWE15UkE4MUtyT0pSSm5KMg?oc=5) — AD HOC NEWS, 2026-12-19T10:03:03+00:00; signalen: earnings
-- **NUE (LONG):** [Nucor Projects Strong Q4 Earnings on Steel Mills Unit Strength - Nasdaq](https://news.google.com/rss/articles/CBMilgFBVV95cUxPZmJTSE9NMVRpa2dXQ0RHOXd5RjdPc0lxWm0xM1BNTEFwcXNnVVpvVGNFZ1plM3N1ZFA5Q09fdXh1OEJZQWZZUXFmejFDMmdUZnhwby1fdDd3QmRpS3RkN2hpWTNzTHBoaGtMRTh6eUViQVFjSnBfWjNXbFppTUZxVmNreFpON3JXSzJxWE5vTkxoVFl4dlE?oc=5) — Nasdaq, 2026-12-18T13:57:00+00:00; signalen: earnings
+_Geen nieuwsitems met de ingestelde event-zoektermen aangetroffen. Dit is geen bewijs dat er geen risico bestaat._
 
 ## 7. Nog niet volledig uitgevoerd
+- Technische Long/Short-scores hebben minder dan 90% datadekking.
 
 De DSR berekent geen pivot, stop-loss of 2R-koersdoel. De weergegeven entrystatus volgt uitsluitend uit de overgebleven selectievoorwaarden.

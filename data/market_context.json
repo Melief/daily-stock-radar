@@ -1,14 +1,50 @@
 {
-  "status": "PARTIAL",
-  "data_status": "PARTIAL",
-  "session_date": "2026-12-22",
-  "symbols": {},
-  "qqq_minus_spx_momentum_21d_pct": null,
-  "market_regime": "ONBEKEND",
-  "errors": {
-    "SPX": "$^GSPC: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)",
-    "QQQ": "$QQQ: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)"
+  "status": "FULL",
+  "data_status": "FULL",
+  "session_date": "2026-12-23",
+  "symbols": {
+    "SPX": {
+      "symbol": "^GSPC",
+      "date": "2026-12-23",
+      "close": 7378.4399,
+      "sma20": 7223.134,
+      "sma50": 7421.199,
+      "ema8": 7229.836,
+      "ema21": 7242.5091,
+      "ema_gap_pct": -0.175,
+      "ema_gap_direction": "NARROWING",
+      "ema_momentum_status": "NEUTRAL",
+      "close_above_sma20": true,
+      "close_above_sma50": false,
+      "position": "GEMENGD",
+      "sma_alignment": "BEARISH",
+      "momentum_5d_pct": 7.04,
+      "momentum_21d_pct": 6.77,
+      "status": "OK"
+    },
+    "QQQ": {
+      "symbol": "QQQ",
+      "date": "2026-12-23",
+      "close": 677.26,
+      "sma20": 653.1285,
+      "sma50": 675.2918,
+      "ema8": 662.7372,
+      "ema21": 658.6432,
+      "ema_gap_pct": 0.622,
+      "ema_gap_direction": "WIDENING",
+      "ema_momentum_status": "BULLISH",
+      "close_above_sma20": true,
+      "close_above_sma50": true,
+      "position": "BOVEN_BEIDE",
+      "sma_alignment": "BEARISH",
+      "momentum_5d_pct": 8.1,
+      "momentum_21d_pct": 11.31,
+      "status": "OK"
+    }
   },
+  "qqq_minus_spx_momentum_21d_pct": 4.54,
+  "market_regime": "NEUTRAAL",
+  "errors": {},
   "limitations": [
     "Marktregime is bepaald op basis van SPX en QQQ ten opzichte van SMA20 en SMA50."
   ]

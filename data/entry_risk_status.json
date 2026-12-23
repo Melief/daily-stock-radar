@@ -1,6 +1,7 @@
 {
-  "status": "PARTIAL",
-  "errors": [
-    "No columns to parse from file"
-  ]
+  "status": "FULL",
+  "candidate_count": 22,
+  "long_entry_unknown": 0,
+  "long_entry_eligible": 0,
+  "note": "Entry eligibility requires ordinary Close > Open and Open = Low conditions plus the requirement that price is strictly above EMA8 and EMA21. EMA8 distance is displayed but does not block entry. HA direction is not an entry condition. No pivot, stop-loss, risk or 2R calculations are performed."
 }

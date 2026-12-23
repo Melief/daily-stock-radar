@@ -1,11 +1,25 @@
 source,ticker,ha_row_present,ha_status
+FV Momentum Darvas,ANET,True,OK
+FV Momentum Darvas,ANF,True,OK
 FV Momentum Darvas,ATEN,True,OK
+FV Momentum Darvas,FTNT,True,OK
+FV Momentum Darvas,ICE,True,OK
+FV Momentum Darvas,LH,True,OK
+FV Momentum Darvas,NDAQ,True,OK
+FV Momentum Darvas,PLTR,True,OK
+FV Momentum Darvas,QLYS,True,OK
+FV Momentum Darvas,SHOP,True,OK
+FV Momentum Darvas,SLDE,True,OK
 Follow Thrue,028050,True,ONBEKEND: geen dagkoersen ontvangen
 Follow Thrue,AVPT,True,OK
+Follow Thrue,EXLS,True,OK
+Follow Thrue,EXPO,True,OK
 Follow Thrue,FIGS,True,OK
 Follow Thrue,G24,True,ONBEKEND: geen dagkoersen ontvangen
+Follow Thrue,GCT,True,OK
 Follow Thrue,HNGE,True,OK
 Follow Thrue,MGNI,True,OK
+Follow Thrue,NDAQ,True,OK
 Follow Thrue,PGNY,True,OK
 Follow Thrue,PLMR,True,OK
 Follow Thrue,QLYS,True,OK

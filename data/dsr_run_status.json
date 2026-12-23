@@ -1,73 +1,23 @@
 {
-  "status": "FULL",
+  "status": "PARTIAL",
   "ha_pipeline_status": "PARTIAL",
   "source_status": "FULL",
   "analysis_status": "PARTIAL",
-  "pending_components": [],
-  "generated_at": "2026-12-22T23:58:15+00:00",
-  "unique_tickers": 30,
+  "pending_components": [
+    "SPX/QQQ market context",
+    "Long technical and fundamental selection",
+    "Simply Wall St Financial Health verification for Long",
+    "Short technical selection and borrow/locate risk checks",
+    "News and event checks",
+    "Consolidated daily Long/Short report"
+  ],
+  "generated_at": "2026-12-23T00:50:09+00:00",
+  "unique_tickers": 36,
   "unknown_market_data_tickers": 3,
   "source_count": 4,
   "source_errors": {},
   "source_warnings": {},
   "missing_ha_rows": 0,
-  "market_context_status": "FULL",
-  "market_context_data_status": "FULL",
-  "report_status": "FULL",
-  "component_status": {
-    "technical_scores": "PARTIAL",
-    "long_fundamentals": "PARTIAL",
-    "short_borrow": "FULL",
-    "candidate_risk_news": "FULL",
-    "entry_eligibility": "FULL"
-  },
-  "quality_scores": {
-    "core_quality": {
-      "score": 87.5,
-      "band": "GOED BRUIKBAAR",
-      "components": [
-        {
-          "name": "Marktcontext",
-          "weight": 20,
-          "coverage_pct": 100.0
-        },
-        {
-          "name": "Technische analyse",
-          "weight": 25,
-          "coverage_pct": 90.0
-        },
-        {
-          "name": "Bronintegriteit",
-          "weight": 15,
-          "coverage_pct": 66.66666666666666
-        }
-      ]
-    },
-    "data_coverage": {
-      "score": 98.5,
-      "band": "ZEER GOED BRUIKBAAR",
-      "components": [
-        {
-          "name": "Long fundamentals",
-          "weight": 10,
-          "coverage_pct": 95.5
-        },
-        {
-          "name": "Short borrow",
-          "weight": 10,
-          "coverage_pct": 100.0
-        },
-        {
-          "name": "Risico- en nieuwsdata",
-          "weight": 10,
-          "coverage_pct": 100.0
-        }
-      ]
-    }
-  },
-  "non_blocking_components": [
-    "Technische analyse: 90.0% datadekking; 3 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "Long fundamentals: CURRENT; PASS=20, FAIL=1, UNKNOWN=1.",
-    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
-  ]
+  "market_context_status": "PARTIAL",
+  "market_context_data_status": "PARTIAL"
 }

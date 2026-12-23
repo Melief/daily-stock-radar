@@ -15,10 +15,10 @@
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 11 | 2026-12-23T00:48:40+00:00 | 0.3 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 0 | 2026-12-23T00:48:40+00:00 | 0.3 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
-| Follow Thrue | CURRENT | 16 | 2026-12-23T00:48:59+00:00 | 0.3 | 12 actuele tickers; 4 uitsluitend behouden uit de vorige run; 16 unieke tickers in de DSR-bronlijst. |
-| Blue Sky | CURRENT | 20 | 2026-12-23T00:48:40+00:00 | 0.3 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 11 | 2026-12-23T00:48:40+00:00 | 8.5 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 0 | 2026-12-23T00:48:40+00:00 | 8.5 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
+| Follow Thrue | CURRENT | 16 | 2026-12-23T00:48:59+00:00 | 8.5 | 12 actuele tickers; 4 uitsluitend behouden uit de vorige run; 16 unieke tickers in de DSR-bronlijst. |
+| Blue Sky | CURRENT | 20 | 2026-12-23T00:48:40+00:00 | 8.5 | Blue Sky fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **0**. Fundamenteel PASS: **0**; FAIL: **0**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **0**.

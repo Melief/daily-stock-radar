@@ -1,48 +1,48 @@
 source,ticker,ha_row_present,ha_status
-FV Momentum Darvas,ANET,True,OK
-FV Momentum Darvas,ANF,True,OK
-FV Momentum Darvas,ATEN,True,OK
-FV Momentum Darvas,FTNT,True,OK
-FV Momentum Darvas,ICE,True,OK
-FV Momentum Darvas,LH,True,OK
-FV Momentum Darvas,NDAQ,True,OK
-FV Momentum Darvas,PLTR,True,OK
-FV Momentum Darvas,QLYS,True,OK
-FV Momentum Darvas,SHOP,True,OK
-FV Momentum Darvas,SLDE,True,OK
+FV Momentum Darvas,ANET,True,ONBEKEND: $ANET: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+FV Momentum Darvas,ANF,True,ONBEKEND: $ANF: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+FV Momentum Darvas,ATEN,True,ONBEKEND: $ATEN: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+FV Momentum Darvas,FTNT,True,ONBEKEND: $FTNT: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+FV Momentum Darvas,ICE,True,ONBEKEND: $ICE: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+FV Momentum Darvas,LH,True,ONBEKEND: $LH: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+FV Momentum Darvas,NDAQ,True,ONBEKEND: $NDAQ: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+FV Momentum Darvas,PLTR,True,ONBEKEND: $PLTR: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+FV Momentum Darvas,QLYS,True,ONBEKEND: $QLYS: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+FV Momentum Darvas,SHOP,True,ONBEKEND: $SHOP: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+FV Momentum Darvas,SLDE,True,ONBEKEND: $SLDE: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
 Follow Thrue,028050,True,ONBEKEND: geen dagkoersen ontvangen
-Follow Thrue,AVPT,True,OK
-Follow Thrue,EXLS,True,OK
-Follow Thrue,EXPO,True,OK
-Follow Thrue,FIGS,True,OK
+Follow Thrue,AVPT,True,ONBEKEND: $AVPT: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Follow Thrue,EXLS,True,ONBEKEND: $EXLS: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Follow Thrue,EXPO,True,ONBEKEND: $EXPO: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Follow Thrue,FIGS,True,ONBEKEND: $FIGS: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
 Follow Thrue,G24,True,ONBEKEND: geen dagkoersen ontvangen
-Follow Thrue,GCT,True,OK
-Follow Thrue,HNGE,True,OK
-Follow Thrue,MGNI,True,OK
-Follow Thrue,NDAQ,True,OK
-Follow Thrue,PGNY,True,OK
-Follow Thrue,PLMR,True,OK
-Follow Thrue,QLYS,True,OK
-Follow Thrue,SN,True,OK
-Follow Thrue,SONO,True,OK
+Follow Thrue,GCT,True,ONBEKEND: $GCT: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Follow Thrue,HNGE,True,ONBEKEND: $HNGE: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Follow Thrue,MGNI,True,ONBEKEND: $MGNI: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Follow Thrue,NDAQ,True,ONBEKEND: $NDAQ: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Follow Thrue,PGNY,True,ONBEKEND: $PGNY: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Follow Thrue,PLMR,True,ONBEKEND: $PLMR: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Follow Thrue,QLYS,True,ONBEKEND: $QLYS: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Follow Thrue,SN,True,ONBEKEND: $SN: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Follow Thrue,SONO,True,ONBEKEND: $SONO: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
 Follow Thrue,SOP,True,ONBEKEND: geen dagkoersen ontvangen
-Blue Sky,A,True,OK
-Blue Sky,ANET,True,OK
-Blue Sky,ANF,True,OK
-Blue Sky,ARGX,True,OK
-Blue Sky,ATEN,True,OK
-Blue Sky,AVPT,True,OK
-Blue Sky,CBOE,True,OK
-Blue Sky,CSCO,True,OK
-Blue Sky,DGX,True,OK
-Blue Sky,FFIV,True,OK
-Blue Sky,FTNT,True,OK
-Blue Sky,GCT,True,OK
-Blue Sky,HAFN,True,OK
-Blue Sky,LH,True,OK
-Blue Sky,NUE,True,OK
-Blue Sky,PBA,True,OK
-Blue Sky,PTGX,True,OK
-Blue Sky,QLYS,True,OK
-Blue Sky,SLDE,True,OK
-Blue Sky,TPC,True,OK
+Blue Sky,A,True,ONBEKEND: $A: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,ANET,True,ONBEKEND: $ANET: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,ANF,True,ONBEKEND: $ANF: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,ARGX,True,ONBEKEND: $ARGX: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,ATEN,True,ONBEKEND: $ATEN: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,AVPT,True,ONBEKEND: $AVPT: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,CBOE,True,ONBEKEND: $CBOE: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,CSCO,True,ONBEKEND: $CSCO: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,DGX,True,ONBEKEND: $DGX: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,FFIV,True,ONBEKEND: $FFIV: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,FTNT,True,ONBEKEND: $FTNT: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,GCT,True,ONBEKEND: $GCT: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,HAFN,True,ONBEKEND: $HAFN: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,LH,True,ONBEKEND: $LH: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,NUE,True,ONBEKEND: $NUE: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,PBA,True,ONBEKEND: $PBA: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,PTGX,True,ONBEKEND: $PTGX: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,QLYS,True,ONBEKEND: $QLYS: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,SLDE,True,ONBEKEND: $SLDE: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)
+Blue Sky,TPC,True,ONBEKEND: $TPC: possibly delisted; no price data found  (1d 2026-12-22 -> 2026-12-23)

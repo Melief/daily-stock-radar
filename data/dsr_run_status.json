@@ -4,52 +4,20 @@
   "source_status": "FULL",
   "analysis_status": "PARTIAL",
   "pending_components": [
-    "Technische Long/Short-scores hebben minder dan 90% datadekking."
+    "SPX/QQQ market context",
+    "Long technical and fundamental selection",
+    "Simply Wall St Financial Health verification for Long",
+    "Short technical selection and borrow/locate risk checks",
+    "News and event checks",
+    "Consolidated daily Long/Short report"
   ],
-  "generated_at": "2026-12-23T09:21:41+00:00",
+  "generated_at": "2026-12-23T19:48:01+00:00",
   "unique_tickers": 36,
-  "unknown_market_data_tickers": 3,
+  "unknown_market_data_tickers": 36,
   "source_count": 4,
   "source_errors": {},
   "source_warnings": {},
   "missing_ha_rows": 0,
-  "market_context_status": "FULL",
-  "market_context_data_status": "FULL",
-  "report_status": "PARTIAL",
-  "component_status": {
-    "technical_scores": "PARTIAL",
-    "long_fundamentals": "FULL",
-    "short_borrow": "FULL",
-    "candidate_risk_news": "FULL",
-    "entry_eligibility": "FULL"
-  },
-  "quality_scores": {
-    "core_quality": {
-      "score": 50.0,
-      "band": "ONVOLDOENDE BASIS",
-      "components": [
-        {
-          "name": "Marktcontext",
-          "weight": 20,
-          "coverage_pct": 100.0
-        },
-        {
-          "name": "Technische analyse",
-          "weight": 25,
-          "coverage_pct": 0.0
-        },
-        {
-          "name": "Bronintegriteit",
-          "weight": 15,
-          "coverage_pct": 66.66666666666666
-        }
-      ]
-    },
-    "data_coverage": {
-      "score": null,
-      "band": "ONBEKEND",
-      "components": []
-    }
-  },
-  "non_blocking_components": []
+  "market_context_status": "PARTIAL",
+  "market_context_data_status": "PARTIAL"
 }

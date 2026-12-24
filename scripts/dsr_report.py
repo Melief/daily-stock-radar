@@ -5,6 +5,7 @@ from __future__ import annotations
 import csv
 import json
 from pathlib import Path
+from datetime import datetime, timezone
 
 import pandas as pd
 
@@ -304,6 +305,38 @@ def _table(headers: list[str], rows: list[list[str]]) -> str:
     return "\n".join(lines)
 
 
+def justetf_report_section() -> list[str]:
+    """Show only a recent, complete justETF snapshot; never reuse stale rows."""
+    status = read_json("justetf_top10_1m_status.json")
+    rows = read_csv("justetf_top10_1m.csv")
+    generated_at = status.get("generated_at")
+    try:
+        timestamp = datetime.fromisoformat(str(generated_at).replace("Z", "+00:00"))
+        if timestamp.tzinfo is None:
+            timestamp = timestamp.replace(tzinfo=timezone.utc)
+        age_hours = (datetime.now(timezone.utc) - timestamp.astimezone(timezone.utc)).total_seconds() / 3600
+    except (TypeError, ValueError):
+        age_hours = None
+
+    if status.get("status") != "OK" or len(rows) != 10 or age_hours is None or age_hours < 0 or age_hours > 6:
+        detail = status.get("detail") or "Geen actuele succesvolle brondata."
+        return ["## justETF — Top 10 op 1-maandsrendement", f"_Niet beschikbaar: {clean(detail)} (status/verversing niet actueel; maximaal 6 uur oud vereist)._"]
+
+    table = []
+    for row in rows:
+        table.append([
+            row.get("rank"), row.get("fund_name"),
+            row.get("return_1m_pct") + "%", row.get("return_1y_pct") + "%",
+            row.get("fund_size_m_eur"), row.get("ter_pct") + "%",
+        ])
+    return [
+        "## justETF — Top 10 op 1-maandsrendement",
+        "Gerangschikt binnen de 100 ETF’s op de justETF Top 100-pagina (universum gebaseerd op 1-jaarsrendement). Rendementen in EUR.",
+        f"_Bronstatus OK; {status.get('source_count')} ETF’s verwerkt; opgehaald {timestamp.astimezone(timezone.utc).isoformat()}._",
+        _table(["#", "ETF", "1 maand", "1 jaar", "Fondsomvang (€ mln)", "TER"], table),
+    ]
+
+
 def build_report() -> tuple[str, dict]:
     technical = read_csv("technical_scores.csv")
     ha_rows = read_csv("ha_signals.csv")
@@ -541,6 +574,8 @@ def build_report() -> tuple[str, dict]:
         "",
         "## 1. Marktbeeld",
         *market_lines,
+        "",
+        *justetf_report_section(),
         "",
         "## 2. Brondekking",
         _table(["Bron", "Status", "Tickers", "Laatste succes", "Leeftijd (uur)", "Detail"], source_table_rows),

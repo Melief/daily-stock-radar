@@ -1,7 +1,7 @@
 """Tests for the justETF Top 100 one-month ranking parser."""
 import unittest
 
-from scripts.justetf_top10 import parse_universe
+from scripts.justetf_top10 import parse_universe, rank_top10
 
 
 def sample_html(count=100):
@@ -22,6 +22,12 @@ class JustEtfParserTests(unittest.TestCase):
         self.assertEqual(rows[0]["fund_name"], "ETF 000")
         self.assertEqual(rows[-1]["return_1m_pct"], 9.9)
         self.assertEqual(rows[0]["ter_pct"], 0.2)
+
+    def test_top10_is_sorted_by_monthly_return(self):
+        top = rank_top10(parse_universe(sample_html()))
+        self.assertEqual(len(top), 10)
+        self.assertEqual(top[0]["fund_name"], "ETF 099")
+        self.assertEqual(top[-1]["fund_name"], "ETF 090")
 
     def test_rejects_incomplete_universe(self):
         with self.assertRaisesRegex(ValueError, "Expected 100 unique ETF rows"):

@@ -1,4 +1,5 @@
 source,ticker,ha_row_present,ha_status
+FV Momentum Darvas,FOX,True,OK
 Follow Thrue,028050,True,ONBEKEND: geen dagkoersen ontvangen
 Follow Thrue,ABNB,True,OK
 Follow Thrue,AM,True,OK
@@ -19,22 +20,22 @@ Follow Thrue,SN,True,OK
 Follow Thrue,SOP,True,ONBEKEND: geen dagkoersen ontvangen
 Follow Thrue,TPC,True,OK
 Blue Sky,A,True,OK
-Blue Sky,ANET,True,OK
 Blue Sky,ANF,True,OK
 Blue Sky,ARGX,True,OK
+Blue Sky,ATEN,True,OK
 Blue Sky,ATI,True,OK
 Blue Sky,AVPT,True,OK
 Blue Sky,CBOE,True,OK
-Blue Sky,CSCO,True,OK
 Blue Sky,DGX,True,OK
+Blue Sky,FDX,True,OK
 Blue Sky,FFIV,True,OK
-Blue Sky,HAFN,True,OK
+Blue Sky,GRMN,True,OK
 Blue Sky,HNGE,True,OK
 Blue Sky,KNSA,True,OK
 Blue Sky,LH,True,OK
 Blue Sky,NUE,True,OK
-Blue Sky,PBA,True,OK
+Blue Sky,PLGO,True,OK
 Blue Sky,PTGX,True,OK
 Blue Sky,QLYS,True,OK
-Blue Sky,SLDE,True,OK
 Blue Sky,TPC,True,OK
+Blue Sky,WAB,True,OK

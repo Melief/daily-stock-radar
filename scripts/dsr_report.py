@@ -411,6 +411,26 @@ def build_report() -> tuple[str, dict]:
             f"EMA-status {clean(item.get('ema_momentum_status'))}"
         )
     market_lines.append(f"- **Marktregime:** {clean(market.get('market_regime'))}")
+    justetf = read_json("justetf_top10.json")
+    justetf_status = read_json("justetf_top10_status.json")
+    justetf_rows = []
+    if justetf.get("status") == "CURRENT" and justetf_status.get("status") == "CURRENT":
+        for rank, item in enumerate(justetf.get("etfs", [])[:10], start=1):
+            justetf_rows.append([
+                rank, item.get("name", ""), item.get("fund_size_m_eur", ""),
+                item.get("ter_pct", ""), item.get("one_month_return_pct", ""),
+                item.get("one_year_return_pct", ""),
+            ])
+    if justetf_rows:
+        justetf_section = (
+            "## justETF — Top 10 ETF's op 1-jaarsrendement\\n"
+            + f"Bron: [justETF]({justetf.get('source', 'https://www.justetf.com/en/market-overview/top-100-etfs')}); "
+            + f"opgehaald: {justetf.get('retrieved_at', 'ONBEKEND')}.\\n\\n"
+            + _table(["#", "ETF", "Fondsomvang (mln €)", "TER", "1 maand %", "1 jaar %"], justetf_rows)
+        )
+    else:
+        justetf_section = "## justETF — Top 10 ETF's\\nNiet beschikbaar voor deze run; er wordt geen oude ranking getoond."
+
 
     source_table_rows = []
     for row in source_rows:
@@ -542,7 +562,7 @@ def build_report() -> tuple[str, dict]:
         "## 1. Marktbeeld",
         *market_lines,
         "",
-        "## 2. Brondekking",
+        justetf_section,\n        "",\n        "## 2. Brondekking",
         _table(["Bron", "Status", "Tickers", "Laatste succes", "Leeftijd (uur)", "Detail"], source_table_rows),
         "",
         "## 3. Long",

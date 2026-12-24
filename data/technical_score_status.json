@@ -1,8 +1,8 @@
 {
   "status": "PARTIAL",
   "session_date": "2026-12-23",
-  "total_tickers": 33,
-  "scored": 30,
+  "total_tickers": 34,
+  "scored": 31,
   "unknown": 3,
   "errors": [
     "028050: HA-marktdata ontbreekt",

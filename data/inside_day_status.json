@@ -1,7 +1,7 @@
 {
   "status": "PARTIAL",
-  "ticker_count": 33,
-  "checked": 30,
+  "ticker_count": 34,
+  "checked": 31,
   "unknown": 3,
   "errors": [
     "028050: geen OHLC-data ontvangen",

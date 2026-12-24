@@ -1,6 +1,10 @@
 source,ticker,ha_row_present,ha_status
 Follow Thrue,028050,True,ONBEKEND: geen dagkoersen ontvangen
+Follow Thrue,ABNB,True,OK
+Follow Thrue,AM,True,OK
+Follow Thrue,ANF,True,OK
 Follow Thrue,AVPT,True,OK
+Follow Thrue,CHA,True,OK
 Follow Thrue,EXLS,True,OK
 Follow Thrue,EXPO,True,OK
 Follow Thrue,FIGS,True,OK
@@ -9,12 +13,11 @@ Follow Thrue,GCT,True,OK
 Follow Thrue,HNGE,True,OK
 Follow Thrue,MGNI,True,OK
 Follow Thrue,NDAQ,True,OK
-Follow Thrue,PGNY,True,OK
 Follow Thrue,PLMR,True,OK
 Follow Thrue,QLYS,True,OK
 Follow Thrue,SN,True,OK
-Follow Thrue,SONO,True,OK
 Follow Thrue,SOP,True,ONBEKEND: geen dagkoersen ontvangen
+Follow Thrue,TPC,True,OK
 Blue Sky,A,True,OK
 Blue Sky,ANET,True,OK
 Blue Sky,ANF,True,OK

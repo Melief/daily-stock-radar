@@ -1,19 +1,24 @@
 {
-  "status": "FULL",
+  "status": "PARTIAL",
   "ha_pipeline_status": "PARTIAL",
-  "source_status": "FULL",
+  "source_status": "PARTIAL",
   "analysis_status": "PARTIAL",
-  "pending_components": [],
-  "generated_at": "2026-12-23T23:58:40+00:00",
-  "unique_tickers": 33,
+  "pending_components": [
+    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
+  ],
+  "generated_at": "2026-12-24T00:57:59+00:00",
+  "unique_tickers": 34,
   "unknown_market_data_tickers": 3,
   "source_count": 4,
   "source_errors": {},
-  "source_warnings": {},
+  "source_warnings": {
+    "FV Momentum Darvas": "STALE_FALLBACK: Finviz fetch step | Laatste refresh mislukte; vorige succesvolle data gebruikt.",
+    "Blue Sky": "STALE_FALLBACK: Blue Sky fetch step | Laatste refresh mislukte; vorige succesvolle data gebruikt."
+  },
   "missing_ha_rows": 0,
   "market_context_status": "FULL",
   "market_context_data_status": "FULL",
-  "report_status": "FULL",
+  "report_status": "PARTIAL",
   "component_status": {
     "technical_scores": "PARTIAL",
     "long_fundamentals": "PARTIAL",
@@ -23,7 +28,7 @@
   },
   "quality_scores": {
     "core_quality": {
-      "score": 87.9,
+      "score": 79.7,
       "band": "GOED BRUIKBAAR",
       "components": [
         {
@@ -34,23 +39,23 @@
         {
           "name": "Technische analyse",
           "weight": 25,
-          "coverage_pct": 90.9
+          "coverage_pct": 91.2
         },
         {
           "name": "Bronintegriteit",
           "weight": 15,
-          "coverage_pct": 66.66666666666666
+          "coverage_pct": 33.33333333333333
         }
       ]
     },
     "data_coverage": {
-      "score": 98.6,
+      "score": 98.7,
       "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
           "name": "Long fundamentals",
           "weight": 10,
-          "coverage_pct": 95.7
+          "coverage_pct": 96.2
         },
         {
           "name": "Short borrow",
@@ -66,8 +71,8 @@
     }
   },
   "non_blocking_components": [
-    "Technische analyse: 90.9% datadekking; 3 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "Long fundamentals: CURRENT; PASS=21, FAIL=1, UNKNOWN=1.",
+    "Technische analyse: 91.2% datadekking; 3 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
+    "Long fundamentals: CURRENT; PASS=22, FAIL=3, UNKNOWN=1.",
     "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=3; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

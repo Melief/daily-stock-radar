@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import csv
 import json
-import re
 import sys
 from datetime import datetime, timezone
 from html.parser import HTMLParser
@@ -51,7 +50,9 @@ class TableParser(HTMLParser):
 
 def number(value: str, percent: bool = False) -> float:
     cleaned = value.strip().replace("%", "").replace("€", "").replace(" ", "")
-    cleaned = cleaned.replace(",", "") if "." in cleaned else cleaned.replace(",", ".")
+    # justETF displays fund sizes with comma thousands separators, while percentages use decimals.
+    if not percent:
+        cleaned = cleaned.replace(",", "")
     if cleaned in {"", "-", "–", "—"}:
         raise ValueError(f"Missing numeric value: {value!r}")
     return float(cleaned)

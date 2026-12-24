@@ -65,6 +65,6 @@
   "pending_components": [],
   "non_blocking_components": [
     "Technische analyse: 91.4% datadekking; 3 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=0, REVIEW=1; deze optionele gegevens worden niet als PASS behandeld."
+    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=0, REVIEW=0; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

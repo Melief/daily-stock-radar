@@ -15,10 +15,10 @@
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 1 | 2026-12-24T20:19:44+00:00 | 3.4 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 0 | 2026-12-24T00:56:41+00:00 | 22.8 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
-| Follow Thrue | CURRENT | 19 | 2026-12-24T00:56:59+00:00 | 22.8 | 16 actuele tickers; 3 uitsluitend behouden uit de vorige run; 19 unieke tickers in de DSR-bronlijst. |
-| Blue Sky | CURRENT | 20 | 2026-12-24T20:19:44+00:00 | 3.4 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 1 | 2026-12-24T20:19:44+00:00 | 3.6 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 0 | 2026-12-24T00:56:41+00:00 | 23.0 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
+| Follow Thrue | CURRENT | 19 | 2026-12-24T00:56:59+00:00 | 23.0 | 16 actuele tickers; 3 uitsluitend behouden uit de vorige run; 19 unieke tickers in de DSR-bronlijst. |
+| Blue Sky | CURRENT | 20 | 2026-12-24T20:19:44+00:00 | 3.6 | Blue Sky fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **19**. Fundamenteel PASS: **17**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **1**.
@@ -83,9 +83,9 @@ Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en S
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 2; news UNKNOWN: 0; review vereist: 1.
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 2; news UNKNOWN: 0; review vereist: 0.
 Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
-- **EXPO (LONG):** [Teleconferência de Resultados do 3T26 da Exponent (EXPO): Receita Líquida Sobe 12%, Guidance Elevado - TradingKey](https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBPRW54TlAtUEZfZS1SQVU4Mmw4R01pRnJUZTdJQnRHQ01hYmRNTkZRWUZFazNVdjFUMjNlSklpemJGanJZMERBX2dxeWo1NUFzYTBuMW0zSWhkZzNmWXhabWF2OHlqcHc?oc=5) — TradingKey, 2026-12-22T13:34:29+00:00; signalen: guidance
+_Geen nieuwsitems met de ingestelde event-zoektermen aangetroffen. Dit is geen bewijs dat er geen risico bestaat._
 
 ## 7. Nog niet volledig uitgevoerd
 

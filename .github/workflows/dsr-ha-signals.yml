@@ -57,7 +57,7 @@ jobs:
           cache-dependency-path: requirements-dsr.txt
       - name: Test DSR schedule guard
         run: |
-          python -m py_compile scripts/dsr_schedule_guard.py scripts/ha_signals.py scripts/technical_score.py scripts/entry_risk.py scripts/dsr_report.py scripts/inside_day.py
+          python -m py_compile scripts/dsr_schedule_guard.py scripts/ha_signals.py scripts/technical_score.py scripts/entry_risk.py scripts/dsr_report.py scripts/inside_day.py scripts/justetf_top10.py
           python - <<'PY'
           from scripts.dsr_schedule_guard import should_run
           cases = [
@@ -94,6 +94,9 @@ jobs:
         if: always() && steps.schedule.outputs.run == 'true'
         continue-on-error: true
         run: python scripts/justetf_top10.py
+      - name: Run DSR unit tests
+        if: steps.schedule.outputs.run == 'true'
+        run: python -m unittest discover -s tests
       - name: Calculate Heikin Ashi, SMA20/50 and volume checks
         id: calculate
         if: steps.schedule.outputs.run == 'true'
@@ -197,7 +200,7 @@ jobs:
               # These are generated DSR output snapshots; keep this run's versions.
               while IFS= read -r path; do
                 case "$path" in
-                  data/ha_signals.csv|data/ha_source_coverage.csv|data/dsr_source_status.csv|data/dsr_run_status.json|data/market_context.json|data/technical_scores.csv|data/technical_score_status.json|data/short_borrow.csv|data/short_borrow_status.json|data/long_fundamentals.csv|data/long_fundamental_status.json|data/candidate_risk_news.csv|data/candidate_risk_news_status.json|data/entry_risk.csv|data/entry_risk_status.json|data/dsr_report.md|data/dsr_report_status.json)
+                  data/ha_signals.csv|data/ha_source_coverage.csv|data/dsr_source_status.csv|data/dsr_run_status.json|data/market_context.json|data/technical_scores.csv|data/technical_score_status.json|data/short_borrow.csv|data/short_borrow_status.json|data/long_fundamentals.csv|data/long_fundamental_status.json|data/candidate_risk_news.csv|data/candidate_risk_news_status.json|data/entry_risk.csv|data/entry_risk_status.json|data/justetf_top10_1m.csv|data/justetf_top10_1m_status.json|data/dsr_report.md|data/dsr_report_status.json)
                     git checkout --theirs -- "$path"
                     git add "$path"
                     ;;

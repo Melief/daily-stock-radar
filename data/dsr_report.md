@@ -4,7 +4,7 @@
 
 ## DSR-kwaliteit
 - **Kernkwaliteit:** 79.7/100 — GOED BRUIKBAAR
-- **Datadekking:** 98.7/100 — ZEER GOED BRUIKBAAR
+- **Datadekking:** 97.3/100 — ZEER GOED BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -15,10 +15,10 @@
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | STALE_FALLBACK | 0 | 2026-12-23T20:15:44+00:00 | 4.7 | Finviz fetch step / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
-| Simpel Monsters | CURRENT | 0 | 2026-12-24T00:56:41+00:00 | 0.0 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
-| Follow Thrue | CURRENT | 19 | 2026-12-24T00:56:59+00:00 | 0.0 | 16 actuele tickers; 3 uitsluitend behouden uit de vorige run; 19 unieke tickers in de DSR-bronlijst. |
-| Blue Sky | STALE_FALLBACK | 20 | 2026-12-23T20:15:44+00:00 | 4.7 | Blue Sky fetch step / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
+| FV Momentum Darvas | STALE_FALLBACK | 0 | 2026-12-23T20:15:44+00:00 | 13.4 | Finviz fetch step / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
+| Simpel Monsters | CURRENT | 0 | 2026-12-24T00:56:41+00:00 | 8.7 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
+| Follow Thrue | CURRENT | 19 | 2026-12-24T00:56:59+00:00 | 8.7 | 16 actuele tickers; 3 uitsluitend behouden uit de vorige run; 19 unieke tickers in de DSR-bronlijst. |
+| Blue Sky | STALE_FALLBACK | 20 | 2026-12-23T20:15:44+00:00 | 13.4 | Blue Sky fetch step / Laatste refresh mislukte; vorige succesvolle data gebruikt. |
 
 ## 3. Long
 Technisch gekwalificeerd: **26**. Fundamenteel PASS: **22**; FAIL: **3**; onbekend: **1**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **0**. Fundamenteel ONBEKEND (niet goedgekeurd): ANET.
@@ -56,9 +56,9 @@ Alle tickers uit de technische DSR-universum; dit is uitsluitend informatief en 
 | HAFN | 2026-12-23 | JA | JA |
 | HNGE | 2026-12-23 | NEE | NEE |
 | KNSA | 2026-12-23 | NEE | NEE |
-| LH | 2026-12-23 | JA | JA |
+| LH | 2026-12-23 | NEE | JA |
 | MGNI | 2026-12-23 | NEE | NEE |
-| NDAQ | 2026-12-23 | NEE | NEE |
+| NDAQ | 2026-12-23 | NEE | JA |
 | NUE | 2026-12-23 | NEE | JA |
 | PBA | 2026-12-23 | NEE | JA |
 | PLMR | 2026-12-23 | JA | NEE |
@@ -75,12 +75,12 @@ Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA
 | Ticker | Sector | Industry | Close | Afstand HA Low % | Pivotleeftijd (dagen) | RVOL 5/21 |
 | --- | --- | --- | --- | --- | --- | --- |
 | EXLS | Technology | Information Technology Services | 44.88 | 0.9 | 5 | 1.078 |
-| PLMR | Financial Services | Insurance - Property & Casualty | 173.29 | 1.5 | 5 | 0.978 |
+| PLMR | Financial Services | Insurance - Property & Casualty | 173.29 | 1.5 | 5 | 0.979 |
 Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en SMA50): **0**.
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 0; news UNKNOWN: 0; review vereist: 3.
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 1; news UNKNOWN: 1; review vereist: 3.
 Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
 - **ABNB (LONG):** [Airbnb (ABNB) Surged on Accelerated Booking Growth and Guidance Hike - Yahoo Finance](https://news.google.com/rss/articles/CBMipgFBVV95cUxNYkxzbkdENTN2UFMyNThRMEJYVU5sR2c4Q2daQ2dwaDNxWVFTRVZ6RkFvMFlSVEV0NWpTVE92RW14b3VaanM1aWRUdW5IdUN4aDkwNGNJdldwbXEtQzhGREVraHZPaHlzWUtLT2ZjUWFuNEJXRVV5NDZsSzM5TlMtelJ6MG82T0MtM0wyVTVyNVJ2S1JMdWFmWHl4ZTVFemVUMmpPNXhB?oc=5) — Yahoo Finance, 2026-12-21T16:57:44+00:00; signalen: guidance
 - **EXPO (LONG):** [Teleconferência de Resultados do 3T26 da Exponent (EXPO): Receita Líquida Sobe 12%, Guidance Elevado - TradingKey](https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBPRW54TlAtUEZfZS1SQVU4Mmw4R01pRnJUZTdJQnRHQ01hYmRNTkZRWUZFazNVdjFUMjNlSklpemJGanJZMERBX2dxeWo1NUFzYTBuMW0zSWhkZzNmWXhabWF2OHlqcHc?oc=5) — TradingKey, 2026-12-22T13:34:29+00:00; signalen: guidance

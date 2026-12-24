@@ -18,7 +18,7 @@ MGNI,LONG,Communication Services,Advertising Agencies,Follow Thrue,5.0,DOWN,Fals
 NDAQ,LONG,Financial Services,Financial Data & Stock Exchanges,Follow Thrue,3.0,UP,True,True,1.68,WATCHLIST_LONG_CONDITIONS,114.24,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-23
 NUE,LONG,Basic Materials,Steel,Blue Sky,4.0,UP,True,True,4.2,WATCHLIST_LONG_CONDITIONS,274.08,,REVIEW,WATCHLIST: Long-voorwaarden ontbreken,2026-12-23
 PBA,LONG,Energy,Oil & Gas Midstream,Blue Sky,3.0,UP,True,True,1.97,WATCHLIST_LONG_CONDITIONS,52.02,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-23
-PTGX,LONG,Healthcare,Biotechnology,Blue Sky,4.0,DOWN,False,False,1.41,WATCHLIST_LONG_CONDITIONS,149.18,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-23
-QLYS,LONG,Technology,Software - Infrastructure,Blue Sky;Follow Thrue,3.0,DOWN,False,False,1.25,WATCHLIST_LONG_CONDITIONS,235.85,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-23
+PTGX,LONG,Healthcare,Biotechnology,Blue Sky,4.0,DOWN,False,False,1.41,WATCHLIST_LONG_CONDITIONS,149.18,,UNKNOWN,WATCHLIST: Long-voorwaarden ontbreken,2026-12-23
+QLYS,LONG,Technology,Software - Infrastructure,Blue Sky;Follow Thrue,3.0,UP,False,False,1.25,WATCHLIST_LONG_CONDITIONS,235.85,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-23
 SLDE,LONG,Financial Services,Insurance - Property & Casualty,Blue Sky,3.0,UP,True,True,1.71,WATCHLIST_LONG_CONDITIONS,26.42,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-23
 TPC,LONG,Industrials,Engineering & Construction,Blue Sky;Follow Thrue,5.0,UP,True,True,2.71,WATCHLIST_LONG_CONDITIONS,102.02,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-23

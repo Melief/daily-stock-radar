@@ -6,7 +6,7 @@
   "pending_components": [
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
   ],
-  "generated_at": "2026-12-24T00:57:59+00:00",
+  "generated_at": "2026-12-24T09:38:23+00:00",
   "unique_tickers": 34,
   "unknown_market_data_tickers": 3,
   "source_count": 4,
@@ -49,7 +49,7 @@
       ]
     },
     "data_coverage": {
-      "score": 98.7,
+      "score": 97.3,
       "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
@@ -65,7 +65,7 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 100.0
+          "coverage_pct": 95.7
         }
       ]
     }
@@ -73,6 +73,6 @@
   "non_blocking_components": [
     "Technische analyse: 91.2% datadekking; 3 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
     "Long fundamentals: CURRENT; PASS=22, FAIL=3, UNKNOWN=1.",
-    "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=3; deze optionele gegevens worden niet als PASS behandeld."
+    "News/event review en risicoverrijking: risk UNKNOWN=1, news UNKNOWN=1, REVIEW=3; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

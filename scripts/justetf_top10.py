@@ -90,6 +90,11 @@ def parse_universe(html: str) -> list[dict]:
     return parsed
 
 
+def rank_top10(universe: list[dict]) -> list[dict]:
+    """Rank the supplied Top 100 universe by one-month return, highest first."""
+    return sorted(universe, key=lambda row: row["return_1m_pct"], reverse=True)[:10]
+
+
 def fetch_html() -> str:
     request = Request(
         SOURCE_URL,
@@ -124,9 +129,7 @@ def main() -> int:
     DATA.mkdir(parents=True, exist_ok=True)
     try:
         universe = parse_universe(fetch_html())
-        top10 = sorted(
-            universe, key=lambda row: row["return_1m_pct"], reverse=True
-        )[:10]
+        top10 = rank_top10(universe)
         temporary = CSV_OUTPUT.with_suffix(".csv.tmp")
         with temporary.open("w", encoding="utf-8", newline="") as handle:
             writer = csv.DictWriter(

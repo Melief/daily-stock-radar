@@ -28,6 +28,7 @@ on:
       - "scripts/candidate_risk_news.py"
       - "scripts/inside_day.py"
       - "scripts/dsr_report.py"
+      - "scripts/justetf_top10.py"
       - "scripts/source_status.py"
       - "data/dsr_ticker_sources.json"
       - "data/source_status/*.json"
@@ -128,6 +129,11 @@ jobs:
         if: always() && steps.schedule.outputs.run == 'true' && steps.technical_score.outcome == 'success'
         continue-on-error: true
         run: python scripts/entry_risk.py
+      - name: Fetch justETF Top 10 by 1-year return
+        id: justetf_top10
+        if: always() && steps.schedule.outputs.run == 'true'
+        continue-on-error: true
+        run: python scripts/justetf_top10.py
       - name: Build consolidated DSR report
         id: dsr_report
         if: always() && steps.schedule.outputs.run == 'true' && steps.technical_score.outcome == 'success'
@@ -167,7 +173,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for output in data/ha_signals.csv data/ha_source_coverage.csv data/dsr_source_status.csv data/dsr_run_status.json data/dsr_report_status.json data/dsr_report.md data/market_context.json data/technical_scores.csv data/technical_score_status.json data/short_borrow.csv data/short_borrow_status.json data/long_fundamentals.csv data/long_fundamental_status.json data/candidate_risk_news.csv data/candidate_risk_news_status.json data/inside_day.csv data/inside_day_status.json data/entry_risk.csv data/entry_risk_status.json; do
+          for output in data/ha_signals.csv data/ha_source_coverage.csv data/dsr_source_status.csv data/dsr_run_status.json data/dsr_report_status.json data/dsr_report.md data/market_context.json data/technical_scores.csv data/technical_score_status.json data/short_borrow.csv data/short_borrow_status.json data/long_fundamentals.csv data/long_fundamental_status.json data/candidate_risk_news.csv data/candidate_risk_news_status.json data/inside_day.csv data/inside_day_status.json data/entry_risk.csv data/entry_risk_status.json data/justetf_top10.json data/justetf_top10_status.json; do
             if [ -f "$output" ]; then git add "$output"; fi
           done
           if git diff --cached --quiet; then
@@ -191,7 +197,7 @@ jobs:
               # These are generated DSR output snapshots; keep this run's versions.
               while IFS= read -r path; do
                 case "$path" in
-                  data/ha_signals.csv|data/ha_source_coverage.csv|data/dsr_source_status.csv|data/dsr_run_status.json|data/market_context.json|data/technical_scores.csv|data/technical_score_status.json|data/short_borrow.csv|data/short_borrow_status.json|data/long_fundamentals.csv|data/long_fundamental_status.json|data/candidate_risk_news.csv|data/candidate_risk_news_status.json|data/entry_risk.csv|data/entry_risk_status.json|data/dsr_report.md|data/dsr_report_status.json)
+                  data/ha_signals.csv|data/ha_source_coverage.csv|data/dsr_source_status.csv|data/dsr_run_status.json|data/market_context.json|data/technical_scores.csv|data/technical_score_status.json|data/short_borrow.csv|data/short_borrow_status.json|data/long_fundamentals.csv|data/long_fundamental_status.json|data/candidate_risk_news.csv|data/candidate_risk_news_status.json|data/entry_risk.csv|data/entry_risk_status.json|data/dsr_report.md|data/dsr_report_status.json|data/justetf_top10.json|data/justetf_top10_status.json)
                     git checkout --theirs -- "$path"
                     git add "$path"
                     ;;
@@ -232,6 +238,8 @@ jobs:
             data/entry_risk_status.json
             data/dsr_report.md
             data/dsr_report_status.json
+            data/justetf_top10.json
+            data/justetf_top10_status.json
           if-no-files-found: warn
           retention-days: 14
       - name: Classify DSR execution

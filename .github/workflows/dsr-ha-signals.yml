@@ -28,6 +28,7 @@ on:
       - "scripts/candidate_risk_news.py"
       - "scripts/inside_day.py"
       - "scripts/dsr_report.py"
+      - "scripts/justetf_top10.py"
       - "scripts/source_status.py"
       - "data/dsr_ticker_sources.json"
       - "data/source_status/*.json"
@@ -88,6 +89,11 @@ jobs:
       - name: Install dependencies
         if: steps.schedule.outputs.run == 'true'
         run: pip install -r requirements-dsr.txt
+      - name: Fetch and rank justETF Top 100 by one-month return
+        id: justetf_top10
+        if: always() && steps.schedule.outputs.run == 'true'
+        continue-on-error: true
+        run: python scripts/justetf_top10.py
       - name: Calculate Heikin Ashi, SMA20/50 and volume checks
         id: calculate
         if: steps.schedule.outputs.run == 'true'
@@ -167,7 +173,7 @@ jobs:
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for output in data/ha_signals.csv data/ha_source_coverage.csv data/dsr_source_status.csv data/dsr_run_status.json data/dsr_report_status.json data/dsr_report.md data/market_context.json data/technical_scores.csv data/technical_score_status.json data/short_borrow.csv data/short_borrow_status.json data/long_fundamentals.csv data/long_fundamental_status.json data/candidate_risk_news.csv data/candidate_risk_news_status.json data/inside_day.csv data/inside_day_status.json data/entry_risk.csv data/entry_risk_status.json; do
+          for output in data/ha_signals.csv data/ha_source_coverage.csv data/dsr_source_status.csv data/dsr_run_status.json data/dsr_report_status.json data/dsr_report.md data/market_context.json data/technical_scores.csv data/technical_score_status.json data/short_borrow.csv data/short_borrow_status.json data/long_fundamentals.csv data/long_fundamental_status.json data/candidate_risk_news.csv data/candidate_risk_news_status.json data/inside_day.csv data/inside_day_status.json data/entry_risk.csv data/entry_risk_status.json data/justetf_top10_1m.csv data/justetf_top10_1m_status.json; do
             if [ -f "$output" ]; then git add "$output"; fi
           done
           if git diff --cached --quiet; then
@@ -230,6 +236,8 @@ jobs:
             data/inside_day_status.json
             data/entry_risk.csv
             data/entry_risk_status.json
+            data/justetf_top10_1m.csv
+            data/justetf_top10_1m_status.json
             data/dsr_report.md
             data/dsr_report_status.json
           if-no-files-found: warn

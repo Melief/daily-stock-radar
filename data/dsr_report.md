@@ -3,8 +3,8 @@
 **Status:** OK
 
 ## DSR-kwaliteit
-- **Kernkwaliteit:** 88.1/100 — GOED BRUIKBAAR
-- **Datadekking:** 98.2/100 — ZEER GOED BRUIKBAAR
+- **Kernkwaliteit:** 89.1/100 — GOED BRUIKBAAR
+- **Datadekking:** 98.1/100 — ZEER GOED BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -15,16 +15,14 @@
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 1 | 2026-12-24T20:19:44+00:00 | 3.6 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 0 | 2026-12-24T00:56:41+00:00 | 23.0 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
-| Follow Thrue | CURRENT | 19 | 2026-12-24T00:56:59+00:00 | 23.0 | 16 actuele tickers; 3 uitsluitend behouden uit de vorige run; 19 unieke tickers in de DSR-bronlijst. |
-| Blue Sky | CURRENT | 20 | 2026-12-24T20:19:44+00:00 | 3.6 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 0 | 2026-12-25T00:53:16+00:00 | 0.0 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 0 | 2026-12-25T00:52:57+00:00 | 0.0 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
+| Follow Thrue | CURRENT | 17 | 2026-12-25T00:53:20+00:00 | 0.0 | 14 actuele tickers; 3 uitsluitend behouden uit de vorige run; 17 unieke tickers in de DSR-bronlijst. |
+| Blue Sky | CURRENT | 20 | 2026-12-25T00:53:16+00:00 | 0.0 | Blue Sky fetch step |
 
 ## 3. Long
-Technisch gekwalificeerd: **19**. Fundamenteel PASS: **17**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **1**.
-| Ticker | Bron | Sector | Industry | HA | Inside Day + Up Day | Score | EMA8/21 | Entrystatus | Afstand EMA8 % | Afstand EMA21 % | Koers | 52w high (prior) | Afstand % | ATH (prior) | Afstand % | RVOL 5/21 | Nieuws | Actie |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| FOX | FV Momentum Darvas | Communication Services | Entertainment | UP | NEE | 5 | 64.02/62.42 · BULLISH +2.57% WIDENING | ENTRYWAARDIG | 3.36 | 6.01 | 66.17 | 68.175 | 🟠 97.1% ██████████ | 68.175 | 🟢 97.1% ██████████ | 1.259 | CHECKED | ENTRYWAARDIG |
+Technisch gekwalificeerd: **18**. Fundamenteel PASS: **16**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **0**.
+_Geen kandidaten._
 
 ## 4. Short
 Technisch gekwalificeerd: **0**. IBKR beschikbaar: **2**; IBKR onbekend: **0**.
@@ -45,28 +43,25 @@ Alle tickers uit de technische DSR-universum; dit is uitsluitend informatief en 
 | AVPT | 2026-12-24 | NEE | NEE |
 | CBOE | 2026-12-24 | JA | JA |
 | CHA | 2026-12-24 | NEE | NEE |
-| DGX | 2026-12-24 | NEE | NEE |
 | EXLS | 2026-12-24 | NEE | JA |
 | EXPO | 2026-12-24 | JA | JA |
 | FDX | 2026-12-24 | NEE | JA |
 | FFIV | 2026-12-24 | NEE | NEE |
 | FIGS | 2026-12-24 | JA | JA |
-| FOX | 2026-12-24 | NEE | JA |
-| G24 | 2026-12-24 | ONBEKEND | ONBEKEND |
-| GCT | 2026-12-24 | NEE | NEE |
 | GRMN | 2026-12-24 | NEE | JA |
 | HNGE | 2026-12-24 | NEE | NEE |
 | KNSA | 2026-12-24 | NEE | JA |
 | LH | 2026-12-24 | JA | JA |
 | MGNI | 2026-12-24 | NEE | JA |
-| NDAQ | 2026-12-24 | NEE | JA |
 | NUE | 2026-12-24 | NEE | JA |
 | PLGO | 2026-12-24 | NEE | JA |
 | PLMR | 2026-12-24 | NEE | JA |
 | PTGX | 2026-12-24 | NEE | JA |
 | QLYS | 2026-12-24 | NEE | JA |
+| SLDE | 2026-12-24 | JA | JA |
 | SN | 2026-12-24 | NEE | JA |
 | SOP | 2026-12-24 | ONBEKEND | ONBEKEND |
+| SPOT | 2026-12-24 | NEE | JA |
 | TPC | 2026-12-24 | NEE | NEE |
 | WAB | 2026-12-24 | NEE | JA |
 
@@ -83,9 +78,9 @@ Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en S
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 2; news UNKNOWN: 0; review vereist: 0.
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 2; news UNKNOWN: 0; review vereist: 1.
 Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
-_Geen nieuwsitems met de ingestelde event-zoektermen aangetroffen. Dit is geen bewijs dat er geen risico bestaat._
+- **AVPT (LONG):** [AvePoint Has Taken Quite A Ride (Rating Downgrade) (NASDAQ:AVPT) - Seeking Alpha](https://news.google.com/rss/articles/CBMifEFVX3lxTE9xb1hpUXBHMl9mOUUxdjhSaXVjM2ZyZkhpeWJVLWpYaXl4UlRTelJSanBzbXF6WGRQbVBfTjR2QThmdUFuWDlZM3FKZXlUMEVOSUotS1IyWnh1c3lMWTYzeExaMmJabzJmRHYxTnJGQ0NqVjNHSjFhLWdhTXM?oc=5) — Seeking Alpha, 2026-12-23T23:46:47+00:00; signalen: downgrade
 
 ## 7. Nog niet volledig uitgevoerd
 

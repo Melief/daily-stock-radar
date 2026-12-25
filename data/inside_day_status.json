@@ -1,11 +1,10 @@
 {
   "status": "PARTIAL",
-  "ticker_count": 35,
-  "checked": 32,
-  "unknown": 3,
+  "ticker_count": 32,
+  "checked": 30,
+  "unknown": 2,
   "errors": [
     "028050: geen OHLC-data ontvangen",
-    "G24: geen OHLC-data ontvangen",
     "SOP: geen OHLC-data ontvangen"
   ]
 }

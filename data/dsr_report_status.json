@@ -5,7 +5,7 @@
   "session_date": "2026-12-24",
   "quality_scores": {
     "core_quality": {
-      "score": 88.1,
+      "score": 89.1,
       "band": "GOED BRUIKBAAR",
       "components": [
         {
@@ -16,7 +16,7 @@
         {
           "name": "Technische analyse",
           "weight": 25,
-          "coverage_pct": 91.4
+          "coverage_pct": 93.8
         },
         {
           "name": "Bronintegriteit",
@@ -26,7 +26,7 @@
       ]
     },
     "data_coverage": {
-      "score": 98.2,
+      "score": 98.1,
       "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
@@ -42,7 +42,7 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 94.7
+          "coverage_pct": 94.4
         }
       ]
     }
@@ -55,8 +55,8 @@
   "candidate_risk_news_status": "FULL",
   "candidate_risk_unknown": 2,
   "candidate_news_unknown": 0,
-  "long_technical_candidates": 19,
-  "long_approved_candidates": 1,
+  "long_technical_candidates": 18,
+  "long_approved_candidates": 0,
   "short_technical_candidates": 0,
   "short_borrow_available": 2,
   "short_borrow_unknown": 0,
@@ -64,7 +64,7 @@
   "ha_short_signals": 0,
   "pending_components": [],
   "non_blocking_components": [
-    "Technische analyse: 91.4% datadekking; 3 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=0, REVIEW=0; deze optionele gegevens worden niet als PASS behandeld."
+    "Technische analyse: 93.8% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
+    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=0, REVIEW=1; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

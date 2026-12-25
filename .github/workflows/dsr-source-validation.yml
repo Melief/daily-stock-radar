@@ -14,6 +14,7 @@ on:
       - "scripts/short_borrow.py"
       - "scripts/candidate_risk_news.py"
       - "scripts/dsr_report.py"
+      - "scripts/justetf_top10.py"
       - "scripts/source_status.py"
       - "scripts/update_tradingview_screeners.py"
       - ".github/workflows/dsr-ha-signals.yml"
@@ -64,3 +65,19 @@ jobs:
         run: pip install -r requirements-dsr.txt
       - name: Run source validation tests
         run: python -m unittest discover -s tests -p "test_*.py" -v
+      - name: Live justETF fetch and ranking validation
+        run: |
+          python scripts/justetf_top10.py
+          python - <<'PY'
+          import csv
+          from pathlib import Path
+
+          path = Path("data/justetf_top10_1m.csv")
+          with path.open(encoding="utf-8", newline="") as handle:
+              rows = list(csv.DictReader(handle))
+          assert len(rows) == 10, f"Expected 10 ranked ETFs, found {len(rows)}"
+          returns = [float(row["return_1m_pct"]) for row in rows]
+          assert returns == sorted(returns, reverse=True), "1-month returns are not sorted descending"
+          assert [int(row["rank"]) for row in rows] == list(range(1, 11)), "Ranks are not 1 through 10"
+          print(f"Live justETF validation passed: 10 ranked ETFs; top return {returns[0]:.2f}%; tenth return {returns[-1]:.2f}%.")
+          PY

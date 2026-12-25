@@ -30,6 +30,36 @@ class DsrReportTests(unittest.TestCase):
             ["PASS", "NO_ATH", "HA_DOWN", "HA_UNKNOWN"],
         )
 
+    def test_inside_day_report_shows_only_ja_ja_and_includes_industry(self):
+        technical = [
+            {"ticker": "AAA", "industry": "Software - Infrastructure"},
+            {"ticker": "BBB", "industry": "Semiconductors"},
+            {"ticker": "CCC", "industry": ""},
+        ]
+        signals = [
+            {"ticker": "AAA", "inside_day": "True", "up_day": "True", "session_date": "2026-12-24"},
+            {"ticker": "BBB", "inside_day": "False", "up_day": "True", "session_date": "2026-12-24"},
+            {"ticker": "CCC", "inside_day": "True", "up_day": "False", "session_date": "2026-12-24"},
+        ]
+        self.assertEqual(
+            report.inside_day_report_rows(technical, signals),
+            [["AAA", "Software - Infrastructure", "2026-12-24", "JA", "JA"]],
+        )
+
+    def test_news_review_includes_industry_from_technical_scores(self):
+        rows = [{
+            "ticker": "AAA",
+            "candidate_type": "LONG",
+            "risk_status": "REVIEW",
+            "news_items": '[{"title":"Test headline","url":"https://example.com","source":"Example","published_at":"2026-12-24","event_flags":["EARNINGS"]}]',
+        }]
+        rendered = report.news_review_lines(
+            rows, {"AAA": {"industry": "Software - Infrastructure"}}
+        )
+        self.assertEqual(len(rendered), 1)
+        self.assertIn("AAA — Software - Infrastructure (LONG)", rendered[0])
+        self.assertIn("Test headline", rendered[0])
+
     def test_inside_day_up_day_is_display_only_and_unknown_is_explicit(self):
         self.assertEqual(report.inside_day_up_day_label({"long_inside_day": "True", "long_up_day": "True"}), "JA")
         self.assertEqual(report.inside_day_up_day_label({"long_inside_day": "False", "long_up_day": "True"}), "NEE")

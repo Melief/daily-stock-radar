@@ -12,17 +12,35 @@
 - **QQQ:** close 680.84; SMA20 657.0285; SMA50 672.842; positie BOVEN_BEIDE; EMA8 668.1853; EMA21 661.5934; EMA-status BULLISH; momentum 5d 2.02%; 21d 6.7%; EMA-status BULLISH
 - **Marktregime:** RISK-ON
 
+## justETF — Top 10 op 1-maandsrendement
+Gerangschikt binnen de 100 ETF’s op de justETF Top 100-pagina (universum gebaseerd op 1-jaarsrendement). Rendementen in EUR.
+_Bronstatus OK; 100 ETF’s verwerkt; opgehaald 2026-12-25T08:35:17.660322+00:00._
+| # | ETF | 1 maand | 1 jaar | Fondsomvang (€ mln) | TER |
+| --- | --- | --- | --- | --- | --- |
+| 1 | Global X Cybersecurity UCITS ETF USD Accumulating | 65.88% | 168.77% | 154.0 | 0.5% |
+| 2 | iShares Diversified Commodity Swap UCITS ETF | 56.99% | 97.96% | 2103.0 | 0.19% |
+| 3 | Global X AI Semiconductor & Quantum UCITS ETF USD Acc | 52.11% | 118.61% | 56.0 | 0.35% |
+| 4 | State Street SPDR S&P Europe Defense Vision UCITS ETF EUR Unhedged (Acc) | 50.16% | 43.38% | 30.0 | 0.2% |
+| 5 | Amundi MSCI Europe High Dividend Factor UCITS ETF EUR (C) | 47.92% | 76.71% | 548.0 | 0.23% |
+| 6 | Vanguard FTSE Japan UCITS ETF EUR Hedged Accumulating | 44.46% | 62.45% | 111.0 | 0.13% |
+| 7 | Invesco EURO STOXX Optimised Banks UCITS ETF | 43.37% | 57.6% | 161.0 | 0.3% |
+| 8 | Amundi Core MSCI World UCITS ETF USD Dist | 42.95% | 60.41% | 1750.0 | 0.12% |
+| 9 | WisdomTree Cybersecurity UCITS ETF USD Acc | 41.58% | 133.0% | 963.0 | 0.45% |
+| 10 | Amundi Nasdaq-100 Daily (2x) Leveraged UCITS ETF | 40.63% | 43.62% | 1347.0 | 0.6% |
+
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 0 | 2026-12-25T00:53:16+00:00 | 0.0 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 0 | 2026-12-25T00:52:57+00:00 | 0.0 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
-| Follow Thrue | CURRENT | 17 | 2026-12-25T00:53:20+00:00 | 0.0 | 14 actuele tickers; 3 uitsluitend behouden uit de vorige run; 17 unieke tickers in de DSR-bronlijst. |
-| Blue Sky | CURRENT | 20 | 2026-12-25T00:53:16+00:00 | 0.0 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 0 | 2026-12-25T00:53:16+00:00 | 7.7 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 0 | 2026-12-25T00:52:57+00:00 | 7.7 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
+| Follow Thrue | CURRENT | 17 | 2026-12-25T00:53:20+00:00 | 7.7 | 14 actuele tickers; 3 uitsluitend behouden uit de vorige run; 17 unieke tickers in de DSR-bronlijst. |
+| Blue Sky | CURRENT | 20 | 2026-12-25T00:53:16+00:00 | 7.7 | Blue Sky fetch step |
 
 ## 3. Long
-Technisch gekwalificeerd: **18**. Fundamenteel PASS: **16**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **0**.
-_Geen kandidaten._
+Technisch gekwalificeerd: **18**. Fundamenteel PASS: **16**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **1**.
+| Ticker | Bron | Sector | Industry | HA | Inside Day + Up Day | Score | EMA8/21 | Entrystatus | Afstand EMA8 % | Afstand EMA21 % | Koers | 52w high (prior) | Afstand % | ATH (prior) | Afstand % | RVOL 5/21 | Nieuws | Actie |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| EXPO | Follow Thrue | Industrials | Engineering & Construction | DOWN | NEE | 3 | 93.57/92.15 · BULLISH +1.54% WIDENING | ENTRYWAARDIG | 0.84 | 2.4 | 94.36 | 95.25 | 🟠 99.1% ██████████ | 127.61 | 🔴 73.9% ███████░░░ | 1.002 | CHECKED | ENTRYWAARDIG |
 
 ## 4. Short
 Technisch gekwalificeerd: **0**. IBKR beschikbaar: **2**; IBKR onbekend: **0**.
@@ -44,7 +62,7 @@ Alle tickers uit de technische DSR-universum; dit is uitsluitend informatief en 
 | CBOE | 2026-12-24 | JA | JA |
 | CHA | 2026-12-24 | NEE | NEE |
 | EXLS | 2026-12-24 | NEE | JA |
-| EXPO | 2026-12-24 | JA | JA |
+| EXPO | 2026-12-24 | NEE | JA |
 | FDX | 2026-12-24 | NEE | JA |
 | FFIV | 2026-12-24 | NEE | NEE |
 | FIGS | 2026-12-24 | JA | JA |
@@ -57,7 +75,7 @@ Alle tickers uit de technische DSR-universum; dit is uitsluitend informatief en 
 | PLGO | 2026-12-24 | NEE | JA |
 | PLMR | 2026-12-24 | NEE | JA |
 | PTGX | 2026-12-24 | NEE | JA |
-| QLYS | 2026-12-24 | NEE | JA |
+| QLYS | 2026-12-24 | NEE | NEE |
 | SLDE | 2026-12-24 | JA | JA |
 | SN | 2026-12-24 | NEE | JA |
 | SOP | 2026-12-24 | ONBEKEND | ONBEKEND |

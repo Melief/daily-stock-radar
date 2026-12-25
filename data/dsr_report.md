@@ -14,7 +14,7 @@
 
 ## justETF — Top 10 op 1-maandsrendement
 Gerangschikt binnen de 100 ETF’s op de justETF Top 100-pagina (universum gebaseerd op 1-jaarsrendement). Rendementen in EUR.
-_Bronstatus OK; 100 ETF’s verwerkt; opgehaald 2026-12-25T19:35:26.906517+00:00._
+_Bronstatus OK; 100 ETF’s verwerkt; opgehaald 2026-12-25T23:34:04.404386+00:00._
 | # | ETF | 1 maand | 1 jaar | Fondsomvang (€ mln) | TER |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Global X Cybersecurity UCITS ETF USD Accumulating | 65.88% | 168.77% | 154.0 | 0.5% |
@@ -31,10 +31,10 @@ _Bronstatus OK; 100 ETF’s verwerkt; opgehaald 2026-12-25T19:35:26.906517+00:00
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 0 | 2026-12-25T00:53:16+00:00 | 18.7 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 0 | 2026-12-25T00:52:57+00:00 | 18.7 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
-| Follow Thrue | CURRENT | 17 | 2026-12-25T00:53:20+00:00 | 18.7 | 14 actuele tickers; 3 uitsluitend behouden uit de vorige run; 17 unieke tickers in de DSR-bronlijst. |
-| Blue Sky | CURRENT | 20 | 2026-12-25T00:53:16+00:00 | 18.7 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 0 | 2026-12-25T20:16:01+00:00 | 3.3 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 0 | 2026-12-25T00:52:57+00:00 | 22.7 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
+| Follow Thrue | CURRENT | 17 | 2026-12-25T00:53:20+00:00 | 22.7 | 14 actuele tickers; 3 uitsluitend behouden uit de vorige run; 17 unieke tickers in de DSR-bronlijst. |
+| Blue Sky | CURRENT | 20 | 2026-12-25T20:16:01+00:00 | 3.3 | Blue Sky fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **18**. Fundamenteel PASS: **16**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **1**.
@@ -96,8 +96,9 @@ Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en S
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 2; news UNKNOWN: 0; review vereist: 1.
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 2; news UNKNOWN: 0; review vereist: 2.
 Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
+- **ANF (LONG):** [Abercrombie & Fitch: A Tough 2027 Setup Behind The Tariff-Boosted Earnings (Downgrade) - Seeking Alpha](https://news.google.com/rss/articles/CBMiygFBVV95cUxNSG1BNm5kdzREc1BaOEM0QWlTZHJZb2FQTG5YcTJxSkFNd3hpN0hXM3dXS3FtU2lnNjE1QXZObjNWSVZjMEVLdkNZcUplazRCaGZVVllXUGtWY2stRXpyWlQycW84ODNjQXgwTXgxSmw4cTVtWHVhQXgxLTktVGhYUkN3em1YYjBxSlVadl91bVRtYy1XVEM1eS1iZ01fNjlsZWJEMzFXenZkbFFPQzZtSVNYdG1TMmNidW5LRHphQ01vSExKU2lmaW1n?oc=5) — Seeking Alpha, 2026-12-22T13:40:24+00:00; signalen: earnings, downgrade
 - **AVPT (LONG):** [AvePoint Has Taken Quite A Ride (Rating Downgrade) (NASDAQ:AVPT) - Seeking Alpha](https://news.google.com/rss/articles/CBMifEFVX3lxTE9xb1hpUXBHMl9mOUUxdjhSaXVjM2ZyZkhpeWJVLWpYaXl4UlRTelJSanBzbXF6WGRQbVBfTjR2QThmdUFuWDlZM3FKZXlUMEVOSUotS1IyWnh1c3lMWTYzeExaMmJabzJmRHYxTnJGQ0NqVjNHSjFhLWdhTXM?oc=5) — Seeking Alpha, 2026-12-23T23:46:47+00:00; signalen: downgrade
 
 ## 7. Nog niet volledig uitgevoerd

@@ -1,5 +1,5 @@
 ticker,candidate_type,sector,industry,sources,technical_score,ha_day_type,ha_open_equals_low,ha_positive,ema8_distance_pct,entry_eligibility,entry,borrow_status,news_status,action,score_date
-ANF,LONG,Consumer Cyclical,Apparel Retail,Blue Sky;Follow Thrue,4.0,UP,True,True,1.95,WATCHLIST_LONG_CONDITIONS,186.39,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-24
+ANF,LONG,Consumer Cyclical,Apparel Retail,Blue Sky;Follow Thrue,4.0,UP,True,True,1.95,WATCHLIST_LONG_CONDITIONS,186.39,,REVIEW,WATCHLIST: Long-voorwaarden ontbreken,2026-12-24
 ATEN,LONG,Technology,Software - Infrastructure,Blue Sky,4.0,UP,True,True,5.58,WATCHLIST_LONG_CONDITIONS,46.05,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-24
 ATI,LONG,Industrials,Metal Fabrication,Blue Sky,4.0,UP,True,True,4.36,WATCHLIST_LONG_CONDITIONS,224.32,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-24
 AVPT,LONG,Technology,Software - Infrastructure,Blue Sky;Follow Thrue,3.0,UP,False,False,1.0,WATCHLIST_LONG_CONDITIONS,19.0,,REVIEW,WATCHLIST: Long-voorwaarden ontbreken,2026-12-24

@@ -4,7 +4,7 @@
   "source_status": "FULL",
   "analysis_status": "PARTIAL",
   "pending_components": [],
-  "generated_at": "2026-12-25T19:36:10+00:00",
+  "generated_at": "2026-12-25T23:34:32+00:00",
   "unique_tickers": 32,
   "unknown_market_data_tickers": 2,
   "source_count": 4,
@@ -67,6 +67,6 @@
   },
   "non_blocking_components": [
     "Technische analyse: 93.8% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=0, REVIEW=1; deze optionele gegevens worden niet als PASS behandeld."
+    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=0, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

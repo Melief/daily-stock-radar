@@ -32,10 +32,10 @@ STATUS_DIR = ROOT / "data" / "source_status"
 HISTORY_PERIOD = "1y"
 HA_LOOKBACK = 30
 
-# The JSON file is the single source of truth for the four DSR sources.
+# The JSON file is the single source of truth for the five DSR sources.
 SOURCE_CONFIG = ROOT / "data" / "dsr_ticker_sources.json"
 EXPECTED_SOURCES = {
-    "FV Momentum Darvas", "Blue Sky", "Simpel Monsters", "Follow Thrue",
+    "FV Momentum Darvas", "Blue Sky", "BlueSkyATH", "Simpel Monsters", "Follow Thrue",
 }
 
 
@@ -43,9 +43,9 @@ def load_source_config():
     config = json.loads(SOURCE_CONFIG.read_text(encoding="utf-8"))
     entries = config.get("sources", [])
     names = {entry.get("name") for entry in entries}
-    if len(entries) != 4 or names != EXPECTED_SOURCES:
+    if len(entries) != 5 or names != EXPECTED_SOURCES:
         raise ValueError(
-            "DSR-bronconfiguratie moet exact de vier afgesproken bronnen bevatten; "
+            "DSR-bronconfiguratie moet exact de vijf afgesproken bronnen bevatten; "
             f"gevonden: {sorted(str(name) for name in names)}"
         )
     sources = []

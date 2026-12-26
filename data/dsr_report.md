@@ -14,7 +14,7 @@
 
 ## justETF — Top 10 op 1-maandsrendement
 Gerangschikt binnen de 100 ETF’s op de justETF Top 100-pagina (universum gebaseerd op 1-jaarsrendement). Rendementen in EUR.
-_Bronstatus OK; 100 ETF’s verwerkt; opgehaald 2026-12-26T08:55:51.821739+00:00._
+_Bronstatus OK; 100 ETF’s verwerkt; opgehaald 2026-12-26T09:08:14.994825+00:00._
 | # | ETF | 1 maand | 1 jaar | Fondsomvang (€ mln) | TER |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Global X Cybersecurity UCITS ETF USD Accumulating | 63.64% | 169.46% | 154.0 | 0.5% |
@@ -31,10 +31,10 @@ _Bronstatus OK; 100 ETF’s verwerkt; opgehaald 2026-12-26T08:55:51.821739+00:00
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 0 | 2026-12-26T00:40:15+00:00 | 8.3 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 0 | 2026-12-26T00:40:22+00:00 | 8.3 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
-| Follow Thrue | CURRENT | 14 | 2026-12-26T00:40:41+00:00 | 8.3 | 14 actuele tickers; 0 uitsluitend behouden uit de vorige run; 14 unieke tickers in de DSR-bronlijst. |
-| Blue Sky | CURRENT | 20 | 2026-12-26T00:40:15+00:00 | 8.3 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 0 | 2026-12-26T00:40:15+00:00 | 8.5 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 0 | 2026-12-26T00:40:22+00:00 | 8.5 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
+| Follow Thrue | CURRENT | 14 | 2026-12-26T00:40:41+00:00 | 8.5 | 14 actuele tickers; 0 uitsluitend behouden uit de vorige run; 14 unieke tickers in de DSR-bronlijst. |
+| Blue Sky | CURRENT | 20 | 2026-12-26T00:40:15+00:00 | 8.5 | Blue Sky fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **17**. Fundamenteel PASS: **15**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **1**.

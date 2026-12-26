@@ -291,6 +291,48 @@ def select_ha_short_signals(ha_rows: list[dict]) -> list[dict]:
 
 
 
+def inside_day_report_rows(technical_rows: list[dict], inside_day_rows: list[dict]) -> list[list[str]]:
+    """Show only confirmed Inside Day + Up Day tickers, with existing industry data."""
+    tech_by_ticker = {row.get("ticker", "").upper(): row for row in technical_rows}
+    inside_by_ticker = {row.get("ticker", "").upper(): row for row in inside_day_rows}
+    result = []
+    for ticker in sorted(tech_by_ticker):
+        signal = inside_by_ticker.get(ticker, {})
+        if as_bool(signal.get("inside_day")) is not True or as_bool(signal.get("up_day")) is not True:
+            continue
+        result.append([
+            ticker,
+            clean(tech_by_ticker[ticker].get("industry")),
+            clean(signal.get("session_date")),
+            "JA",
+            "JA",
+        ])
+    return result
+
+
+def news_review_lines(risk_rows: list[dict], tech_by_ticker: dict) -> list[str]:
+    """Add the existing technical-score industry to each reviewed news event."""
+    result = []
+    for row in risk_rows:
+        if row.get("risk_status") != "REVIEW":
+            continue
+        try:
+            items = json.loads(row.get("news_items", "[]"))
+        except (TypeError, json.JSONDecodeError):
+            items = []
+        ticker = str(row.get("ticker", "")).upper()
+        industry = clean(tech_by_ticker.get(ticker, {}).get("industry"))
+        for item in items:
+            if item.get("event_flags"):
+                result.append(
+                    f"- **{row.get('ticker')} — {industry} ({row.get('candidate_type')}):** "
+                    f"[{item.get('title', 'Nieuwsitem')}]({item.get('url', '')}) "
+                    f"— {item.get('source', '')}, {item.get('published_at', '')}; "
+                    f"signalen: {', '.join(item.get('event_flags', []))}"
+                )
+    return result
+
+
 def _table(headers: list[str], rows: list[list[str]]) -> str:
     if not rows:
         return "_Geen kandidaten._"
@@ -409,15 +451,7 @@ def build_report() -> tuple[str, dict]:
             entry.get("action", "ONBEKEND"),
         ])
 
-    inside_day_table = []
-    for ticker in sorted(tech_by_ticker):
-        signal = inside_day_by_ticker.get(ticker, {})
-        inside_day_table.append([
-            ticker,
-            clean(signal.get("session_date")),
-            "JA" if as_bool(signal.get("inside_day")) is True else "NEE" if as_bool(signal.get("inside_day")) is False else "ONBEKEND",
-            "JA" if as_bool(signal.get("up_day")) is True else "NEE" if as_bool(signal.get("up_day")) is False else "ONBEKEND",
-        ])
+    inside_day_table = inside_day_report_rows(technical, inside_day_rows)
 
     ha_long = select_ha_long_signals(ha_rows)
     ha_short = select_ha_short_signals(ha_rows)
@@ -452,21 +486,7 @@ def build_report() -> tuple[str, dict]:
             row.get("last_success_at", ""), row.get("age_hours", ""), row.get("detail", ""),
         ])
 
-    risk_review = []
-    for row in risk_rows:
-        if row.get("risk_status") == "REVIEW":
-            try:
-                items = json.loads(row.get("news_items", "[]"))
-            except json.JSONDecodeError:
-                items = []
-            for item in items:
-                if item.get("event_flags"):
-                    risk_review.append(
-                        f"- **{row.get('ticker')} ({row.get('candidate_type')}):** "
-                        f"[{item.get('title', 'Nieuwsitem')}]({item.get('url', '')}) "
-                        f"— {item.get('source', '')}, {item.get('published_at', '')}; "
-                        f"signalen: {', '.join(item.get('event_flags', []))}"
-                    )
+    risk_review = news_review_lines(risk_rows, tech_by_ticker)
 
     long_tech_count = len(select_long_technical_candidates(technical))
     short_tech_count = len(short_candidates)
@@ -591,7 +611,7 @@ def build_report() -> tuple[str, dict]:
         "",
         "## Inside Day",
         "Alle tickers uit de technische DSR-universum; dit is uitsluitend informatief en verandert Long/Short-selectie niet.",
-        _table(["Ticker", "Koersdatum", "Inside Day", "Up Day"], inside_day_table),
+        _table(["Ticker", "Industry", "Koersdatum", "Inside Day", "Up Day"], inside_day_table),
         "",
         "## 5. HA-signalen",
         "De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.",

@@ -3,8 +3,8 @@
 **Status:** OK
 
 ## DSR-kwaliteit
-- **Kernkwaliteit:** 89.1/100 — GOED BRUIKBAAR
-- **Datadekking:** 98.1/100 — ZEER GOED BRUIKBAAR
+- **Kernkwaliteit:** 88.8/100 — GOED BRUIKBAAR
+- **Datadekking:** 98.0/100 — ZEER GOED BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -14,7 +14,7 @@
 
 ## justETF — Top 10 op 1-maandsrendement
 Gerangschikt binnen de 100 ETF’s op de justETF Top 100-pagina (universum gebaseerd op 1-jaarsrendement). Rendementen in EUR.
-_Bronstatus OK; 100 ETF’s verwerkt; opgehaald 2026-12-25T23:43:30.645057+00:00._
+_Bronstatus OK; 100 ETF’s verwerkt; opgehaald 2026-12-26T00:41:12.569229+00:00._
 | # | ETF | 1 maand | 1 jaar | Fondsomvang (€ mln) | TER |
 | --- | --- | --- | --- | --- | --- |
 | 1 | Global X Cybersecurity UCITS ETF USD Accumulating | 65.88% | 168.77% | 154.0 | 0.5% |
@@ -31,13 +31,13 @@ _Bronstatus OK; 100 ETF’s verwerkt; opgehaald 2026-12-25T23:43:30.645057+00:00
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 0 | 2026-12-25T20:16:01+00:00 | 3.5 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 0 | 2026-12-25T00:52:57+00:00 | 22.8 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
-| Follow Thrue | CURRENT | 17 | 2026-12-25T00:53:20+00:00 | 22.8 | 14 actuele tickers; 3 uitsluitend behouden uit de vorige run; 17 unieke tickers in de DSR-bronlijst. |
-| Blue Sky | CURRENT | 20 | 2026-12-25T20:16:01+00:00 | 3.5 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 0 | 2026-12-26T00:40:15+00:00 | 0.0 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 0 | 2026-12-26T00:40:22+00:00 | 0.0 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
+| Follow Thrue | CURRENT | 14 | 2026-12-26T00:40:41+00:00 | 0.0 | 14 actuele tickers; 0 uitsluitend behouden uit de vorige run; 14 unieke tickers in de DSR-bronlijst. |
+| Blue Sky | CURRENT | 20 | 2026-12-26T00:40:15+00:00 | 0.0 | Blue Sky fetch step |
 
 ## 3. Long
-Technisch gekwalificeerd: **18**. Fundamenteel PASS: **16**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **1**.
+Technisch gekwalificeerd: **17**. Fundamenteel PASS: **15**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **1**.
 | Ticker | Bron | Sector | Industry | HA | Inside Day + Up Day | Score | EMA8/21 | Entrystatus | Afstand EMA8 % | Afstand EMA21 % | Koers | 52w high (prior) | Afstand % | ATH (prior) | Afstand % | RVOL 5/21 | Nieuws | Actie |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | EXPO | Follow Thrue | Industrials | Engineering & Construction | DOWN | NEE | 3 | 93.57/92.15 · BULLISH +1.54% WIDENING | ENTRYWAARDIG | 0.84 | 2.4 | 94.36 | 95.25 | 🟠 99.1% ██████████ | 127.61 | 🔴 73.9% ███████░░░ | 1.002 | CHECKED | ENTRYWAARDIG |
@@ -60,8 +60,6 @@ Alle tickers uit de technische DSR-universum; dit is uitsluitend informatief en 
 | ATI | 2026-12-24 | NEE | JA |
 | AVPT | 2026-12-24 | NEE | NEE |
 | CBOE | 2026-12-24 | JA | JA |
-| CHA | 2026-12-24 | NEE | NEE |
-| EXLS | 2026-12-24 | NEE | JA |
 | EXPO | 2026-12-24 | NEE | JA |
 | FDX | 2026-12-24 | NEE | JA |
 | FFIV | 2026-12-24 | NEE | NEE |
@@ -73,7 +71,6 @@ Alle tickers uit de technische DSR-universum; dit is uitsluitend informatief en 
 | MGNI | 2026-12-24 | NEE | JA |
 | NUE | 2026-12-24 | NEE | JA |
 | PLGO | 2026-12-24 | NEE | JA |
-| PLMR | 2026-12-24 | NEE | JA |
 | PTGX | 2026-12-24 | NEE | JA |
 | QLYS | 2026-12-24 | NEE | NEE |
 | SLDE | 2026-12-24 | JA | JA |
@@ -85,11 +82,9 @@ Alle tickers uit de technische DSR-universum; dit is uitsluitend informatief en 
 
 ## 5. HA-signalen
 De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.
-Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **4**.
+Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **2**.
 | Ticker | Sector | Industry | Close | Afstand HA Low % | Pivotleeftijd (dagen) | RVOL 5/21 |
 | --- | --- | --- | --- | --- | --- | --- |
-| EXLS | Technology | Information Technology Services | 45.45 | 1.5 | 6 | 1.038 |
-| PLMR | Financial Services | Insurance - Property & Casualty | 175.26 | 1.8 | 6 | 0.898 |
 | AM | Energy | Oil & Gas Midstream | 21.71 | 2.7 | 6 | 1.314 |
 | NUE | Basic Materials | Steel | 275.76 | 2.9 | 6 | 1.195 |
 Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en SMA50): **0**.

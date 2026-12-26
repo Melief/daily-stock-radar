@@ -34,6 +34,14 @@
       "id": "blue_sky",
       "refresh_mode": "automatic",
       "max_age_hours": 96
+    },
+    {
+      "name": "BlueSkyATH",
+      "path": "data/blue_sky_ath_tickers.csv",
+      "format": "csv",
+      "id": "blue_sky_ath",
+      "refresh_mode": "automatic",
+      "max_age_hours": 96
     }
   ],
   "excluded_indicators": [

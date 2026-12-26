@@ -92,7 +92,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "Ticker CSV is unchanged; no commit needed."
           else
-            git commit -m "Update Finviz and Blue Sky ticker CSVs"
+            git commit -m "Update Finviz, Blue Sky and BlueSkyATH ticker CSVs"
             # Other workflows may also update main; rebase before pushing.
             for attempt in 1 2 3; do
               git fetch origin main

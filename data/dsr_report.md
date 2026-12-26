@@ -14,27 +14,27 @@
 
 ## justETF — Top 10 op 1-maandsrendement
 Gerangschikt binnen de 100 ETF’s op de justETF Top 100-pagina (universum gebaseerd op 1-jaarsrendement). Rendementen in EUR.
-_Bronstatus OK; 100 ETF’s verwerkt; opgehaald 2026-12-26T00:41:12.569229+00:00._
+_Bronstatus OK; 100 ETF’s verwerkt; opgehaald 2026-12-26T08:54:21.026320+00:00._
 | # | ETF | 1 maand | 1 jaar | Fondsomvang (€ mln) | TER |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Global X Cybersecurity UCITS ETF USD Accumulating | 65.88% | 168.77% | 154.0 | 0.5% |
-| 2 | iShares Diversified Commodity Swap UCITS ETF | 56.99% | 97.96% | 2103.0 | 0.19% |
-| 3 | Global X AI Semiconductor & Quantum UCITS ETF USD Acc | 52.11% | 118.61% | 56.0 | 0.35% |
-| 4 | State Street SPDR S&P Europe Defense Vision UCITS ETF EUR Unhedged (Acc) | 50.16% | 43.38% | 30.0 | 0.2% |
-| 5 | Amundi MSCI Europe High Dividend Factor UCITS ETF EUR (C) | 47.92% | 76.71% | 548.0 | 0.23% |
-| 6 | Vanguard FTSE Japan UCITS ETF EUR Hedged Accumulating | 44.46% | 62.45% | 111.0 | 0.13% |
-| 7 | Invesco EURO STOXX Optimised Banks UCITS ETF | 43.37% | 57.6% | 161.0 | 0.3% |
-| 8 | Amundi Core MSCI World UCITS ETF USD Dist | 42.95% | 60.41% | 1750.0 | 0.12% |
-| 9 | WisdomTree Cybersecurity UCITS ETF USD Acc | 41.58% | 133.0% | 963.0 | 0.45% |
-| 10 | Amundi Nasdaq-100 Daily (2x) Leveraged UCITS ETF | 40.63% | 43.62% | 1347.0 | 0.6% |
+| 1 | Global X Cybersecurity UCITS ETF USD Accumulating | 63.64% | 169.46% | 154.0 | 0.5% |
+| 2 | Global X AI Semiconductor & Quantum UCITS ETF USD Acc | 56.02% | 119.88% | 56.0 | 0.35% |
+| 3 | iShares Diversified Commodity Swap UCITS ETF | 55.73% | 100.59% | 2103.0 | 0.19% |
+| 4 | State Street SPDR S&P Europe Defense Vision UCITS ETF EUR Unhedged (Acc) | 51.96% | 42.94% | 30.0 | 0.2% |
+| 5 | Invesco EURO STOXX Optimised Banks UCITS ETF | 48.25% | 57.6% | 161.0 | 0.3% |
+| 6 | Amundi MSCI Europe High Dividend Factor UCITS ETF EUR (C) | 47.21% | 76.41% | 548.0 | 0.23% |
+| 7 | Vanguard FTSE Japan UCITS ETF EUR Hedged Accumulating | 45.32% | 61.14% | 111.0 | 0.13% |
+| 8 | Amundi Core MSCI World UCITS ETF USD Dist | 43.22% | 60.75% | 1750.0 | 0.12% |
+| 9 | Amundi Nasdaq-100 Daily (2x) Leveraged UCITS ETF | 42.11% | 43.62% | 1347.0 | 0.6% |
+| 10 | WisdomTree Cybersecurity UCITS ETF USD Acc | 40.36% | 133.49% | 963.0 | 0.45% |
 
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 0 | 2026-12-26T00:40:15+00:00 | 0.0 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 0 | 2026-12-26T00:40:22+00:00 | 0.0 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
-| Follow Thrue | CURRENT | 14 | 2026-12-26T00:40:41+00:00 | 0.0 | 14 actuele tickers; 0 uitsluitend behouden uit de vorige run; 14 unieke tickers in de DSR-bronlijst. |
-| Blue Sky | CURRENT | 20 | 2026-12-26T00:40:15+00:00 | 0.0 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 0 | 2026-12-26T00:40:15+00:00 | 8.2 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 0 | 2026-12-26T00:40:22+00:00 | 8.2 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
+| Follow Thrue | CURRENT | 14 | 2026-12-26T00:40:41+00:00 | 8.2 | 14 actuele tickers; 0 uitsluitend behouden uit de vorige run; 14 unieke tickers in de DSR-bronlijst. |
+| Blue Sky | CURRENT | 20 | 2026-12-26T00:40:15+00:00 | 8.2 | Blue Sky fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **17**. Fundamenteel PASS: **15**; FAIL: **2**; onbekend: **0**; data: **CURRENT**. Goedgekeurd voor verdere Long-beoordeling: **1**.
@@ -48,37 +48,13 @@ _Geen kandidaten._
 
 ## Inside Day
 Alle tickers uit de technische DSR-universum; dit is uitsluitend informatief en verandert Long/Short-selectie niet.
-| Ticker | Koersdatum | Inside Day | Up Day |
-| --- | --- | --- | --- |
-| 028050 | 2026-12-24 | ONBEKEND | ONBEKEND |
-| A | 2026-12-24 | JA | JA |
-| ABNB | 2026-12-24 | NEE | JA |
-| AM | 2026-12-24 | NEE | JA |
-| ANF | 2026-12-24 | NEE | NEE |
-| ARGX | 2026-12-24 | NEE | JA |
-| ATEN | 2026-12-24 | NEE | NEE |
-| ATI | 2026-12-24 | NEE | JA |
-| AVPT | 2026-12-24 | NEE | NEE |
-| CBOE | 2026-12-24 | JA | JA |
-| EXPO | 2026-12-24 | NEE | JA |
-| FDX | 2026-12-24 | NEE | JA |
-| FFIV | 2026-12-24 | NEE | NEE |
-| FIGS | 2026-12-24 | JA | JA |
-| GRMN | 2026-12-24 | NEE | JA |
-| HNGE | 2026-12-24 | NEE | NEE |
-| KNSA | 2026-12-24 | NEE | JA |
-| LH | 2026-12-24 | JA | JA |
-| MGNI | 2026-12-24 | NEE | JA |
-| NUE | 2026-12-24 | NEE | JA |
-| PLGO | 2026-12-24 | NEE | JA |
-| PTGX | 2026-12-24 | NEE | JA |
-| QLYS | 2026-12-24 | NEE | NEE |
-| SLDE | 2026-12-24 | JA | JA |
-| SN | 2026-12-24 | NEE | JA |
-| SOP | 2026-12-24 | ONBEKEND | ONBEKEND |
-| SPOT | 2026-12-24 | NEE | JA |
-| TPC | 2026-12-24 | NEE | NEE |
-| WAB | 2026-12-24 | NEE | JA |
+| Ticker | Industry | Koersdatum | Inside Day | Up Day |
+| --- | --- | --- | --- | --- |
+| A | Diagnostics & Research | 2026-12-24 | JA | JA |
+| CBOE | Financial Data & Stock Exchanges | 2026-12-24 | JA | JA |
+| FIGS | Apparel Manufacturing | 2026-12-24 | JA | JA |
+| LH | Diagnostics & Research | 2026-12-24 | JA | JA |
+| SLDE | Insurance - Property & Casualty | 2026-12-24 | JA | JA |
 
 ## 5. HA-signalen
 De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.
@@ -93,8 +69,8 @@ _Geen kandidaten._
 ## 6. Nieuws-/eventsignalen
 Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 2; news UNKNOWN: 0; review vereist: 2.
 Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
-- **ANF (LONG):** [Abercrombie & Fitch: A Tough 2027 Setup Behind The Tariff-Boosted Earnings (Downgrade) - Seeking Alpha](https://news.google.com/rss/articles/CBMiygFBVV95cUxNSG1BNm5kdzREc1BaOEM0QWlTZHJZb2FQTG5YcTJxSkFNd3hpN0hXM3dXS3FtU2lnNjE1QXZObjNWSVZjMEVLdkNZcUplazRCaGZVVllXUGtWY2stRXpyWlQycW84ODNjQXgwTXgxSmw4cTVtWHVhQXgxLTktVGhYUkN3em1YYjBxSlVadl91bVRtYy1XVEM1eS1iZ01fNjlsZWJEMzFXenZkbFFPQzZtSVNYdG1TMmNidW5LRHphQ01vSExKU2lmaW1n?oc=5) — Seeking Alpha, 2026-12-22T13:40:24+00:00; signalen: earnings, downgrade
-- **AVPT (LONG):** [AvePoint Has Taken Quite A Ride (Rating Downgrade) (NASDAQ:AVPT) - Seeking Alpha](https://news.google.com/rss/articles/CBMifEFVX3lxTE9xb1hpUXBHMl9mOUUxdjhSaXVjM2ZyZkhpeWJVLWpYaXl4UlRTelJSanBzbXF6WGRQbVBfTjR2QThmdUFuWDlZM3FKZXlUMEVOSUotS1IyWnh1c3lMWTYzeExaMmJabzJmRHYxTnJGQ0NqVjNHSjFhLWdhTXM?oc=5) — Seeking Alpha, 2026-12-23T23:46:47+00:00; signalen: downgrade
+- **ANF — Apparel Retail (LONG):** [Abercrombie & Fitch: A Tough 2027 Setup Behind The Tariff-Boosted Earnings (Downgrade) - Seeking Alpha](https://news.google.com/rss/articles/CBMiygFBVV95cUxNSG1BNm5kdzREc1BaOEM0QWlTZHJZb2FQTG5YcTJxSkFNd3hpN0hXM3dXS3FtU2lnNjE1QXZObjNWSVZjMEVLdkNZcUplazRCaGZVVllXUGtWY2stRXpyWlQycW84ODNjQXgwTXgxSmw4cTVtWHVhQXgxLTktVGhYUkN3em1YYjBxSlVadl91bVRtYy1XVEM1eS1iZ01fNjlsZWJEMzFXenZkbFFPQzZtSVNYdG1TMmNidW5LRHphQ01vSExKU2lmaW1n?oc=5) — Seeking Alpha, 2026-12-22T13:40:24+00:00; signalen: earnings, downgrade
+- **AVPT — Software - Infrastructure (LONG):** [AvePoint Has Taken Quite A Ride (Rating Downgrade) (NASDAQ:AVPT) - Seeking Alpha](https://news.google.com/rss/articles/CBMifEFVX3lxTE9xb1hpUXBHMl9mOUUxdjhSaXVjM2ZyZkhpeWJVLWpYaXl4UlRTelJSanBzbXF6WGRQbVBfTjR2QThmdUFuWDlZM3FKZXlUMEVOSUotS1IyWnh1c3lMWTYzeExaMmJabzJmRHYxTnJGQ0NqVjNHSjFhLWdhTXM?oc=5) — Seeking Alpha, 2026-12-23T23:46:47+00:00; signalen: downgrade
 
 ## 7. Nog niet volledig uitgevoerd
 

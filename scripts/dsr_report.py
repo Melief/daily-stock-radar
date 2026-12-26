@@ -610,7 +610,7 @@ def build_report() -> tuple[str, dict]:
         _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Score", "EMA8/21", "Koers", "Borrow", "Fee %", "Shares", "Short float %", "DTC", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "Nieuws", "Actie"], short_table),
         "",
         "## Inside Day",
-        "Alle tickers uit de technische DSR-universum; dit is uitsluitend informatief en verandert Long/Short-selectie niet.",
+        "Alleen tickers waarbij zowel Inside Day als Up Day JA is. Dit overzicht is uitsluitend informatief en verandert de Long/Short-selectie niet.",
         _table(["Ticker", "Industry", "Koersdatum", "Inside Day", "Up Day"], inside_day_table),
         "",
         "## 5. HA-signalen",

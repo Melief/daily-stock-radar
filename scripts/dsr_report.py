@@ -291,7 +291,53 @@ def select_ha_short_signals(ha_rows: list[dict]) -> list[dict]:
 
 
 
-def inside_day_report_rows(technical_rows: list[dict], inside_day_rows: list[dict]) -> list[list[str]]:
+def justetf_industry_match(industry: str, etf_rows: list[dict]) -> bool:
+    """Match only explicit industry categories represented by thematic ETFs in the current Top 10."""
+    industry_key = " ".join(str(industry or "").strip().casefold().split())
+    if not industry_key or industry_key == "onbekend":
+        return False
+
+    for etf in etf_rows:
+        fund_name = str(etf.get("fund_name", "")).casefold()
+        if "cybersecurity" in fund_name and industry_key == "cybersecurity":
+            return True
+        if ("semiconductor" in fund_name or "quantum" in fund_name) and industry_key in {
+            "semiconductors", "semiconductor equipment & materials"
+        }:
+            return True
+        if "defense" in fund_name and industry_key == "aerospace & defense":
+            return True
+        if "banks" in fund_name and industry_key in {
+            "banks", "banks - regional", "banks - diversified"
+        }:
+            return True
+    return False
+
+
+def ticker_label(ticker: str, industry: str, etf_rows: list[dict]) -> str:
+    ticker_text = str(ticker or "").strip().upper()
+    return f"{ticker_text} ⭐" if justetf_industry_match(industry, etf_rows) else ticker_text
+
+
+def current_justetf_top10_rows() -> list[dict]:
+    """Return only the current complete justETF Top 10 snapshot."""
+    status = read_json("justetf_top10_1m_status.json")
+    rows = read_csv("justetf_top10_1m.csv")
+    try:
+        timestamp = datetime.fromisoformat(str(status.get("generated_at")).replace("Z", "+00:00"))
+        if timestamp.tzinfo is None:
+            timestamp = timestamp.replace(tzinfo=timezone.utc)
+        age_hours = (datetime.now(timezone.utc) - timestamp.astimezone(timezone.utc)).total_seconds() / 3600
+    except (TypeError, ValueError):
+        return []
+    if status.get("status") != "OK" or len(rows) != 10 or age_hours < 0 or age_hours > 6:
+        return []
+    return rows
+
+
+def inside_day_report_rows(
+    technical_rows: list[dict], inside_day_rows: list[dict], etf_rows: list[dict] | None = None
+) -> list[list[str]]:
     """Show only confirmed Inside Day + Up Day tickers, with existing industry data."""
     tech_by_ticker = {row.get("ticker", "").upper(): row for row in technical_rows}
     inside_by_ticker = {row.get("ticker", "").upper(): row for row in inside_day_rows}
@@ -301,7 +347,7 @@ def inside_day_report_rows(technical_rows: list[dict], inside_day_rows: list[dic
         if as_bool(signal.get("inside_day")) is not True or as_bool(signal.get("up_day")) is not True:
             continue
         result.append([
-            ticker,
+            ticker_label(ticker, tech_by_ticker[ticker].get("industry"), etf_rows or []),
             clean(tech_by_ticker[ticker].get("industry")),
             clean(signal.get("session_date")),
             "JA",
@@ -310,7 +356,9 @@ def inside_day_report_rows(technical_rows: list[dict], inside_day_rows: list[dic
     return result
 
 
-def news_review_lines(risk_rows: list[dict], tech_by_ticker: dict) -> list[str]:
+def news_review_lines(
+    risk_rows: list[dict], tech_by_ticker: dict, etf_rows: list[dict] | None = None
+) -> list[str]:
     """Add the existing technical-score industry to each reviewed news event."""
     result = []
     for row in risk_rows:
@@ -322,10 +370,11 @@ def news_review_lines(risk_rows: list[dict], tech_by_ticker: dict) -> list[str]:
             items = []
         ticker = str(row.get("ticker", "")).upper()
         industry = clean(tech_by_ticker.get(ticker, {}).get("industry"))
+        display_ticker = ticker_label(ticker, industry, etf_rows or [])
         for item in items:
             if item.get("event_flags"):
                 result.append(
-                    f"- **{row.get('ticker')} — {industry} ({row.get('candidate_type')}):** "
+                    f"- **{display_ticker} — {industry} ({row.get('candidate_type')}):** "
                     f"[{item.get('title', 'Nieuwsitem')}]({item.get('url', '')}) "
                     f"— {item.get('source', '')}, {item.get('published_at', '')}; "
                     f"signalen: {', '.join(item.get('event_flags', []))}"
@@ -350,7 +399,7 @@ def _table(headers: list[str], rows: list[list[str]]) -> str:
 def justetf_report_section() -> list[str]:
     """Show only a recent, complete justETF snapshot; never reuse stale rows."""
     status = read_json("justetf_top10_1m_status.json")
-    rows = read_csv("justetf_top10_1m.csv")
+    rows = current_justetf_top10_rows()
     generated_at = status.get("generated_at")
     try:
         timestamp = datetime.fromisoformat(str(generated_at).replace("Z", "+00:00"))
@@ -412,6 +461,7 @@ def build_report() -> tuple[str, dict]:
     short_candidates = select_short_candidates(technical)
     session = (market.get("session_date") or
                (technical[0].get("score_date") if technical else "ONBEKEND"))
+    justetf_rows = current_justetf_top10_rows()
 
     long_table = []
     for candidate in long_candidates:
@@ -421,8 +471,9 @@ def build_report() -> tuple[str, dict]:
         risk = risk_by_key.get((ticker, "LONG"), {})
         entry = entry_risk_by_key.get((ticker, "LONG"), {})
         long_table.append([
-            ticker, candidate.get("sources", ""), candidate.get("sector", ""),
-            candidate.get("industry", ""), ha.get("ha_day_type", tech.get("ha_day_type", "")),
+            ticker_label(ticker, candidate.get("industry") or tech.get("industry"), justetf_rows),
+            candidate.get("sources", ""), candidate.get("sector", ""),
+            candidate.get("industry", "") or tech.get("industry", ""), ha.get("ha_day_type", tech.get("ha_day_type", "")),
             inside_day_up_day_label(risk), candidate.get("technical_score", ""), ema_summary(tech),
             entry.get("entry_eligibility", "ONBEKEND"), entry.get("ema8_distance_pct", ""),
             tech.get("ema21_distance_pct", ""), entry.get("entry", tech.get("close_completed", "")),
@@ -440,8 +491,9 @@ def build_report() -> tuple[str, dict]:
         risk = risk_by_key.get((ticker, "SHORT"), {})
         entry = entry_risk_by_key.get((ticker, "SHORT"), {})
         short_table.append([
-            ticker, candidate.get("sources", ""), candidate.get("sector", ""),
-            candidate.get("industry", ""), ha.get("ha_day_type", candidate.get("ha_day_type", "")),
+            ticker_label(ticker, candidate.get("industry") or tech_by_ticker.get(ticker, {}).get("industry"), justetf_rows),
+            candidate.get("sources", ""), candidate.get("sector", ""),
+            candidate.get("industry", "") or tech_by_ticker.get(ticker, {}).get("industry", ""), ha.get("ha_day_type", candidate.get("ha_day_type", "")),
             candidate.get("short_score", ""), ema_summary(candidate), "__EMPTY__",
             entry.get("entry", candidate.get("close_completed", "")), borrow.get("status", "ONBEKEND"), borrow.get("fee_rate_pct", ""),
             borrow.get("available_shares", ""), risk.get("short_percent_of_float", ""),
@@ -451,7 +503,7 @@ def build_report() -> tuple[str, dict]:
             entry.get("action", "ONBEKEND"),
         ])
 
-    inside_day_table = inside_day_report_rows(technical, inside_day_rows)
+    inside_day_table = inside_day_report_rows(technical, inside_day_rows, justetf_rows)
 
     ha_long = select_ha_long_signals(ha_rows)
     ha_short = select_ha_short_signals(ha_rows)
@@ -486,7 +538,7 @@ def build_report() -> tuple[str, dict]:
             row.get("last_success_at", ""), row.get("age_hours", ""), row.get("detail", ""),
         ])
 
-    risk_review = news_review_lines(risk_rows, tech_by_ticker)
+    risk_review = news_review_lines(risk_rows, tech_by_ticker, justetf_rows)
 
     long_tech_count = len(select_long_technical_candidates(technical))
     short_tech_count = len(short_candidates)
@@ -617,13 +669,13 @@ def build_report() -> tuple[str, dict]:
         "De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.",
         f"Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **{len(ha_long)}**.",
         _table(["Ticker", "Sector", "Industry", "Close", "Afstand HA Low %", "Pivotleeftijd (dagen)", "RVOL 5/21"], [
-            [row.get("ticker"), row.get("sector"), row.get("industry"), row.get("close"),
+            [ticker_label(row.get("ticker"), row.get("industry"), justetf_rows), row.get("sector"), row.get("industry"), row.get("close"),
              row.get("ha_pivot_distance_pct"), row.get("ha_pivot_low_age"), row.get("rvol_5_21")]
             for row in ha_long
         ]),
         f"Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en SMA50): **{len(ha_short)}**.",
         _table(["Ticker", "Sector", "Industry", "Close", "Afstand HA High %", "Pivotleeftijd (dagen)", "RVOL 5/21"], [
-            [row.get("ticker"), row.get("sector"), row.get("industry"), row.get("close"),
+            [ticker_label(row.get("ticker"), row.get("industry"), justetf_rows), row.get("sector"), row.get("industry"), row.get("close"),
              row.get("ha_pivot_distance_pct"), row.get("ha_pivot_high_age"), row.get("rvol_5_21")]
             for row in ha_short
         ]),

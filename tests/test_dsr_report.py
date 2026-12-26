@@ -46,6 +46,31 @@ class DsrReportTests(unittest.TestCase):
             [["AAA", "Software - Infrastructure", "2026-12-24", "JA", "JA"]],
         )
 
+    def test_justetf_top10_industry_star_requires_exact_thematic_match(self):
+        etfs = [
+            {"fund_name": "Global X Cybersecurity UCITS ETF"},
+            {"fund_name": "Global X AI Semiconductor & Quantum UCITS ETF"},
+            {"fund_name": "State Street SPDR S&P Europe Defense Vision UCITS ETF"},
+            {"fund_name": "Invesco EURO STOXX Optimised Banks UCITS ETF"},
+            {"fund_name": "Amundi Core MSCI World UCITS ETF"},
+        ]
+        self.assertTrue(report.justetf_industry_match("Cybersecurity", etfs))
+        self.assertTrue(report.justetf_industry_match("Semiconductors", etfs))
+        self.assertTrue(report.justetf_industry_match("Aerospace & Defense", etfs))
+        self.assertTrue(report.justetf_industry_match("Banks - Regional", etfs))
+        self.assertTrue(report.justetf_industry_match("Banks - Diversified", etfs))
+        self.assertFalse(report.justetf_industry_match("Software - Infrastructure", etfs))
+        self.assertFalse(report.justetf_industry_match("Internet Content & Information", etfs))
+        self.assertFalse(report.justetf_industry_match("Semiconductors", [
+            {"fund_name": "Amundi Core MSCI World UCITS ETF"}
+        ]))
+
+    def test_ticker_label_adds_star_only_for_matching_top10_industry(self):
+        etfs = [{"fund_name": "Global X AI Semiconductor & Quantum UCITS ETF"}]
+        self.assertEqual(report.ticker_label("nvda", "Semiconductors", etfs), "NVDA ⭐")
+        self.assertEqual(report.ticker_label("MSFT", "Software - Infrastructure", etfs), "MSFT")
+        self.assertEqual(report.ticker_label("NVDA", "Semiconductors", []), "NVDA")
+
     def test_news_review_includes_industry_from_technical_scores(self):
         rows = [{
             "ticker": "AAA",

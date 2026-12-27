@@ -252,24 +252,28 @@ def select_long_candidates(
     return approved
 
 
-def long_candidate_reason(fundamental: dict, risk: dict, entry: dict) -> tuple[str, bool]:
-    """Explain the existing Long gates without changing their qualification rules."""
+def long_candidate_reason(
+    fundamental: dict, risk: dict, entry: dict, approved_by_existing_rules: bool
+) -> tuple[str, bool]:
+    """Explain existing Long gates and the separate EMA entry check."""
     fundamental_status = str(fundamental.get("fundamental_status", "ONBEKEND")).upper()
     if fundamental_status != "PASS":
         return f"Fundamenteel {fundamental_status}", False
     if not risk:
         return "OHLC-gegevens ONBEKEND", False
-    up_day = as_bool(risk.get("long_up_day"))
-    open_equals_low = as_bool(risk.get("long_open_equals_low"))
-    if not up_day:
+    if as_bool(risk.get("long_up_day")) is not True:
         return "Geen Up Day", False
-    if not open_equals_low:
+    if as_bool(risk.get("long_open_equals_low")) is not True:
         return "Open ≠ Low", False
+    if not approved_by_existing_rules:
+        return "Niet door bestaande Long-selectie", False
     eligibility = str(entry.get("entry_eligibility", "ONBEKEND")).upper()
     if eligibility == "ENTRYWAARDIG":
         return "VOLLEDIG GEKWALIFICEERD", True
     if eligibility == "WATCHLIST_EMA8":
         return "Koers niet boven EMA8 en/of EMA21", False
+    if eligibility == "WATCHLIST_LONG_CONDITIONS":
+        return "Long-candlevoorwaarden ontbreken", False
     return "EMA-/entrygegevens ONBEKEND", False
 
 
@@ -481,13 +485,16 @@ def build_report() -> tuple[str, dict]:
     long_candidates = select_long_candidates(fundamentals, technical, risk_rows)
     long_technical_candidates = select_long_technical_candidates(technical)
     fundamental_by_ticker = {row.get("ticker", "").upper(): row for row in fundamentals}
+    approved_long_tickers = {row.get("ticker", "").upper() for row in long_candidates}
     long_review_candidates = []
     for tech_candidate in long_technical_candidates:
         ticker = tech_candidate.get("ticker", "").upper()
         fundamental = fundamental_by_ticker.get(ticker, {})
         risk = risk_by_key.get((ticker, "LONG"), {})
         entry = entry_risk_by_key.get((ticker, "LONG"), {})
-        reason, approved = long_candidate_reason(fundamental, risk, entry)
+        reason, approved = long_candidate_reason(
+            fundamental, risk, entry, ticker in approved_long_tickers
+        )
         candidate = dict(tech_candidate)
         candidate.update(fundamental)
         candidate["qualification_reason"] = reason
@@ -665,7 +672,7 @@ def build_report() -> tuple[str, dict]:
     long_summary = (
         f"Technisch gekwalificeerd: **{long_tech_count}**. Fundamenteel PASS: **{fundamental_status.get('passed', 0)}**; "
         f"FAIL: **{fundamental_status.get('failed', 0)}**; onbekend: **{fundamental_status.get('unknown', 0)}**; data: **{fundamental_status.get('data_status', 'UNKNOWN')}**. "
-        f"Volledig gekwalificeerd (groen): **{len(long_candidates)}**. Alle technisch gekwalificeerde kandidaten staan hieronder; de laatste kolom vermeldt de reden als ze niet volledig kwalificeren."
+        f"Volledig gekwalificeerd (groen): **{sum(bool(row.get('fully_qualified')) for row in long_review_candidates)}**. Alle technisch gekwalificeerde kandidaten staan hieronder; de laatste kolom vermeldt de reden als ze niet volledig kwalificeren."
     )
     if unresolved_fundamental_unknown:
         long_summary += " Fundamenteel ONBEKEND (niet goedgekeurd): " + ", ".join(unresolved_fundamental_unknown) + "."

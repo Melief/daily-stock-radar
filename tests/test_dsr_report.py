@@ -293,6 +293,35 @@ class DsrReportTests(unittest.TestCase):
 
 
 
+    def test_thematic_overlap_uses_current_dsr_tickers_and_top10_themes(self):
+        technical = [
+            {"ticker": ticker} for ticker in
+            ["FTNT", "QLYS", "ANET", "CSCO", "AM", "PBA", "NUE", "MSFT"]
+        ]
+        etfs = [
+            {"fund_name": "Global X Cybersecurity UCITS ETF"},
+            {"fund_name": "Global X AI Semiconductor & Quantum UCITS ETF"},
+            {"fund_name": "iShares Diversified Commodity Swap UCITS ETF"},
+        ]
+        self.assertEqual(
+            report.thematic_overlap_rows(technical, etfs),
+            [
+                ["Cybersecurity", "FTNT, QLYS"],
+                ["AI-infrastructuur", "ANET, CSCO"],
+                ["Commodities", "AM, NUE, PBA"],
+            ],
+        )
+
+    def test_thematic_overlap_omits_tickers_not_in_current_dsr_or_themes_not_in_top10(self):
+        technical = [{"ticker": "FTNT"}, {"ticker": "ANET"}, {"ticker": "AM"}]
+        etfs = [{"fund_name": "Global X Cybersecurity UCITS ETF"}]
+        self.assertEqual(
+            report.thematic_overlap_rows(technical, etfs),
+            [["Cybersecurity", "FTNT"]],
+        )
+
+
+
 class QualityScoreTests(unittest.TestCase):
     def test_technical_coverage_90_percent_is_acceptable_but_below_is_not(self):
         self.assertTrue(report._technical_coverage_acceptable({

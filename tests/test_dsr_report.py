@@ -35,30 +35,35 @@ class DsrReportTests(unittest.TestCase):
         passing_risk = {"long_up_day": "True", "long_open_equals_low": "True"}
         self.assertEqual(
             report.long_candidate_reason(base_fundamental, passing_risk,
-                {"entry_eligibility": "ENTRYWAARDIG"}),
+                {"entry_eligibility": "ENTRYWAARDIG"}, True),
             ("VOLLEDIG GEKWALIFICEERD", True),
         )
         self.assertEqual(
+            report.long_candidate_reason(base_fundamental, passing_risk,
+                {"entry_eligibility": "ENTRYWAARDIG"}, False),
+            ("Niet door bestaande Long-selectie", False),
+        )
+        self.assertEqual(
             report.long_candidate_reason(base_fundamental,
-                {"long_up_day": "False", "long_open_equals_low": "True"}, {}),
+                {"long_up_day": "False", "long_open_equals_low": "True"}, {}, False),
             ("Geen Up Day", False),
         )
         self.assertEqual(
             report.long_candidate_reason(base_fundamental,
-                {"long_up_day": "True", "long_open_equals_low": "False"}, {}),
+                {"long_up_day": "True", "long_open_equals_low": "False"}, {}, False),
             ("Open ≠ Low", False),
         )
         self.assertEqual(
             report.long_candidate_reason(base_fundamental, passing_risk,
-                {"entry_eligibility": "WATCHLIST_EMA8"}),
+                {"entry_eligibility": "WATCHLIST_EMA8"}, True),
             ("Koers niet boven EMA8 en/of EMA21", False),
         )
         self.assertEqual(
-            report.long_candidate_reason({"fundamental_status": "FAIL"}, passing_risk, {}),
+            report.long_candidate_reason({"fundamental_status": "FAIL"}, passing_risk, {}, False),
             ("Fundamenteel FAIL", False),
         )
         self.assertEqual(
-            report.long_candidate_reason({"fundamental_status": "UNKNOWN"}, passing_risk, {}),
+            report.long_candidate_reason({"fundamental_status": "UNKNOWN"}, passing_risk, {}, False),
             ("Fundamenteel UNKNOWN", False),
         )
 

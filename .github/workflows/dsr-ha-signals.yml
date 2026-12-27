@@ -21,6 +21,7 @@ on:
       - "scripts/ha_signals.py"
       - "scripts/market_context.py"
       - "scripts/technical_score.py"
+      - "scripts/yahoo_symbols.py"
       - "scripts/entry_risk.py"
       - "scripts/long_fundamental_screen.py"
       - "scripts/dsr_schedule_guard.py"

@@ -339,6 +339,43 @@ def justetf_industry_match(industry: str, etf_rows: list[dict]) -> bool:
     return False
 
 
+THEMATIC_TICKER_MAP = {
+    "Cybersecurity": {"FTNT", "QLYS"},
+    "AI-infrastructuur": {"ANET", "CSCO"},
+    "Commodities": {"AM", "PBA", "NUE"},
+}
+
+
+def thematic_etf_match(theme: str, etf_rows: list[dict]) -> bool:
+    """Check whether the current justETF Top 10 contains an ETF for this theme."""
+    names = [str(row.get("fund_name", "")).casefold() for row in etf_rows]
+    if theme == "Cybersecurity":
+        return any("cybersecurity" in name for name in names)
+    if theme == "AI-infrastructuur":
+        return any("semiconductor" in name or "artificial intelligence" in name or " ai " in f" {name} " for name in names)
+    if theme == "Commodities":
+        return any("commodity" in name or "commodities" in name for name in names)
+    return False
+
+
+def thematic_overlap_rows(
+    technical_rows: list[dict], etf_rows: list[dict]
+) -> list[list[str]]:
+    """Show curated thematic links only when both the ticker and ETF are current."""
+    current_tickers = {
+        str(row.get("ticker", "")).strip().upper()
+        for row in technical_rows if str(row.get("ticker", "")).strip()
+    }
+    result = []
+    for theme, mapped_tickers in THEMATIC_TICKER_MAP.items():
+        if not thematic_etf_match(theme, etf_rows):
+            continue
+        matches = sorted(current_tickers & mapped_tickers)
+        if matches:
+            result.append([theme, ", ".join(matches)])
+    return result
+
+
 def ticker_label(ticker: str, industry: str, etf_rows: list[dict]) -> str:
     ticker_text = str(ticker or "").strip().upper()
     return f"{ticker_text} ⭐" if justetf_industry_match(industry, etf_rows) else ticker_text
@@ -690,6 +727,10 @@ def build_report() -> tuple[str, dict]:
         *market_lines,
         "",
         *justetf_report_section(),
+        "",
+        "## Thematische raakvlakken DSR × justETF Top 10",
+        "Thematische overlap is indicatief; tickers moeten in de actuele DSR staan en het thema moet vertegenwoordigd zijn in de actuele justETF Top 10. Dit is geen ETF-holdingsmatch en beïnvloedt geen selectie of kwalificatie.",
+        _table(["Thema", "DSR-tickers"], thematic_overlap_rows(technical, justetf_rows)),
         "",
         "## 2. Brondekking",
         _table(["Bron", "Status", "Tickers", "Laatste succes", "Leeftijd (uur)", "Detail"], source_table_rows),

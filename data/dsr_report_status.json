@@ -1,6 +1,6 @@
 {
-  "status": "FULL",
-  "operational_status": "OK",
+  "status": "PARTIAL",
+  "operational_status": "PARTIAL",
   "technical_coverage_accepted": true,
   "session_date": "2026-12-24",
   "quality_scores": {
@@ -62,9 +62,11 @@
   "short_borrow_unknown": 0,
   "ha_long_signals": 2,
   "ha_short_signals": 0,
-  "pending_components": [],
+  "pending_components": [
+    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
+  ],
   "non_blocking_components": [
     "Technische analyse: 93.1% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=0, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
+    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=0, REVIEW=0; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

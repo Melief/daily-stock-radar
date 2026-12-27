@@ -33,3 +33,4 @@ Blue Sky,QLYS,True,OK
 Blue Sky,SLDE,True,OK
 Blue Sky,TPC,True,OK
 Blue Sky,WAB,True,OK
+BlueSkyATH,,False,BRONFOUT: Verplicht bronbestand ontbreekt: data/blue_sky_ath_tickers.csv

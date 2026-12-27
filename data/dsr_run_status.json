@@ -1,19 +1,23 @@
 {
-  "status": "FULL",
+  "status": "PARTIAL",
   "ha_pipeline_status": "PARTIAL",
-  "source_status": "FULL",
+  "source_status": "PARTIAL",
   "analysis_status": "PARTIAL",
-  "pending_components": [],
-  "generated_at": "2026-12-26T09:08:43+00:00",
+  "pending_components": [
+    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
+  ],
+  "generated_at": "2026-12-27T09:12:28+00:00",
   "unique_tickers": 29,
   "unknown_market_data_tickers": 2,
-  "source_count": 4,
-  "source_errors": {},
+  "source_count": 5,
+  "source_errors": {
+    "BlueSkyATH": "Verplicht bronbestand ontbreekt: data/blue_sky_ath_tickers.csv"
+  },
   "source_warnings": {},
   "missing_ha_rows": 0,
   "market_context_status": "FULL",
   "market_context_data_status": "FULL",
-  "report_status": "FULL",
+  "report_status": "PARTIAL",
   "component_status": {
     "technical_scores": "PARTIAL",
     "long_fundamentals": "FULL",
@@ -67,6 +71,6 @@
   },
   "non_blocking_components": [
     "Technische analyse: 93.1% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=0, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
+    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=0, REVIEW=0; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

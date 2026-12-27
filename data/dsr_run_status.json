@@ -4,7 +4,7 @@
   "source_status": "FULL",
   "analysis_status": "PARTIAL",
   "pending_components": [],
-  "generated_at": "2026-12-27T09:21:04+00:00",
+  "generated_at": "2026-12-27T09:39:55+00:00",
   "unique_tickers": 33,
   "unknown_market_data_tickers": 2,
   "source_count": 5,
@@ -44,8 +44,8 @@
       ]
     },
     "data_coverage": {
-      "score": 65.1,
-      "band": "BEPERKT BRUIKBAAR",
+      "score": 96.7,
+      "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
           "name": "Long fundamentals",
@@ -60,7 +60,7 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 0.0
+          "coverage_pct": 95.0
         }
       ]
     }
@@ -68,6 +68,6 @@
   "non_blocking_components": [
     "Technische analyse: 93.9% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
     "Long fundamentals: CURRENT; PASS=18, FAIL=2, UNKNOWN=1.",
-    "News/event review en risicoverrijking: risk UNKNOWN=20, news UNKNOWN=20, REVIEW=0; deze optionele gegevens worden niet als PASS behandeld."
+    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=0, REVIEW=0; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

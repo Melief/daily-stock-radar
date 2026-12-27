@@ -252,6 +252,27 @@ def select_long_candidates(
     return approved
 
 
+def long_candidate_reason(fundamental: dict, risk: dict, entry: dict) -> tuple[str, bool]:
+    """Explain the existing Long gates without changing their qualification rules."""
+    fundamental_status = str(fundamental.get("fundamental_status", "ONBEKEND")).upper()
+    if fundamental_status != "PASS":
+        return f"Fundamenteel {fundamental_status}", False
+    if not risk:
+        return "OHLC-gegevens ONBEKEND", False
+    up_day = as_bool(risk.get("long_up_day"))
+    open_equals_low = as_bool(risk.get("long_open_equals_low"))
+    if not up_day:
+        return "Geen Up Day", False
+    if not open_equals_low:
+        return "Open ≠ Low", False
+    eligibility = str(entry.get("entry_eligibility", "ONBEKEND")).upper()
+    if eligibility == "ENTRYWAARDIG":
+        return "VOLLEDIG GEKWALIFICEERD", True
+    if eligibility == "WATCHLIST_EMA8":
+        return "Koers niet boven EMA8 en/of EMA21", False
+    return "EMA-/entrygegevens ONBEKEND", False
+
+
 def select_short_candidates(technical_rows: list[dict]) -> list[dict]:
     """Require technical Short criteria and a confirmed DOWN Heikin-Ashi day."""
     result = []
@@ -458,20 +479,34 @@ def build_report() -> tuple[str, dict]:
     }
 
     long_candidates = select_long_candidates(fundamentals, technical, risk_rows)
+    long_technical_candidates = select_long_technical_candidates(technical)
+    fundamental_by_ticker = {row.get("ticker", "").upper(): row for row in fundamentals}
+    long_review_candidates = []
+    for tech_candidate in long_technical_candidates:
+        ticker = tech_candidate.get("ticker", "").upper()
+        fundamental = fundamental_by_ticker.get(ticker, {})
+        risk = risk_by_key.get((ticker, "LONG"), {})
+        entry = entry_risk_by_key.get((ticker, "LONG"), {})
+        reason, approved = long_candidate_reason(fundamental, risk, entry)
+        candidate = dict(tech_candidate)
+        candidate.update(fundamental)
+        candidate["qualification_reason"] = reason
+        candidate["fully_qualified"] = approved
+        long_review_candidates.append(candidate)
     short_candidates = select_short_candidates(technical)
     session = (market.get("session_date") or
                (technical[0].get("score_date") if technical else "ONBEKEND"))
     justetf_rows = current_justetf_top10_rows()
 
     long_table = []
-    for candidate in long_candidates:
+    for candidate in long_review_candidates:
         ticker = candidate.get("ticker", "").upper()
         tech = tech_by_ticker.get(ticker, {})
         ha = ha_by_ticker.get(ticker, {})
         risk = risk_by_key.get((ticker, "LONG"), {})
         entry = entry_risk_by_key.get((ticker, "LONG"), {})
         long_table.append([
-            ticker_label(ticker, candidate.get("industry") or tech.get("industry"), justetf_rows),
+            ("🟢 " if candidate.get("fully_qualified") else "⚪ ") + ticker_label(ticker, candidate.get("industry") or tech.get("industry"), justetf_rows),
             candidate.get("sources", ""), candidate.get("sector", ""),
             candidate.get("industry", "") or tech.get("industry", ""), ha.get("ha_day_type", tech.get("ha_day_type", "")),
             inside_day_up_day_label(risk), candidate.get("technical_score", ""), ema_summary(tech),
@@ -480,7 +515,7 @@ def build_report() -> tuple[str, dict]:
             risk.get("high_52w", ""), proximity_bar(risk.get("distance_to_52w_high_pct"), "52w"),
             risk.get("all_time_high", ""), proximity_bar(risk.get("distance_to_ath_pct"), "ath"),
             tech.get("rvol_5_21", ""), risk.get("risk_status", "ONBEKEND"),
-            entry.get("action", "ONBEKEND"),
+            entry.get("action", "ONBEKEND"), candidate.get("qualification_reason", "ONBEKEND"),
         ])
 
     short_table = []
@@ -630,7 +665,7 @@ def build_report() -> tuple[str, dict]:
     long_summary = (
         f"Technisch gekwalificeerd: **{long_tech_count}**. Fundamenteel PASS: **{fundamental_status.get('passed', 0)}**; "
         f"FAIL: **{fundamental_status.get('failed', 0)}**; onbekend: **{fundamental_status.get('unknown', 0)}**; data: **{fundamental_status.get('data_status', 'UNKNOWN')}**. "
-        f"Goedgekeurd voor verdere Long-beoordeling: **{len(long_candidates)}**."
+        f"Volledig gekwalificeerd (groen): **{len(long_candidates)}**. Alle technisch gekwalificeerde kandidaten staan hieronder; de laatste kolom vermeldt de reden als ze niet volledig kwalificeren."
     )
     if unresolved_fundamental_unknown:
         long_summary += " Fundamenteel ONBEKEND (niet goedgekeurd): " + ", ".join(unresolved_fundamental_unknown) + "."
@@ -654,7 +689,7 @@ def build_report() -> tuple[str, dict]:
         "",
         "## 3. Long",
         long_summary,
-        _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Inside Day + Up Day", "Score", "EMA8/21", "Entrystatus", "Afstand EMA8 %", "Afstand EMA21 %", "Koers", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "RVOL 5/21", "Nieuws", "Actie"], long_table),
+        _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Inside Day + Up Day", "Score", "EMA8/21", "Entrystatus", "Afstand EMA8 %", "Afstand EMA21 %", "Koers", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "RVOL 5/21", "Nieuws", "Actie", "Long-kwalificatie"], long_table),
         "",
         "## 4. Short",
         f"Technisch gekwalificeerd: **{short_tech_count}**. IBKR beschikbaar: **{borrow_available}**; "

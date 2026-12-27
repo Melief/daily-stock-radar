@@ -30,6 +30,38 @@ class DsrReportTests(unittest.TestCase):
             ["PASS", "NO_ATH", "HA_DOWN", "HA_UNKNOWN"],
         )
 
+    def test_long_candidate_reason_matches_existing_entry_gates(self):
+        base_fundamental = {"fundamental_status": "PASS"}
+        passing_risk = {"long_up_day": "True", "long_open_equals_low": "True"}
+        self.assertEqual(
+            report.long_candidate_reason(base_fundamental, passing_risk,
+                {"entry_eligibility": "ENTRYWAARDIG"}),
+            ("VOLLEDIG GEKWALIFICEERD", True),
+        )
+        self.assertEqual(
+            report.long_candidate_reason(base_fundamental,
+                {"long_up_day": "False", "long_open_equals_low": "True"}, {}),
+            ("Geen Up Day", False),
+        )
+        self.assertEqual(
+            report.long_candidate_reason(base_fundamental,
+                {"long_up_day": "True", "long_open_equals_low": "False"}, {}),
+            ("Open ≠ Low", False),
+        )
+        self.assertEqual(
+            report.long_candidate_reason(base_fundamental, passing_risk,
+                {"entry_eligibility": "WATCHLIST_EMA8"}),
+            ("Koers niet boven EMA8 en/of EMA21", False),
+        )
+        self.assertEqual(
+            report.long_candidate_reason({"fundamental_status": "FAIL"}, passing_risk, {}),
+            ("Fundamenteel FAIL", False),
+        )
+        self.assertEqual(
+            report.long_candidate_reason({"fundamental_status": "UNKNOWN"}, passing_risk, {}),
+            ("Fundamenteel UNKNOWN", False),
+        )
+
     def test_inside_day_report_shows_only_ja_ja_and_includes_industry(self):
         technical = [
             {"ticker": "AAA", "industry": "Software - Infrastructure"},

@@ -13,8 +13,10 @@ on:
       - "scripts/source_status.py"
       - "scripts/test_finviz.py"
       - "scripts/test_blue_sky.py"
+      - "scripts/test_blue_sky_ath.py"
       - "scripts/merge_source_status.py"
       - "blue_sky_url.txt"
+      - "blue_sky_ath_url.txt"
       - "finviz_url.txt"
       - "scripts/sync_finviz_to_sheets.py"
       - "scripts/is_finviz_refresh_time.py"
@@ -55,6 +57,16 @@ jobs:
         continue-on-error: true
         run: python scripts/test_blue_sky.py
 
+      - name: Fetch BlueSkyATH tickers and create CSV
+        id: blue_sky_ath
+        continue-on-error: true
+        run: python scripts/test_blue_sky_ath.py
+
+      - name: Report BlueSkyATH fetch failure without blocking other sources
+        if: steps.blue_sky_ath.outcome == 'failure'
+        run: |
+          echo "::warning::BlueSkyATH refresh failed. Existing BlueSkyATH CSV was left unchanged; other source refreshes continue."
+
       - name: Record Finviz refresh status
         if: always() && steps.finviz.outcome != 'skipped'
         run: python scripts/source_status.py fv_momentum_darvas "${{ steps.finviz.outcome }}" --detail "Finviz fetch step"
@@ -62,6 +74,10 @@ jobs:
       - name: Record Blue Sky refresh status
         if: always() && steps.blue_sky.outcome != 'skipped'
         run: python scripts/source_status.py blue_sky "${{ steps.blue_sky.outcome }}" --detail "Blue Sky fetch step"
+
+      - name: Record BlueSkyATH refresh status
+        if: always() && steps.blue_sky_ath.outcome != 'skipped'
+        run: python scripts/source_status.py blue_sky_ath "${{ steps.blue_sky_ath.outcome }}" --detail "BlueSkyATH fetch step"
 
       - name: Commit updated ticker CSVs to GitHub
         run: |
@@ -72,10 +88,11 @@ jobs:
             git add data/source_status/*.json
           fi
           if [ -f data/blue_sky_tickers.csv ]; then git add data/blue_sky_tickers.csv; fi
+          if [ -f data/blue_sky_ath_tickers.csv ]; then git add data/blue_sky_ath_tickers.csv; fi
           if git diff --cached --quiet; then
             echo "Ticker CSV is unchanged; no commit needed."
           else
-            git commit -m "Update Finviz and Blue Sky ticker CSVs"
+            git commit -m "Update Finviz, Blue Sky and BlueSkyATH ticker CSVs"
             # Other workflows may also update main; rebase before pushing.
             for attempt in 1 2 3; do
               git fetch origin main
@@ -135,17 +152,24 @@ jobs:
         run: |
           echo "::warning::Blue Sky refresh failed. Existing Blue Sky CSV was left unchanged; Finviz refresh and Sheets sync continue."
 
+      - name: Report BlueSkyATH fetch failure after preserving other sources
+        if: steps.blue_sky_ath.outcome == 'failure'
+        run: |
+          echo "::warning::BlueSkyATH refresh failed. Existing BlueSkyATH CSV was left unchanged."
+
       - name: Upload ticker CSV artifact
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: finviz-tickers-csv
-          path: finviz_tickers.csv
+          path: |
+            finviz_tickers.csv
+            data/blue_sky_ath_tickers.csv
           if-no-files-found: warn
           retention-days: 7
 
       - name: Mark partial Finviz or Blue Sky refresh as failed
-        if: steps.finviz.outcome == 'failure' || steps.blue_sky.outcome == 'failure'
+        if: steps.finviz.outcome == 'failure' || steps.blue_sky.outcome == 'failure' || steps.blue_sky_ath.outcome == 'failure'
         run: |
-          echo "Source refresh is PARTIAL: Finviz and/or Blue Sky failed. Successful source CSVs and independent status records were preserved; HA processing is triggered separately."
+          echo "Source refresh is PARTIAL: Finviz, Blue Sky and/or BlueSkyATH failed. Successful source CSVs and independent status records were preserved; HA processing is triggered separately."
           exit 1

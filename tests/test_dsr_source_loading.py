@@ -89,13 +89,13 @@ class ReadSourceTests(unittest.TestCase):
 
 
 class LoadUniverseTests(unittest.TestCase):
-    def test_config_has_only_four_active_sources(self):
+    def test_config_has_only_five_active_sources(self):
         sources = ha_signals.load_source_config()
         names = {name for name, _, _ in sources}
         self.assertEqual(names, {
-            "FV Momentum Darvas", "Blue Sky", "Simpel Monsters", "Follow Thrue"
+            "FV Momentum Darvas", "Blue Sky", "BlueSkyATH", "Simpel Monsters", "Follow Thrue"
         })
-        self.assertEqual(len(sources), 4)
+        self.assertEqual(len(sources), 5)
 
     def test_bad_source_does_not_block_valid_source(self):
         with tempfile.TemporaryDirectory(dir=ha_signals.ROOT) as temp:

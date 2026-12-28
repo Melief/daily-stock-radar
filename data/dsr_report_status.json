@@ -2,7 +2,7 @@
   "status": "FULL",
   "operational_status": "OK",
   "technical_coverage_accepted": true,
-  "session_date": "2026-12-24",
+  "session_date": "2026-12-28",
   "quality_scores": {
     "core_quality": {
       "score": 93.3,
@@ -26,13 +26,13 @@
       ]
     },
     "data_coverage": {
-      "score": 96.7,
+      "score": 97.0,
       "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
           "name": "Long fundamentals",
           "weight": 10,
-          "coverage_pct": 95.2
+          "coverage_pct": 94.1
         },
         {
           "name": "Short borrow",
@@ -42,7 +42,7 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 95.0
+          "coverage_pct": 96.9
         }
       ]
     }
@@ -55,19 +55,19 @@
   ],
   "short_borrow_status": "FULL",
   "candidate_risk_news_status": "FULL",
-  "candidate_risk_unknown": 2,
+  "candidate_risk_unknown": 1,
   "candidate_news_unknown": 0,
-  "long_technical_candidates": 21,
-  "long_approved_candidates": 2,
+  "long_technical_candidates": 17,
+  "long_approved_candidates": 0,
   "short_technical_candidates": 0,
-  "short_borrow_available": 2,
+  "short_borrow_available": 1,
   "short_borrow_unknown": 0,
-  "ha_long_signals": 2,
+  "ha_long_signals": 4,
   "ha_short_signals": 0,
   "pending_components": [],
   "non_blocking_components": [
     "Technische analyse: 93.9% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "Long fundamentals: CURRENT; PASS=18, FAIL=2, UNKNOWN=1.",
-    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=0, REVIEW=3; deze optionele gegevens worden niet als PASS behandeld."
+    "Long fundamentals: CURRENT; PASS=15, FAIL=1, UNKNOWN=1.",
+    "News/event review en risicoverrijking: risk UNKNOWN=1, news UNKNOWN=0, REVIEW=3; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

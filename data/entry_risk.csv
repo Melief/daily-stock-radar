@@ -2,10 +2,10 @@ ticker,candidate_type,sector,industry,sources,technical_score,ha_day_type,ha_ope
 ANF,LONG,Consumer Cyclical,Apparel Retail,Blue Sky;Follow Thrue,4.0,UP,True,True,1.95,WATCHLIST_LONG_CONDITIONS,186.39,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-24
 ATEN,LONG,Technology,Software - Infrastructure,Blue Sky;BlueSkyATH,4.0,UP,True,True,5.58,WATCHLIST_LONG_CONDITIONS,46.05,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-24
 ATI,LONG,Industrials,Metal Fabrication,Blue Sky,4.0,UP,True,True,4.36,WATCHLIST_LONG_CONDITIONS,224.32,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-24
-AVPT,LONG,Technology,Software - Infrastructure,Blue Sky;Follow Thrue,3.0,UP,False,False,1.0,WATCHLIST_LONG_CONDITIONS,19.0,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-24
-CSCO,LONG,Technology,Communication Equipment,BlueSkyATH,5.0,UP,True,True,4.18,WATCHLIST_LONG_CONDITIONS,133.23,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-24
+AVPT,LONG,Technology,Software - Infrastructure,Blue Sky;Follow Thrue,3.0,UP,False,False,1.0,WATCHLIST_LONG_CONDITIONS,19.0,,REVIEW,WATCHLIST: Long-voorwaarden ontbreken,2026-12-24
+CSCO,LONG,Technology,Communication Equipment,BlueSkyATH,5.0,UP,True,True,4.18,WATCHLIST_LONG_CONDITIONS,133.23,,REVIEW,WATCHLIST: Long-voorwaarden ontbreken,2026-12-24
 EXPO,LONG,Industrials,Engineering & Construction,Follow Thrue,3.0,DOWN,False,False,0.84,ENTRYWAARDIG,94.36,,CHECKED,ENTRYWAARDIG,2026-12-24
-FFIV,LONG,Technology,Software - Infrastructure,Blue Sky,4.0,UP,True,True,2.62,WATCHLIST_LONG_CONDITIONS,450.1,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-24
+FFIV,LONG,Technology,Software - Infrastructure,Blue Sky,4.0,UP,True,True,2.62,WATCHLIST_LONG_CONDITIONS,450.1,,REVIEW,WATCHLIST: Long-voorwaarden ontbreken,2026-12-24
 FIGS,LONG,Consumer Cyclical,Apparel Manufacturing,Follow Thrue,3.0,UP,False,False,2.05,WATCHLIST_LONG_CONDITIONS,23.05,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-24
 FTNT,LONG,Technology,Software - Infrastructure,BlueSkyATH,4.0,UP,True,True,6.01,WATCHLIST_LONG_CONDITIONS,202.14,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-24
 GRMN,LONG,Technology,Scientific & Technical Instruments,Blue Sky,3.0,UP,True,True,2.17,WATCHLIST_LONG_CONDITIONS,285.71,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-24

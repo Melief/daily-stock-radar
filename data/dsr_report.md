@@ -1,20 +1,20 @@
 # DAILY STOCK RADAR — OPERATIONEEL OK
-**Gegevensdatum:** 2026-12-28  
+**Gegevensdatum:** 2026-12-29  
 **Status:** OK
 
 ## DSR-kwaliteit
 - **Kernkwaliteit:** 93.1/100 — ZEER GOED BRUIKBAAR
-- **Datadekking:** 97.1/100 — ZEER GOED BRUIKBAAR
+- **Datadekking:** 33.3/100 — ONVOLDOENDE BASIS
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
-- **SPX:** close 7418.9702; SMA20 7247.4645; SMA50 7399.1894; positie BOVEN_BEIDE; EMA8 7320.2877; EMA21 7280.2124; EMA-status BULLISH; momentum 5d 1.61%; 21d 3.29%; EMA-status BULLISH
-- **QQQ:** close 678.67; SMA20 658.4125; SMA50 671.8554; positie BOVEN_BEIDE; EMA8 670.5152; EMA21 663.1458; EMA-status BULLISH; momentum 5d 0.11%; 21d 7.06%; EMA-status BULLISH
-- **Marktregime:** RISK-ON
+- **SPX:** close 7393.3999; SMA20 7249.898; SMA50 7393.8686; positie GEMENGD; EMA8 7336.5348; EMA21 7290.5021; EMA-status BULLISH; momentum 5d 0.6%; 21d 1.31%; EMA-status BULLISH
+- **QQQ:** close 674.72; SMA20 659.241; SMA50 671.1538; positie BOVEN_BEIDE; EMA8 671.4496; EMA21 664.198; EMA-status NEUTRAL; momentum 5d -0.48%; 21d 3.65%; EMA-status NEUTRAL
+- **Marktregime:** NEUTRAAL
 
 ## justETF — Top 10 op 1-maandsrendement
 Gerangschikt binnen de 100 ETF’s op de justETF Top 100-pagina (universum gebaseerd op 1-jaarsrendement). Rendementen in EUR.
-_Bronstatus OK; 100 ETF’s verwerkt; opgehaald 2026-12-29T10:14:30.777496+00:00._
+_Bronstatus OK; 100 ETF’s verwerkt; opgehaald 2026-12-29T21:05:00.945116+00:00._
 | # | ETF | 1 maand | 1 jaar | Fondsomvang (€ mln) | TER |
 | --- | --- | --- | --- | --- | --- |
 | 1 | iShares Diversified Commodity Swap UCITS ETF | 54.77% | 101.18% | 2094.0 | 0.19% |
@@ -38,63 +38,63 @@ Thematische overlap is indicatief; tickers moeten in de actuele DSR staan en het
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 4 | 2026-12-28T23:58:39+00:00 | 10.3 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 0 | 2026-12-29T03:17:06+00:00 | 7.0 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
-| Follow Thrue | CURRENT | 14 | 2026-12-29T03:17:25+00:00 | 7.0 | 6 actuele tickers; 8 uitsluitend behouden uit de vorige run; 14 unieke tickers in de DSR-bronlijst. |
-| Blue Sky | CURRENT | 20 | 2026-12-28T23:58:39+00:00 | 10.3 | Blue Sky fetch step |
-| BlueSkyATH | CURRENT | 3 | 2026-12-28T23:58:39+00:00 | 10.3 | BlueSkyATH fetch step |
+| FV Momentum Darvas | CURRENT | 4 | 2026-12-28T23:58:39+00:00 | 21.1 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 0 | 2026-12-29T03:17:06+00:00 | 17.8 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
+| Follow Thrue | CURRENT | 14 | 2026-12-29T03:17:25+00:00 | 17.8 | 6 actuele tickers; 8 uitsluitend behouden uit de vorige run; 14 unieke tickers in de DSR-bronlijst. |
+| Blue Sky | CURRENT | 20 | 2026-12-28T23:58:39+00:00 | 21.1 | Blue Sky fetch step |
+| BlueSkyATH | CURRENT | 3 | 2026-12-28T23:58:39+00:00 | 21.1 | BlueSkyATH fetch step |
 
 ## 3. Long
-Technisch gekwalificeerd: **17**. Fundamenteel PASS: **16**; FAIL: **0**; onbekend: **1**; data: **CURRENT**. Volledig gekwalificeerd (groen): **0**. Alle technisch gekwalificeerde kandidaten staan hieronder; de laatste kolom vermeldt de reden als ze niet volledig kwalificeren. Fundamenteel ONBEKEND (niet goedgekeurd): ANET.
+Technisch gekwalificeerd: **19**. Fundamenteel PASS: **0**; FAIL: **0**; onbekend: **19**; data: **STALE_FALLBACK**. Volledig gekwalificeerd (groen): **0**. Alle technisch gekwalificeerde kandidaten staan hieronder; de laatste kolom vermeldt de reden als ze niet volledig kwalificeren. Fundamenteel ONBEKEND (niet goedgekeurd): ANET, LH, PBA.
 | Ticker | Bron | Sector | Industry | HA | Inside Day + Up Day | Score | EMA8/21 | Entrystatus | Afstand EMA8 % | Afstand EMA21 % | Koers | 52w high (prior) | Afstand % | ATH (prior) | Afstand % | RVOL 5/21 | Nieuws | Actie | Long-kwalificatie |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| ⚪ ANET | Blue Sky | Technology | Computer Hardware | UP | ONBEKEND | 4 | 224.71/209.43 · BULLISH +7.30% WIDENING | ONBEKEND | ONBEKEND | 12.06 | 234.69 | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | 0.763 | ONBEKEND | ONBEKEND | Fundamenteel UNKNOWN |
-| ⚪ ANF | Blue Sky;BlueSkyATH;FV Momentum Darvas;Follow Thrue | Consumer Cyclical | Apparel Retail | UP | NEE | 4 | 185.10/179.03 · BULLISH +3.39% WIDENING | WATCHLIST_LONG_CONDITIONS | 4.29 | 7.83 | 193.04 | 194.0 | 🟠 99.5% ██████████ | 196.99 | 🟢 98.0% ██████████ | 0.998 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
-| ⚪ ATEN | Blue Sky | Technology | Software - Infrastructure | UP | NEE | 4 | 44.21/39.90 · BEAR-TRAP +10.80% NARROWING | WATCHLIST_LONG_CONDITIONS | 4.72 | 16.03 | 46.3 | 47.62 | 🟠 97.2% ██████████ | 47.62 | 🟢 97.2% ██████████ | 0.664 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
-| ⚪ ATI | Blue Sky | Industrials | Metal Fabrication | UP | NEE | 4 | 216.75/206.27 · BULLISH +5.08% WIDENING | WATCHLIST_LONG_CONDITIONS | 2.92 | 8.14 | 223.07 | 243.57 | 🔴 91.6% █████████░ | 243.57 | 🟢 91.6% █████████░ | 0.496 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
-| ⚪ AVPT | Blue Sky;Follow Thrue | Technology | Software - Infrastructure | DOWN | NEE | 4 | 18.85/18.32 · BEAR-TRAP +2.88% NARROWING | WATCHLIST_LONG_CONDITIONS | 0.65 | 3.56 | 18.97 | 19.6 | 🟠 96.8% ██████████ | 20.245 | 🟢 93.7% █████████░ | 0.587 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
-| ⚪ CSCO | Blue Sky | Technology | Communication Equipment | UP | NEE | 4 | 128.84/120.15 · BEAR-TRAP +7.23% NARROWING | WATCHLIST_LONG_CONDITIONS | 2.61 | 10.03 | 132.2 | 133.97 | 🟠 98.7% ██████████ | 133.97 | 🟢 98.7% ██████████ | 0.897 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
-| ⚪ EXPO | Follow Thrue | Industrials | Engineering & Construction | UP | JA | 3 | 93.73/92.35 · BEAR-TRAP +1.50% NARROWING | WATCHLIST_LONG_CONDITIONS | 0.59 | 2.1 | 94.28 | 95.27 | 🟠 99.0% ██████████ | 127.61 | 🔴 73.9% ███████░░░ | 0.624 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
-| ⚪ FOX | FV Momentum Darvas | Communication Services | Entertainment | UP | NEE | 4 | 64.43/62.73 · BULLISH +2.71% WIDENING | WATCHLIST_LONG_CONDITIONS | 2.22 | 4.99 | 65.86 | 68.175 | 🟠 96.6% ██████████ | 68.175 | 🟢 96.6% ██████████ | 0.7 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
-| ⚪ FTNT | Blue Sky | Technology | Software - Infrastructure | UP | NEE | 4 | 193.37/177.62 · BULLISH +8.87% WIDENING | WATCHLIST_LONG_CONDITIONS | 4.87 | 14.17 | 202.79 | 204.5 | 🟠 99.2% ██████████ | 204.5 | 🟢 99.2% ██████████ | 0.578 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
-| ⚪ HNGE | Follow Thrue | Healthcare | Health Information Services | DOWN | NEE | 4 | 128.97/123.59 · BEAR-TRAP +4.35% NARROWING | WATCHLIST_LONG_CONDITIONS | 1.38 | 5.8 | 130.76 | 133.97 | 🟠 97.6% ██████████ | 133.97 | 🟢 97.6% ██████████ | 0.525 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
-| ⚪ MGNI | Follow Thrue | Communication Services | Advertising Agencies | UP | NEE | 4 | 32.35/30.84 · BULLISH +4.88% WIDENING | WATCHLIST_LONG_CONDITIONS | 2.61 | 7.61 | 33.19 | 33.9 | 🟠 97.9% ██████████ | 64.39 | 🔴 51.5% █████░░░░░ | 0.652 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
-| ⚪ MSM | Blue Sky | Industrials | Industrial Distribution | UP | NEE | 3 | 118.68/117.00 · BULLISH +1.44% WIDENING | WATCHLIST_LONG_CONDITIONS | 1.85 | 3.31 | 120.88 | 133.95 | 🔴 90.2% █████████░ | 133.95 | 🟢 90.2% █████████░ | 0.904 | REVIEW | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
-| ⚪ NUE | Blue Sky | Basic Materials | Steel | UP | NEE | 3 | 268.71/262.34 · BULLISH +2.43% WIDENING | WATCHLIST_LONG_CONDITIONS | 3.7 | 6.22 | 278.66 | 287.7 | 🟠 96.9% ██████████ | 287.7 | 🟢 96.9% ██████████ | 0.81 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
-| ⚪ PTGX | Blue Sky | Healthcare | Biotechnology | UP | NEE | 4 | 148.54/144.84 · BEAR-TRAP +2.55% NARROWING | WATCHLIST_LONG_CONDITIONS | 0.59 | 3.15 | 149.41 | 160.81 | 🔴 92.9% █████████░ | 160.81 | 🟢 92.9% █████████░ | 0.648 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
-| ⚪ QLYS | Blue Sky;Follow Thrue | Technology | Software - Infrastructure | UP | NEE | 3 | 235.98/228.18 · BULLISH +3.42% WIDENING | WATCHLIST_LONG_CONDITIONS | 2.87 | 6.39 | 242.76 | 255.98 | 🔴 94.8% █████████░ | 255.98 | 🟢 94.8% █████████░ | 0.664 | REVIEW | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
-| ⚪ SLDE | Blue Sky;FV Momentum Darvas | Financial Services | Insurance - Property & Casualty | DOWN | NEE | 4 | 26.17/25.76 · BEAR-TRAP +1.61% NARROWING | WATCHLIST_LONG_CONDITIONS | 0.58 | 2.19 | 26.32 | 29.145 | 🔴 90.3% █████████░ | 29.145 | 🟢 90.3% █████████░ | 0.716 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
-| ⚪ TPC | Blue Sky;BlueSkyATH;Follow Thrue | Industrials | Engineering & Construction | UP | NEE | 3 | 100.82/98.10 · BULLISH +2.77% WIDENING | WATCHLIST_LONG_CONDITIONS | 2.86 | 5.72 | 103.71 | 104.31 | 🟠 99.4% ██████████ | 104.31 | 🟢 99.4% ██████████ | 0.734 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
+| ⚪ ANET | Blue Sky | ONBEKEND | ONBEKEND | UP | ONBEKEND | 4 | 226.49/211.54 · BEAR-TRAP +7.07% NARROWING | ONBEKEND | ONBEKEND | 10.01 | 232.73 | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | 0.652 | ONBEKEND | ONBEKEND | Fundamenteel UNKNOWN |
+| ⚪ ANF | Blue Sky;BlueSkyATH;FV Momentum Darvas;Follow Thrue | ONBEKEND | ONBEKEND | UP | NEE | 3 | 186.06/179.97 · BULLISH +3.38% WIDENING | WATCHLIST_LONG_CONDITIONS | 1.8 | 5.25 | 189.41 | 197.51 | 🟠 95.9% ██████████ | 197.51 | 🟢 95.9% ██████████ | 0.941 | UNKNOWN | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
+| ⚪ ATEN | Blue Sky | ONBEKEND | ONBEKEND | UP | NEE | 4 | 44.90/40.58 · BULLISH +10.66% WIDENING | WATCHLIST_LONG_CONDITIONS | 5.36 | 16.59 | 47.31 | 47.62 | 🟠 99.3% ██████████ | 47.62 | 🟢 99.3% ██████████ | 0.557 | UNKNOWN | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
+| ⚪ ATI | Blue Sky | ONBEKEND | ONBEKEND | UP | NEE | 4 | 218.04/207.75 · BEAR-TRAP +4.95% NARROWING | WATCHLIST_LONG_CONDITIONS | 2.08 | 7.13 | 222.575 | 243.57 | 🔴 91.4% █████████░ | 243.57 | 🟢 91.4% █████████░ | 0.46 | UNKNOWN | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
+| ⚪ AVPT | Blue Sky;Follow Thrue | ONBEKEND | ONBEKEND | UP | NEE | 4 | 18.97/18.42 · BULLISH +3.02% WIDENING | WATCHLIST_LONG_CONDITIONS | 2.35 | 5.44 | 19.42 | 19.6 | 🟠 99.1% ██████████ | 20.245 | 🟢 95.9% ██████████ | 0.581 | UNKNOWN | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
+| ⚪ CSCO | Blue Sky | ONBEKEND | ONBEKEND | UP | NEE | 4 | 130.20/121.50 · BULLISH +7.16% WIDENING | WATCHLIST_LONG_CONDITIONS | 3.65 | 11.07 | 134.95 | 133.97 | 🟢 100.7% ██████████ | 133.97 | 🟢 100.7% ██████████ | 0.769 | UNKNOWN | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
+| ⚪ EXPO | Follow Thrue | ONBEKEND | ONBEKEND | DOWN | NEE | 3 | 93.72/92.47 · BEAR-TRAP +1.36% NARROWING | WATCHLIST_LONG_CONDITIONS | -0.03 | 1.32 | 93.69 | 95.27 | 🟠 98.3% ██████████ | 127.61 | 🔴 73.4% ███████░░░ | 0.589 | UNKNOWN | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
+| ⚪ FOX | FV Momentum Darvas | ONBEKEND | ONBEKEND | UP | NEE | 4 | 64.84/63.05 · BULLISH +2.83% WIDENING | WATCHLIST_LONG_CONDITIONS | 2.2 | 5.09 | 66.26 | 68.175 | 🟠 97.2% ██████████ | 68.175 | 🟢 97.2% ██████████ | 0.605 | UNKNOWN | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
+| ⚪ FTNT | Blue Sky | ONBEKEND | ONBEKEND | UP | NEE | 4 | 196.63/180.38 · BULLISH +9.01% WIDENING | WATCHLIST_LONG_CONDITIONS | 5.79 | 15.32 | 208.01 | 204.5 | 🟢 101.7% ██████████ | 204.5 | 🟢 101.7% ██████████ | 0.526 | UNKNOWN | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
+| ⚪ HNGE | Follow Thrue | ONBEKEND | ONBEKEND | UP | NEE | 4 | 129.70/124.38 · BEAR-TRAP +4.28% NARROWING | WATCHLIST_LONG_CONDITIONS | 1.96 | 6.32 | 132.235 | 133.97 | 🟠 98.7% ██████████ | 133.97 | 🟢 98.7% ██████████ | 0.412 | UNKNOWN | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
+| ⚪ LH | Blue Sky | ONBEKEND | ONBEKEND | UP | ONBEKEND | 3 | 381.25/378.07 · BULLISH +0.84% WIDENING | ONBEKEND | ONBEKEND | 1.56 | 383.97 | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | 0.653 | ONBEKEND | ONBEKEND | Fundamenteel UNKNOWN |
+| ⚪ MGNI | Follow Thrue | ONBEKEND | ONBEKEND | UP | JA | 4 | 32.55/31.06 · BEAR-TRAP +4.78% NARROWING | WATCHLIST_LONG_CONDITIONS | 2.13 | 7.02 | 33.24 | 33.9 | 🟠 98.0% ██████████ | 64.39 | 🔴 51.6% █████░░░░░ | 0.523 | UNKNOWN | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
+| ⚪ MSM | Blue Sky | ONBEKEND | ONBEKEND | UP | NEE | 3 | 119.37/117.44 · BULLISH +1.65% WIDENING | WATCHLIST_LONG_CONDITIONS | 2.01 | 3.69 | 121.77 | 133.95 | 🔴 90.9% █████████░ | 133.95 | 🟢 90.9% █████████░ | 0.749 | UNKNOWN | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
+| ⚪ NUE | Blue Sky | ONBEKEND | ONBEKEND | UP | NEE | 3 | 272.07/264.30 · BULLISH +2.94% WIDENING | WATCHLIST_LONG_CONDITIONS | 4.32 | 7.39 | 283.83 | 287.7 | 🟠 98.7% ██████████ | 287.7 | 🟢 98.7% ██████████ | 0.622 | UNKNOWN | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
+| ⚪ PBA | BlueSkyATH | ONBEKEND | ONBEKEND | UP | ONBEKEND | 3 | 51.94/51.09 · BULLISH +1.67% WIDENING | ONBEKEND | ONBEKEND | 4.03 | 53.15 | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | 0.617 | ONBEKEND | ONBEKEND | Fundamenteel UNKNOWN |
+| ⚪ PTGX | Blue Sky | ONBEKEND | ONBEKEND | DOWN | NEE | 4 | 148.91/145.33 · BEAR-TRAP +2.46% NARROWING | WATCHLIST_LONG_CONDITIONS | 0.87 | 3.36 | 150.21 | 160.81 | 🔴 93.4% █████████░ | 160.81 | 🟢 93.4% █████████░ | 0.603 | UNKNOWN | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
+| ⚪ QLYS | Blue Sky;Follow Thrue | ONBEKEND | ONBEKEND | UP | NEE | 3 | 238.45/229.90 · BULLISH +3.72% WIDENING | WATCHLIST_LONG_CONDITIONS | 3.63 | 7.48 | 247.11 | 255.98 | 🟠 96.5% ██████████ | 255.98 | 🟢 96.5% ██████████ | 0.634 | UNKNOWN | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
+| ⚪ SLDE | Blue Sky;FV Momentum Darvas | ONBEKEND | ONBEKEND | DOWN | JA | 4 | 26.25/25.83 · BULLISH +1.65% WIDENING | WATCHLIST_LONG_CONDITIONS | 1.13 | 2.8 | 26.55 | 29.145 | 🔴 91.1% █████████░ | 29.145 | 🟢 91.1% █████████░ | 0.637 | UNKNOWN | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
+| ⚪ TPC | Blue Sky;BlueSkyATH;Follow Thrue | ONBEKEND | ONBEKEND | UP | JA | 3 | 101.56/98.65 · BULLISH +2.95% WIDENING | WATCHLIST_LONG_CONDITIONS | 2.52 | 5.55 | 104.12 | 105.0 | 🟠 99.2% ██████████ | 105.0 | 🟢 99.2% ██████████ | 0.553 | UNKNOWN | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
 
 ## 4. Short
-Technisch gekwalificeerd: **0**. IBKR beschikbaar: **1**; IBKR onbekend: **0**.
+Technisch gekwalificeerd: **0**. IBKR beschikbaar: **2**; IBKR onbekend: **0**.
 _Geen kandidaten._
 
 ## Inside Day
 Alleen tickers waarbij zowel Inside Day als Up Day JA is. Dit overzicht is uitsluitend informatief en verandert de Long/Short-selectie niet.
 | Ticker | Industry | Koersdatum | Inside Day | Up Day |
 | --- | --- | --- | --- | --- |
-| ANET | Computer Hardware | 2026-12-28 | JA | JA |
-| EXPO | Engineering & Construction | 2026-12-28 | JA | JA |
+| ABNB | ONBEKEND | 2026-12-29 | JA | JA |
+| FIGS | ONBEKEND | 2026-12-29 | JA | JA |
+| MGNI | ONBEKEND | 2026-12-29 | JA | JA |
+| SLDE | ONBEKEND | 2026-12-29 | JA | JA |
+| TPC | ONBEKEND | 2026-12-29 | JA | JA |
 
 ## 5. HA-signalen
 De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.
-Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **4**.
+Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **1**.
 | Ticker | Sector | Industry | Close | Afstand HA Low % | Pivotleeftijd (dagen) | RVOL 5/21 |
 | --- | --- | --- | --- | --- | --- | --- |
-| AM | Energy | Oil & Gas Midstream | 21.53 | 0.8 | 7 | 0.661 |
-| GRMN | Technology | Scientific & Technical Instruments | 286.43 | 1.9 | 7 | 0.573 |
-| FDX | Industrials | Integrated Freight & Logistics | 315.96 | 2.7 | 7 | 0.668 |
-| NUE | Basic Materials | Steel | 278.66 | 2.7 | 7 | 0.81 |
+| SPOT | ONBEKEND | ONBEKEND | 624.875 | 1.3 | 6 | 0.561 |
 Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en SMA50): **0**.
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 1; news UNKNOWN: 0; review vereist: 2.
-Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
-- **MSM — Industrial Distribution (LONG):** [MSC Industrial's Price-Led Growth Spurt Faces A Tungsten Margin Test In Fiscal Q1 - Finviz](https://news.google.com/rss/articles/CBMisAFBVV95cUxQRk9fUG9STDdEUTNwdHVZWkRqeHc4Yi1uYkdsN0wxNkNTRG9iVDJGd0I4UXEwazF3TU1hMnFuTnJyU0RhUFpYVnpZY2NpUXV6V3VLMHdZOWVJNUlSY0JiRlFzWkpUclpId0dVMEtVc21uRUR1MjJoYTJwUzdFQm45WDFfbFVGajh3WUtWWXNNbHVKMzJVS1lBMHZFN0RLc2tlSWJUMEZhZlBEbDZPR2xHbw?oc=5) — Finviz, 2026-12-28T19:12:17+00:00; signalen: trial
-- **MSM — Industrial Distribution (LONG):** [How to Earn $500 a Month From MSC Industrial Direct Stock Ahead of Q1 Earnings - Benzinga](https://news.google.com/rss/articles/CBMi2AFBVV95cUxPV3djMkNmRGR4ZnhyTlBBekJOUlhCX1VscC1fNTJ1MzB6Wmw1ZTlxaWpCemo2ajFZeTVhWi1td1pNcnJfZi1pWTdsaWVIa3RsaTllam50elJXTUdhLVAxV3BXcTVnVll4N1Z2Umh5bXBCNUxENVlySWlNYVZoOGtOT3Z5MjFDMDItTGEwVXE0SkJTY29QZFFkeGNLcFBvWUJ1TG9Jd1lUTUJ1LTJET2tkMXVHTWg5LTN6bDBxYmwydUJxQTk0NXhzNzdCS2UyeEg2TDBldzNhMUY?oc=5) — Benzinga, 2026-12-23T13:40:23+00:00; signalen: earnings, trial
-- **QLYS — Software - Infrastructure (LONG):** [Qualys (NASDAQ:QLYS) Stock Gets Downgrade from Wall Street Zen - MarketBeat](https://news.google.com/rss/articles/CBMivwFBVV95cUxOMWhKenJoVHFqNExzWHVJNURsSTBEYnpNS05jcy03VUlPeGlUZ19nZzR0bW95YjBEX1k5N1FvRTl0N252Y284ZmFYYjRUTTd3ZmJMWFBVaUVVZzMwSUJhSlJNaU1EeUZpbXh5NjB2cFRQTHRxbDNBX0RSWmdnSTN4VTNONjgyWDdOVVZMblYxY3hsUWhYV0JsTGJMTnd5eEFRa2hDbUJXTkxlZFZJNmxYbnRrTnBFQlBjLXBfZms1bw?oc=5) — MarketBeat, 2026-12-28T06:10:34+00:00; signalen: downgrade
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 18; news UNKNOWN: 18; review vereist: 0.
+Long fundamentals: **STALE_FALLBACK**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
+_Geen nieuwsitems met de ingestelde event-zoektermen aangetroffen. Dit is geen bewijs dat er geen risico bestaat._
 
 ## 7. Nog niet volledig uitgevoerd
 

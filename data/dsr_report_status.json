@@ -2,7 +2,7 @@
   "status": "FULL",
   "operational_status": "OK",
   "technical_coverage_accepted": true,
-  "session_date": "2026-12-28",
+  "session_date": "2026-12-29",
   "quality_scores": {
     "core_quality": {
       "score": 93.1,
@@ -26,13 +26,13 @@
       ]
     },
     "data_coverage": {
-      "score": 97.1,
-      "band": "ZEER GOED BRUIKBAAR",
+      "score": 33.3,
+      "band": "ONVOLDOENDE BASIS",
       "components": [
         {
           "name": "Long fundamentals",
           "weight": 10,
-          "coverage_pct": 94.1
+          "coverage_pct": 0.0
         },
         {
           "name": "Short borrow",
@@ -42,32 +42,34 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 97.1
+          "coverage_pct": 0.0
         }
       ]
     }
   },
   "technical_score_status": "PARTIAL",
   "long_fundamental_status": "PARTIAL",
-  "long_fundamental_data_status": "CURRENT",
+  "long_fundamental_data_status": "STALE_FALLBACK",
   "unresolved_fundamental_unknown": [
-    "ANET"
+    "ANET",
+    "LH",
+    "PBA"
   ],
   "short_borrow_status": "FULL",
   "candidate_risk_news_status": "FULL",
-  "candidate_risk_unknown": 1,
-  "candidate_news_unknown": 0,
-  "long_technical_candidates": 17,
+  "candidate_risk_unknown": 18,
+  "candidate_news_unknown": 18,
+  "long_technical_candidates": 19,
   "long_approved_candidates": 0,
   "short_technical_candidates": 0,
-  "short_borrow_available": 1,
+  "short_borrow_available": 2,
   "short_borrow_unknown": 0,
-  "ha_long_signals": 4,
+  "ha_long_signals": 1,
   "ha_short_signals": 0,
   "pending_components": [],
   "non_blocking_components": [
     "Technische analyse: 93.5% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "Long fundamentals: CURRENT; PASS=16, FAIL=0, UNKNOWN=1.",
-    "News/event review en risicoverrijking: risk UNKNOWN=1, news UNKNOWN=0, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
+    "Long fundamentals: STALE_FALLBACK; PASS=0, FAIL=0, UNKNOWN=19.",
+    "News/event review en risicoverrijking: risk UNKNOWN=18, news UNKNOWN=18, REVIEW=0; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

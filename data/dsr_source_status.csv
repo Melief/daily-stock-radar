@@ -1,6 +1,6 @@
 source,source_id,status,last_attempt_at,last_success_at,age_hours,included,ticker_count,detail
-FV Momentum Darvas,fv_momentum_darvas,CURRENT,2026-12-28T23:58:39+00:00,2026-12-28T23:58:39+00:00,3.3,True,4,Finviz fetch step
-Simpel Monsters,simpel_monsters,CURRENT,2026-12-29T03:17:06+00:00,2026-12-29T03:17:06+00:00,0.0,True,0,0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst.
-Follow Thrue,follow_thrue,CURRENT,2026-12-29T03:17:25+00:00,2026-12-29T03:17:25+00:00,0.0,True,14,6 actuele tickers; 8 uitsluitend behouden uit de vorige run; 14 unieke tickers in de DSR-bronlijst.
-Blue Sky,blue_sky,CURRENT,2026-12-28T23:58:39+00:00,2026-12-28T23:58:39+00:00,3.3,True,20,Blue Sky fetch step
-BlueSkyATH,blue_sky_ath,CURRENT,2026-12-28T23:58:39+00:00,2026-12-28T23:58:39+00:00,3.3,True,3,BlueSkyATH fetch step
+FV Momentum Darvas,fv_momentum_darvas,CURRENT,2026-12-28T23:58:39+00:00,2026-12-28T23:58:39+00:00,10.3,True,4,Finviz fetch step
+Simpel Monsters,simpel_monsters,CURRENT,2026-12-29T03:17:06+00:00,2026-12-29T03:17:06+00:00,7.0,True,0,0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst.
+Follow Thrue,follow_thrue,CURRENT,2026-12-29T03:17:25+00:00,2026-12-29T03:17:25+00:00,7.0,True,14,6 actuele tickers; 8 uitsluitend behouden uit de vorige run; 14 unieke tickers in de DSR-bronlijst.
+Blue Sky,blue_sky,CURRENT,2026-12-28T23:58:39+00:00,2026-12-28T23:58:39+00:00,10.3,True,20,Blue Sky fetch step
+BlueSkyATH,blue_sky_ath,CURRENT,2026-12-28T23:58:39+00:00,2026-12-28T23:58:39+00:00,10.3,True,3,BlueSkyATH fetch step

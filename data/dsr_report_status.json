@@ -26,7 +26,7 @@
       ]
     },
     "data_coverage": {
-      "score": 95.1,
+      "score": 97.1,
       "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
@@ -42,7 +42,7 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 91.2
+          "coverage_pct": 97.1
         }
       ]
     }
@@ -55,8 +55,8 @@
   ],
   "short_borrow_status": "FULL",
   "candidate_risk_news_status": "FULL",
-  "candidate_risk_unknown": 2,
-  "candidate_news_unknown": 1,
+  "candidate_risk_unknown": 1,
+  "candidate_news_unknown": 0,
   "long_technical_candidates": 17,
   "long_approved_candidates": 0,
   "short_technical_candidates": 0,
@@ -68,6 +68,6 @@
   "non_blocking_components": [
     "Technische analyse: 93.5% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
     "Long fundamentals: CURRENT; PASS=16, FAIL=0, UNKNOWN=1.",
-    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=1, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
+    "News/event review en risicoverrijking: risk UNKNOWN=1, news UNKNOWN=0, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

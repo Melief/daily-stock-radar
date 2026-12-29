@@ -4,7 +4,7 @@
 
 ## DSR-kwaliteit
 - **Kernkwaliteit:** 93.1/100 — ZEER GOED BRUIKBAAR
-- **Datadekking:** 95.1/100 — ZEER GOED BRUIKBAAR
+- **Datadekking:** 97.1/100 — ZEER GOED BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -14,43 +14,42 @@
 
 ## justETF — Top 10 op 1-maandsrendement
 Gerangschikt binnen de 100 ETF’s op de justETF Top 100-pagina (universum gebaseerd op 1-jaarsrendement). Rendementen in EUR.
-_Bronstatus OK; 100 ETF’s verwerkt; opgehaald 2026-12-29T03:18:07.397799+00:00._
+_Bronstatus OK; 100 ETF’s verwerkt; opgehaald 2026-12-29T10:14:30.777496+00:00._
 | # | ETF | 1 maand | 1 jaar | Fondsomvang (€ mln) | TER |
 | --- | --- | --- | --- | --- | --- |
-| 1 | Global X Cybersecurity UCITS ETF USD Accumulating | 63.64% | 169.46% | 158.0 | 0.5% |
-| 2 | Global X AI Semiconductor & Quantum UCITS ETF USD Acc | 56.02% | 119.88% | 56.0 | 0.35% |
-| 3 | iShares Diversified Commodity Swap UCITS ETF | 55.73% | 100.59% | 2094.0 | 0.19% |
-| 4 | State Street SPDR S&P Europe Defense Vision UCITS ETF EUR Unhedged (Acc) | 51.96% | 42.94% | 30.0 | 0.2% |
-| 5 | Invesco EURO STOXX Optimised Banks UCITS ETF | 48.25% | 57.6% | 163.0 | 0.3% |
-| 6 | Amundi MSCI Europe High Dividend Factor UCITS ETF EUR (C) | 47.21% | 76.41% | 548.0 | 0.23% |
-| 7 | Vanguard FTSE Japan UCITS ETF EUR Hedged Accumulating | 45.32% | 61.14% | 112.0 | 0.13% |
-| 8 | Amundi Core MSCI World UCITS ETF USD Dist | 43.22% | 60.75% | 1750.0 | 0.12% |
-| 9 | Amundi Nasdaq-100 Daily (2x) Leveraged UCITS ETF | 42.11% | 43.62% | 1347.0 | 0.6% |
-| 10 | WisdomTree Cybersecurity UCITS ETF USD Acc | 40.36% | 133.49% | 982.0 | 0.45% |
+| 1 | iShares Diversified Commodity Swap UCITS ETF | 54.77% | 101.18% | 2094.0 | 0.19% |
+| 2 | L&G Cyber Security UCITS ETF CHF Hedged Acc | 31.36% | 91.54% | 42.0 | 0.72% |
+| 3 | Global X Cybersecurity UCITS ETF USD Accumulating | 27.29% | 115.94% | 158.0 | 0.5% |
+| 4 | First Trust Nasdaq Cybersecurity UCITS ETF EUR Hedged Acc | 27.22% | 63.34% | 140.0 | 0.6% |
+| 5 | WisdomTree Cybersecurity UCITS ETF USD Acc | 26.45% | 118.01% | 982.0 | 0.45% |
+| 6 | Fineco AM MSCI ACWI IMI Cyber Security UCITS ETF EUR Acc | 24.58% | 60.16% | 27.0 | 0.38% |
+| 7 | Invesco Cybersecurity UCITS ETF Acc | 24.3% | 85.83% | 28.0 | 0.35% |
+| 8 | Rize Cybersecurity and Data Privacy UCITS ETF | 24.1% | 106.54% | 170.0 | 0.45% |
+| 9 | L&G Hydrogen Economy UCITS ETF USD Acc | 23.54% | 41.81% | 345.0 | 0.49% |
+| 10 | L&G Cyber Security Innovation UCITS ETF USD Acc | 22.93% | 95.62% | 62.0 | 0.49% |
 
 ## Thematische raakvlakken DSR × justETF Top 10
 Thematische overlap is indicatief; tickers moeten in de actuele DSR staan en het thema moet vertegenwoordigd zijn in de actuele justETF Top 10. Dit is geen ETF-holdingsmatch en beïnvloedt geen selectie of kwalificatie.
 | Thema | DSR-tickers |
 | --- | --- |
 | Cybersecurity | FTNT, QLYS |
-| AI-infrastructuur | ANET, CSCO |
 | Commodities | AM, NUE, PBA |
 
 ## 2. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 4 | 2026-12-28T23:58:39+00:00 | 3.3 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 0 | 2026-12-29T03:17:06+00:00 | 0.0 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
-| Follow Thrue | CURRENT | 14 | 2026-12-29T03:17:25+00:00 | 0.0 | 6 actuele tickers; 8 uitsluitend behouden uit de vorige run; 14 unieke tickers in de DSR-bronlijst. |
-| Blue Sky | CURRENT | 20 | 2026-12-28T23:58:39+00:00 | 3.3 | Blue Sky fetch step |
-| BlueSkyATH | CURRENT | 3 | 2026-12-28T23:58:39+00:00 | 3.3 | BlueSkyATH fetch step |
+| FV Momentum Darvas | CURRENT | 4 | 2026-12-28T23:58:39+00:00 | 10.3 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 0 | 2026-12-29T03:17:06+00:00 | 7.0 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
+| Follow Thrue | CURRENT | 14 | 2026-12-29T03:17:25+00:00 | 7.0 | 6 actuele tickers; 8 uitsluitend behouden uit de vorige run; 14 unieke tickers in de DSR-bronlijst. |
+| Blue Sky | CURRENT | 20 | 2026-12-28T23:58:39+00:00 | 10.3 | Blue Sky fetch step |
+| BlueSkyATH | CURRENT | 3 | 2026-12-28T23:58:39+00:00 | 10.3 | BlueSkyATH fetch step |
 
 ## 3. Long
 Technisch gekwalificeerd: **17**. Fundamenteel PASS: **16**; FAIL: **0**; onbekend: **1**; data: **CURRENT**. Volledig gekwalificeerd (groen): **0**. Alle technisch gekwalificeerde kandidaten staan hieronder; de laatste kolom vermeldt de reden als ze niet volledig kwalificeren. Fundamenteel ONBEKEND (niet goedgekeurd): ANET.
 | Ticker | Bron | Sector | Industry | HA | Inside Day + Up Day | Score | EMA8/21 | Entrystatus | Afstand EMA8 % | Afstand EMA21 % | Koers | 52w high (prior) | Afstand % | ATH (prior) | Afstand % | RVOL 5/21 | Nieuws | Actie | Long-kwalificatie |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ⚪ ANET | Blue Sky | Technology | Computer Hardware | UP | ONBEKEND | 4 | 224.71/209.43 · BULLISH +7.30% WIDENING | ONBEKEND | ONBEKEND | 12.06 | 234.69 | ONBEKEND | ONBEKEND | ONBEKEND | ONBEKEND | 0.763 | ONBEKEND | ONBEKEND | Fundamenteel UNKNOWN |
-| ⚪ ANF | Blue Sky;BlueSkyATH;FV Momentum Darvas;Follow Thrue | Consumer Cyclical | Apparel Retail | UP | NEE | 4 | 185.10/179.03 · BULLISH +3.39% WIDENING | WATCHLIST_LONG_CONDITIONS | 4.29 | 7.83 | 193.04 | 194.0 | 🟠 99.5% ██████████ | 196.99 | 🟢 98.0% ██████████ | 0.998 | UNKNOWN | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
+| ⚪ ANF | Blue Sky;BlueSkyATH;FV Momentum Darvas;Follow Thrue | Consumer Cyclical | Apparel Retail | UP | NEE | 4 | 185.10/179.03 · BULLISH +3.39% WIDENING | WATCHLIST_LONG_CONDITIONS | 4.29 | 7.83 | 193.04 | 194.0 | 🟠 99.5% ██████████ | 196.99 | 🟢 98.0% ██████████ | 0.998 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
 | ⚪ ATEN | Blue Sky | Technology | Software - Infrastructure | UP | NEE | 4 | 44.21/39.90 · BEAR-TRAP +10.80% NARROWING | WATCHLIST_LONG_CONDITIONS | 4.72 | 16.03 | 46.3 | 47.62 | 🟠 97.2% ██████████ | 47.62 | 🟢 97.2% ██████████ | 0.664 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
 | ⚪ ATI | Blue Sky | Industrials | Metal Fabrication | UP | NEE | 4 | 216.75/206.27 · BULLISH +5.08% WIDENING | WATCHLIST_LONG_CONDITIONS | 2.92 | 8.14 | 223.07 | 243.57 | 🔴 91.6% █████████░ | 243.57 | 🟢 91.6% █████████░ | 0.496 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
 | ⚪ AVPT | Blue Sky;Follow Thrue | Technology | Software - Infrastructure | DOWN | NEE | 4 | 18.85/18.32 · BEAR-TRAP +2.88% NARROWING | WATCHLIST_LONG_CONDITIONS | 0.65 | 3.56 | 18.97 | 19.6 | 🟠 96.8% ██████████ | 20.245 | 🟢 93.7% █████████░ | 0.587 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
@@ -91,7 +90,7 @@ Short-signalen volgens HA 21/8 (actuele HA High=Open; slotkoers onder SMA20 en S
 _Geen kandidaten._
 
 ## 6. Nieuws-/eventsignalen
-Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 2; news UNKNOWN: 1; review vereist: 2.
+Nieuws-/risicocontrole: **FULL**; risk UNKNOWN: 1; news UNKNOWN: 0; review vereist: 2.
 Long fundamentals: **CURRENT**; IBKR borrow: **FULL**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.
 - **MSM — Industrial Distribution (LONG):** [MSC Industrial's Price-Led Growth Spurt Faces A Tungsten Margin Test In Fiscal Q1 - Finviz](https://news.google.com/rss/articles/CBMisAFBVV95cUxQRk9fUG9STDdEUTNwdHVZWkRqeHc4Yi1uYkdsN0wxNkNTRG9iVDJGd0I4UXEwazF3TU1hMnFuTnJyU0RhUFpYVnpZY2NpUXV6V3VLMHdZOWVJNUlSY0JiRlFzWkpUclpId0dVMEtVc21uRUR1MjJoYTJwUzdFQm45WDFfbFVGajh3WUtWWXNNbHVKMzJVS1lBMHZFN0RLc2tlSWJUMEZhZlBEbDZPR2xHbw?oc=5) — Finviz, 2026-12-28T19:12:17+00:00; signalen: trial
 - **MSM — Industrial Distribution (LONG):** [How to Earn $500 a Month From MSC Industrial Direct Stock Ahead of Q1 Earnings - Benzinga](https://news.google.com/rss/articles/CBMi2AFBVV95cUxPV3djMkNmRGR4ZnhyTlBBekJOUlhCX1VscC1fNTJ1MzB6Wmw1ZTlxaWpCemo2ajFZeTVhWi1td1pNcnJfZi1pWTdsaWVIa3RsaTllam50elJXTUdhLVAxV3BXcTVnVll4N1Z2Umh5bXBCNUxENVlySWlNYVZoOGtOT3Z5MjFDMDItTGEwVXE0SkJTY29QZFFkeGNLcFBvWUJ1TG9Jd1lUTUJ1LTJET2tkMXVHTWg5LTN6bDBxYmwydUJxQTk0NXhzNzdCS2UyeEg2TDBldzNhMUY?oc=5) — Benzinga, 2026-12-23T13:40:23+00:00; signalen: earnings, trial

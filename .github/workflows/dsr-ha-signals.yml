@@ -5,13 +5,9 @@ on:
   schedule:
     # Intraday snapshots during the US regular session (UTC; covers DST transition).
     - cron: "0 14-21 * * 1-5"
-    # Daily final snapshot at 04:00 Amsterdam: 02:00 UTC in summer, 03:00 UTC in winter.
-    - cron: "0 2 * * 1-5"
-    - cron: "0 3 * * 1-5"
   workflow_run:
     workflows:
-      - "Manual sync Finviz tickers to Google Sheets"
-      - "Update TradingView screener tickers"
+      - "Refresh Finviz tickers and sync to Google Sheets"
     types: [completed]
     branches: [main]
   push:
@@ -62,9 +58,10 @@ jobs:
           from scripts.dsr_schedule_guard import should_run
           cases = [
               ("workflow_dispatch", "", "+0100", "", "", True),
-              ("workflow_run", "", "+0100", "success", "", True),
-              ("workflow_run", "", "+0100", "failure", "Update TradingView screener tickers", True),
-              ("workflow_run", "", "+0100", "failure", "Manual sync Finviz tickers to Google Sheets", False),
+              ("workflow_run", "", "+0100", "success", "Refresh Finviz tickers and sync to Google Sheets", True),
+              ("workflow_run", "", "+0100", "failure", "Refresh Finviz tickers and sync to Google Sheets", False),
+              ("workflow_run", "", "+0100", "success", "Update TradingView screener tickers", False),
+              ("workflow_run", "", "+0100", "success", "Manual sync Finviz tickers to Google Sheets", False),
               ("schedule", "0 14-21 * * 1-5", "+0100", "", "", True),
               ("schedule", "0 14-21 * * 1-5", "+0200", "", "", True),
               ("schedule", "0 2 * * 1-5", "+0200", "", "", True),

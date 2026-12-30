@@ -8,16 +8,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 
 
-INTRADAY_SCHEDULE = "0 14-21 * * 1-5"
 FINVIZ_REFRESH_WORKFLOW = "Refresh Finviz tickers and sync to Google Sheets"
-
-EXPECTED_OFFSETS = {
-    "0 2 * * 1-5": "+0200",  # 04:00 CEST
-    "0 3 * * 1-5": "+0100",  # 04:00 CET
-    "45 1 * * 1-5": "+0200",  # 03:45 CEST VYUS refresh
-    "45 2 * * 1-5": "+0100",  # 03:45 CET VYUS refresh
-}
-
 
 def should_run(
     event_name: str,
@@ -31,11 +22,9 @@ def should_run(
             upstream_workflow == FINVIZ_REFRESH_WORKFLOW
             and upstream_conclusion == "success"
         )
-    if event_name != "schedule":
+    if event_name == "workflow_dispatch":
         return True
-    if schedule == INTRADAY_SCHEDULE:
-        return True
-    return EXPECTED_OFFSETS.get(schedule) == offset
+    return False
 
 
 def main() -> int:

@@ -1,12 +1,12 @@
 {
-  "status": "FULL",
-  "operational_status": "OK",
+  "status": "PARTIAL",
+  "operational_status": "PARTIAL",
   "technical_coverage_accepted": true,
   "session_date": "2026-12-29",
   "quality_scores": {
     "core_quality": {
-      "score": 93.1,
-      "band": "ZEER GOED BRUIKBAAR",
+      "score": 80.6,
+      "band": "GOED BRUIKBAAR",
       "components": [
         {
           "name": "Marktcontext",
@@ -21,18 +21,18 @@
         {
           "name": "Bronintegriteit",
           "weight": 15,
-          "coverage_pct": 83.33333333333334
+          "coverage_pct": 33.33333333333333
         }
       ]
     },
     "data_coverage": {
-      "score": 33.3,
-      "band": "ONVOLDOENDE BASIS",
+      "score": 96.5,
+      "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
           "name": "Long fundamentals",
           "weight": 10,
-          "coverage_pct": 0.0
+          "coverage_pct": 94.7
         },
         {
           "name": "Short borrow",
@@ -42,23 +42,21 @@
         {
           "name": "Risico- en nieuwsdata",
           "weight": 10,
-          "coverage_pct": 0.0
+          "coverage_pct": 94.7
         }
       ]
     }
   },
   "technical_score_status": "PARTIAL",
   "long_fundamental_status": "PARTIAL",
-  "long_fundamental_data_status": "STALE_FALLBACK",
+  "long_fundamental_data_status": "CURRENT",
   "unresolved_fundamental_unknown": [
-    "ANET",
-    "LH",
-    "PBA"
+    "ANET"
   ],
   "short_borrow_status": "FULL",
   "candidate_risk_news_status": "FULL",
-  "candidate_risk_unknown": 18,
-  "candidate_news_unknown": 18,
+  "candidate_risk_unknown": 2,
+  "candidate_news_unknown": 0,
   "long_technical_candidates": 19,
   "long_approved_candidates": 0,
   "short_technical_candidates": 0,
@@ -66,10 +64,12 @@
   "short_borrow_unknown": 0,
   "ha_long_signals": 1,
   "ha_short_signals": 0,
-  "pending_components": [],
+  "pending_components": [
+    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
+  ],
   "non_blocking_components": [
     "Technische analyse: 93.5% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "Long fundamentals: STALE_FALLBACK; PASS=0, FAIL=0, UNKNOWN=19.",
-    "News/event review en risicoverrijking: risk UNKNOWN=18, news UNKNOWN=18, REVIEW=0; deze optionele gegevens worden niet als PASS behandeld."
+    "Long fundamentals: CURRENT; PASS=17, FAIL=1, UNKNOWN=1.",
+    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=0, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

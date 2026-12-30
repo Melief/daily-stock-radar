@@ -1,7 +1,6 @@
 name: DSR Heikin Ashi signals
 
 on:
-  workflow_dispatch:
   workflow_run:
     workflows:
       - "Refresh Finviz tickers and sync to Google Sheets"
@@ -54,7 +53,6 @@ jobs:
           python - <<'PY'
           from scripts.dsr_schedule_guard import should_run
           cases = [
-              ("workflow_dispatch", "", "+0100", "", "", True),
               ("workflow_run", "", "+0100", "success", "Refresh Finviz tickers and sync to Google Sheets", True),
               ("workflow_run", "", "+0100", "failure", "Refresh Finviz tickers and sync to Google Sheets", False),
               ("workflow_run", "", "+0100", "success", "Update TradingView screener tickers", False),

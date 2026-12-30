@@ -1,37 +1,60 @@
-"""Tests for DST-safe Amsterdam scheduling."""
+"""Tests for the Finviz-dependent DSR workflow guard."""
 import unittest
 
-from scripts.dsr_schedule_guard import should_run
+from scripts.dsr_schedule_guard import FINVIZ_REFRESH_WORKFLOW, should_run
 
 
 class DsrScheduleGuardTests(unittest.TestCase):
-    def test_summer_cron_runs_at_0400_amsterdam(self):
-        self.assertTrue(should_run("schedule", "0 2 * * 1-5", "+0200"))
+    def test_dsr_runs_after_successful_finviz_refresh(self):
+        self.assertTrue(
+            should_run(
+                "workflow_run",
+                "",
+                "+0100",
+                "success",
+                FINVIZ_REFRESH_WORKFLOW,
+            )
+        )
 
-    def test_winter_cron_runs_at_0400_amsterdam(self):
-        self.assertTrue(should_run("schedule", "0 3 * * 1-5", "+0100"))
+    def test_dsr_does_not_run_after_failed_finviz_refresh(self):
+        for conclusion in ("failure", "cancelled", "skipped", ""):
+            with self.subTest(conclusion=conclusion):
+                self.assertFalse(
+                    should_run(
+                        "workflow_run",
+                        "",
+                        "+0100",
+                        conclusion,
+                        FINVIZ_REFRESH_WORKFLOW,
+                    )
+                )
 
-    def test_vyus_cron_runs_at_0345_amsterdam(self):
-        self.assertTrue(should_run("schedule", "45 1 * * 1-5", "+0200"))
-        self.assertTrue(should_run("schedule", "45 2 * * 1-5", "+0100"))
+    def test_other_workflows_cannot_start_dsr(self):
+        for workflow in (
+            "Update TradingView screener tickers",
+            "Manual sync Finviz tickers to Google Sheets",
+            "",
+        ):
+            with self.subTest(workflow=workflow):
+                self.assertFalse(
+                    should_run("workflow_run", "", "+0100", "success", workflow)
+                )
 
-    def test_wrong_cron_offset_pair_is_skipped(self):
-        self.assertFalse(should_run("schedule", "0 2 * * 1-5", "+0100"))
-        self.assertFalse(should_run("schedule", "0 3 * * 1-5", "+0200"))
+    def test_schedule_events_cannot_start_dsr(self):
+        for cron, offset in (
+            ("0 14-21 * * 1-5", "+0100"),
+            ("0 14-21 * * 1-5", "+0200"),
+            ("0 2 * * 1-5", "+0200"),
+            ("0 3 * * 1-5", "+0100"),
+            ("45 1 * * 1-5", "+0200"),
+            ("45 2 * * 1-5", "+0100"),
+        ):
+            with self.subTest(cron=cron, offset=offset):
+                self.assertFalse(should_run("schedule", cron, offset))
 
-    def test_upstream_workflow_runs_only_after_success(self):
-        self.assertTrue(should_run("workflow_run", "", "+0100", "success"))
-        self.assertFalse(should_run("workflow_run", "", "+0100", "failure"))
-        self.assertFalse(should_run("workflow_run", "", "+0100", "cancelled"))
-        self.assertFalse(should_run("workflow_run", "", "+0100"))
-
-    def test_dispatch_and_push_events_are_not_blocked(self):
-        self.assertTrue(should_run("workflow_dispatch", "", "+0200"))
-        self.assertTrue(should_run("push", "", "+0100"))
-
-    def test_intraday_cron_runs_in_both_amsterdam_offsets(self):
-        self.assertTrue(should_run("schedule", "0 14-21 * * 1-5", "+0100"))
-        self.assertTrue(should_run("schedule", "0 14-21 * * 1-5", "+0200"))
+    def test_manual_and_push_events_cannot_start_dsr(self):
+        self.assertFalse(should_run("workflow_dispatch", "", "+0200"))
+        self.assertFalse(should_run("push", "", "+0100"))
 
 
 if __name__ == "__main__":

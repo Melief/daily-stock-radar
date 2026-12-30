@@ -1,12 +1,12 @@
 {
-  "status": "PARTIAL",
-  "operational_status": "PARTIAL",
-  "technical_coverage_accepted": false,
+  "status": "FULL",
+  "operational_status": "OK",
+  "technical_coverage_accepted": true,
   "session_date": "2026-12-29",
   "quality_scores": {
     "core_quality": {
-      "score": 41.7,
-      "band": "ONVOLDOENDE BASIS",
+      "score": 94.4,
+      "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
           "name": "Marktcontext",
@@ -16,39 +16,58 @@
         {
           "name": "Technische analyse",
           "weight": 25,
-          "coverage_pct": 0.0
+          "coverage_pct": 96.6
         },
         {
           "name": "Bronintegriteit",
           "weight": 15,
-          "coverage_pct": 33.33333333333333
+          "coverage_pct": 83.33333333333334
         }
       ]
     },
     "data_coverage": {
-      "score": null,
-      "band": "ONBEKEND",
-      "components": []
+      "score": 94.7,
+      "band": "ZEER GOED BRUIKBAAR",
+      "components": [
+        {
+          "name": "Long fundamentals",
+          "weight": 10,
+          "coverage_pct": 94.7
+        },
+        {
+          "name": "Short borrow",
+          "weight": 10,
+          "coverage_pct": 100.0
+        },
+        {
+          "name": "Risico- en nieuwsdata",
+          "weight": 10,
+          "coverage_pct": 89.5
+        }
+      ]
     }
   },
   "technical_score_status": "PARTIAL",
-  "long_fundamental_status": "FULL",
+  "long_fundamental_status": "PARTIAL",
   "long_fundamental_data_status": "CURRENT",
-  "unresolved_fundamental_unknown": [],
+  "unresolved_fundamental_unknown": [
+    "ANET"
+  ],
   "short_borrow_status": "FULL",
   "candidate_risk_news_status": "FULL",
-  "candidate_risk_unknown": 0,
-  "candidate_news_unknown": 0,
-  "long_technical_candidates": 0,
+  "candidate_risk_unknown": 3,
+  "candidate_news_unknown": 1,
+  "long_technical_candidates": 19,
   "long_approved_candidates": 0,
   "short_technical_candidates": 0,
-  "short_borrow_available": 0,
+  "short_borrow_available": 2,
   "short_borrow_unknown": 0,
   "ha_long_signals": 0,
   "ha_short_signals": 0,
-  "pending_components": [
-    "Technische Long/Short-scores hebben minder dan 90% datadekking.",
-    "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
-  ],
-  "non_blocking_components": []
+  "pending_components": [],
+  "non_blocking_components": [
+    "Technische analyse: 96.6% datadekking; 1 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
+    "Long fundamentals: CURRENT; PASS=17, FAIL=1, UNKNOWN=1.",
+    "News/event review en risicoverrijking: risk UNKNOWN=3, news UNKNOWN=1, REVIEW=4; deze optionele gegevens worden niet als PASS behandeld."
+  ]
 }

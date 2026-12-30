@@ -1,8 +1,10 @@
 source,ticker,ha_row_present,ha_status
-FV Momentum Darvas,A,True,OK
-FV Momentum Darvas,ANF,True,OK
+FV Momentum Darvas,BWLP,True,OK
+FV Momentum Darvas,ECO,True,OK
 FV Momentum Darvas,FOX,True,OK
-FV Momentum Darvas,SLDE,True,OK
+FV Momentum Darvas,HNGE,True,OK
+FV Momentum Darvas,INSW,True,OK
+FV Momentum Darvas,QLYS,True,OK
 Follow Thrue,AM,True,OK
 Follow Thrue,ANF,True,OK
 Follow Thrue,AVPT,True,OK
@@ -16,22 +18,24 @@ Blue Sky,A,True,OK
 Blue Sky,ANET,True,OK
 Blue Sky,ANF,True,OK
 Blue Sky,ATEN,True,OK
-Blue Sky,ATI,True,OK
 Blue Sky,AVPT,True,OK
-Blue Sky,CSCO,True,OK
+Blue Sky,BWLP,True,OK
+Blue Sky,CBOE,True,OK
+Blue Sky,COP,True,OK
+Blue Sky,CVX,True,OK
+Blue Sky,ECO,True,OK
 Blue Sky,FDX,True,OK
-Blue Sky,FTNT,True,OK
 Blue Sky,GRMN,True,OK
-Blue Sky,LH,True,OK
-Blue Sky,MSM,True,OK
-Blue Sky,NUE,True,OK
+Blue Sky,HNGE,True,OK
+Blue Sky,INSW,True,OK
 Blue Sky,PLGO,True,OK
 Blue Sky,PTGX,True,OK
 Blue Sky,QLYS,True,OK
 Blue Sky,SLDE,True,OK
-Blue Sky,SN,True,OK
 Blue Sky,TPC,True,OK
 Blue Sky,WAB,True,OK
-BlueSkyATH,ANF,True,OK
+BlueSkyATH,ANET,True,OK
+BlueSkyATH,ATEN,True,OK
+BlueSkyATH,CSCO,True,OK
+BlueSkyATH,FTNT,True,OK
 BlueSkyATH,PBA,True,OK
-BlueSkyATH,TPC,True,OK

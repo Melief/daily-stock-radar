@@ -22,8 +22,6 @@ def should_run(
             upstream_workflow == FINVIZ_REFRESH_WORKFLOW
             and upstream_conclusion == "success"
         )
-    if event_name == "workflow_dispatch":
-        return True
     return False
 
 

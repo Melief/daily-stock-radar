@@ -9,7 +9,7 @@ from zoneinfo import ZoneInfo
 
 
 INTRADAY_SCHEDULE = "0 14-21 * * 1-5"
-TRADINGVIEW_WORKFLOW = "Update TradingView screener tickers"
+FINVIZ_REFRESH_WORKFLOW = "Refresh Finviz tickers and sync to Google Sheets"
 
 EXPECTED_OFFSETS = {
     "0 2 * * 1-5": "+0200",  # 04:00 CEST
@@ -28,8 +28,8 @@ def should_run(
 ) -> bool:
     if event_name == "workflow_run":
         return (
-            upstream_conclusion == "success"
-            or upstream_workflow == TRADINGVIEW_WORKFLOW
+            upstream_workflow == FINVIZ_REFRESH_WORKFLOW
+            and upstream_conclusion == "success"
         )
     if event_name != "schedule":
         return True

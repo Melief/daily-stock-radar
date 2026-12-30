@@ -4,11 +4,12 @@
   "source_status": "PARTIAL",
   "analysis_status": "PARTIAL",
   "pending_components": [
+    "Technische Long/Short-scores hebben minder dan 90% datadekking.",
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
   ],
-  "generated_at": "2026-12-30T00:58:24+00:00",
-  "unique_tickers": 31,
-  "unknown_market_data_tickers": 2,
+  "generated_at": "2026-12-30T01:42:47+00:00",
+  "unique_tickers": 27,
+  "unknown_market_data_tickers": 1,
   "source_count": 5,
   "source_errors": {},
   "source_warnings": {
@@ -22,15 +23,15 @@
   "report_status": "PARTIAL",
   "component_status": {
     "technical_scores": "PARTIAL",
-    "long_fundamentals": "PARTIAL",
+    "long_fundamentals": "FULL",
     "short_borrow": "FULL",
     "candidate_risk_news": "FULL",
     "entry_eligibility": "FULL"
   },
   "quality_scores": {
     "core_quality": {
-      "score": 80.6,
-      "band": "GOED BRUIKBAAR",
+      "score": 41.7,
+      "band": "ONVOLDOENDE BASIS",
       "components": [
         {
           "name": "Marktcontext",
@@ -40,7 +41,7 @@
         {
           "name": "Technische analyse",
           "weight": 25,
-          "coverage_pct": 93.5
+          "coverage_pct": 0.0
         },
         {
           "name": "Bronintegriteit",
@@ -50,30 +51,10 @@
       ]
     },
     "data_coverage": {
-      "score": 96.5,
-      "band": "ZEER GOED BRUIKBAAR",
-      "components": [
-        {
-          "name": "Long fundamentals",
-          "weight": 10,
-          "coverage_pct": 94.7
-        },
-        {
-          "name": "Short borrow",
-          "weight": 10,
-          "coverage_pct": 100.0
-        },
-        {
-          "name": "Risico- en nieuwsdata",
-          "weight": 10,
-          "coverage_pct": 94.7
-        }
-      ]
+      "score": null,
+      "band": "ONBEKEND",
+      "components": []
     }
   },
-  "non_blocking_components": [
-    "Technische analyse: 93.5% datadekking; 2 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "Long fundamentals: CURRENT; PASS=17, FAIL=1, UNKNOWN=1.",
-    "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=0, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
-  ]
+  "non_blocking_components": []
 }

@@ -3,20 +3,15 @@ FV Momentum Darvas,A,True,OK
 FV Momentum Darvas,ANF,True,OK
 FV Momentum Darvas,FOX,True,OK
 FV Momentum Darvas,SLDE,True,OK
-Follow Thrue,028050,True,ONBEKEND: geen dagkoersen ontvangen
-Follow Thrue,ABNB,True,OK
 Follow Thrue,AM,True,OK
 Follow Thrue,ANF,True,OK
 Follow Thrue,AVPT,True,OK
 Follow Thrue,EXPO,True,OK
-Follow Thrue,FIGS,True,OK
-Follow Thrue,HNGE,True,OK
 Follow Thrue,MGNI,True,OK
 Follow Thrue,QLYS,True,OK
-Follow Thrue,SN,True,OK
 Follow Thrue,SOP,True,ONBEKEND: geen dagkoersen ontvangen
-Follow Thrue,SPOT,True,OK
 Follow Thrue,TPC,True,OK
+Follow Thrue,WTW,True,OK
 Blue Sky,A,True,OK
 Blue Sky,ANET,True,OK
 Blue Sky,ANF,True,OK

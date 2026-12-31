@@ -5,7 +5,7 @@
   "session_date": "2026-12-30",
   "quality_scores": {
     "core_quality": {
-      "score": 94.6,
+      "score": 95.8,
       "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
@@ -16,7 +16,7 @@
         {
           "name": "Technische analyse",
           "weight": 25,
-          "coverage_pct": 97.0
+          "coverage_pct": 100.0
         },
         {
           "name": "Bronintegriteit",
@@ -32,7 +32,7 @@
         {
           "name": "Long fundamentals",
           "weight": 10,
-          "coverage_pct": 96.2
+          "coverage_pct": 96.0
         },
         {
           "name": "Short borrow",
@@ -47,7 +47,7 @@
       ]
     }
   },
-  "technical_score_status": "PARTIAL",
+  "technical_score_status": "FULL",
   "long_fundamental_status": "PARTIAL",
   "long_fundamental_data_status": "CURRENT",
   "unresolved_fundamental_unknown": [
@@ -57,7 +57,7 @@
   "candidate_risk_news_status": "FULL",
   "candidate_risk_unknown": 2,
   "candidate_news_unknown": 1,
-  "long_technical_candidates": 26,
+  "long_technical_candidates": 25,
   "long_approved_candidates": 0,
   "short_technical_candidates": 1,
   "short_borrow_available": 1,
@@ -66,8 +66,7 @@
   "ha_short_signals": 0,
   "pending_components": [],
   "non_blocking_components": [
-    "Technische analyse: 97.0% datadekking; 1 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "Long fundamentals: CURRENT; PASS=24, FAIL=1, UNKNOWN=1.",
+    "Long fundamentals: CURRENT; PASS=24, FAIL=0, UNKNOWN=1.",
     "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=1, REVIEW=7; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

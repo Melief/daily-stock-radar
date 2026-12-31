@@ -1,10 +1,8 @@
 {
-  "status": "PARTIAL",
+  "status": "FULL",
   "session_date": "2026-12-30",
-  "total_tickers": 33,
-  "scored": 32,
-  "unknown": 1,
-  "errors": [
-    "SOP: HA-marktdata ontbreekt"
-  ]
+  "total_tickers": 30,
+  "scored": 30,
+  "unknown": 0,
+  "errors": []
 }

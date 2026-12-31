@@ -11,7 +11,7 @@
   "long_candidates": 24,
   "short_candidates": 1,
   "errors": [
-    "SLDE: HTTP Error 429: Too Many Requests"
+    "PLTR: HTTP Error 429: Too Many Requests"
   ],
   "limitations": [
     "NO_RESULTS betekent geen geïndexeerde Google News RSS-resultaten binnen 7 dagen; het bewijst niet dat er geen nieuws of gebeurtenisrisico bestaat.",

@@ -1,12 +1,12 @@
 {
   "status": "FULL",
-  "ha_pipeline_status": "PARTIAL",
+  "ha_pipeline_status": "FULL",
   "source_status": "FULL",
-  "analysis_status": "PARTIAL",
+  "analysis_status": "FULL",
   "pending_components": [],
-  "generated_at": "2026-12-30T23:46:23+00:00",
-  "unique_tickers": 33,
-  "unknown_market_data_tickers": 1,
+  "generated_at": "2026-12-31T03:10:10+00:00",
+  "unique_tickers": 30,
+  "unknown_market_data_tickers": 0,
   "source_count": 5,
   "source_errors": {},
   "source_warnings": {},
@@ -15,7 +15,7 @@
   "market_context_data_status": "FULL",
   "report_status": "FULL",
   "component_status": {
-    "technical_scores": "PARTIAL",
+    "technical_scores": "FULL",
     "long_fundamentals": "PARTIAL",
     "short_borrow": "FULL",
     "candidate_risk_news": "FULL",
@@ -23,7 +23,7 @@
   },
   "quality_scores": {
     "core_quality": {
-      "score": 94.6,
+      "score": 95.8,
       "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
@@ -34,7 +34,7 @@
         {
           "name": "Technische analyse",
           "weight": 25,
-          "coverage_pct": 97.0
+          "coverage_pct": 100.0
         },
         {
           "name": "Bronintegriteit",
@@ -50,7 +50,7 @@
         {
           "name": "Long fundamentals",
           "weight": 10,
-          "coverage_pct": 96.2
+          "coverage_pct": 96.0
         },
         {
           "name": "Short borrow",
@@ -66,8 +66,7 @@
     }
   },
   "non_blocking_components": [
-    "Technische analyse: 97.0% datadekking; 1 ticker(s) ONBEKEND en daarom niet goedgekeurd.",
-    "Long fundamentals: CURRENT; PASS=24, FAIL=1, UNKNOWN=1.",
+    "Long fundamentals: CURRENT; PASS=24, FAIL=0, UNKNOWN=1.",
     "News/event review en risicoverrijking: risk UNKNOWN=2, news UNKNOWN=1, REVIEW=7; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

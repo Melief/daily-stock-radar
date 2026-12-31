@@ -1,10 +1,10 @@
 source,ticker,ha_row_present,ha_status
-FV Momentum Darvas,BWLP,True,OK
-FV Momentum Darvas,ECO,True,OK
-FV Momentum Darvas,FOX,True,OK
-FV Momentum Darvas,HAFN,True,OK
-FV Momentum Darvas,NDAQ,True,OK
-FV Momentum Darvas,PLTR,True,OK
+FV Momentum Darvas,ATEN,True,OK
+FV Momentum Darvas,AVPT,True,OK
+FV Momentum Darvas,COP,True,OK
+FV Momentum Darvas,FOXA,True,OK
+FV Momentum Darvas,FTNT,True,OK
+FV Momentum Darvas,QLYS,True,OK
 Follow Thrue,ANF,True,OK
 Follow Thrue,AVPT,True,OK
 Follow Thrue,HNGE,True,OK
@@ -12,30 +12,24 @@ Follow Thrue,MGNI,True,OK
 Follow Thrue,QLYS,True,OK
 Follow Thrue,TPC,True,OK
 Follow Thrue,WTW,True,OK
-Blue Sky,A,True,OK
 Blue Sky,ANET,True,OK
-Blue Sky,ANF,True,OK
-Blue Sky,ATI,True,OK
+Blue Sky,ATEN,True,OK
+Blue Sky,AVPT,True,OK
 Blue Sky,BWLP,True,OK
+Blue Sky,CBOE,True,OK
+Blue Sky,COP,True,OK
+Blue Sky,CSCO,True,OK
+Blue Sky,CVX,True,OK
 Blue Sky,DGX,True,OK
 Blue Sky,ECO,True,OK
-Blue Sky,EXPD,True,OK
 Blue Sky,FFIV,True,OK
+Blue Sky,FTNT,True,OK
 Blue Sky,GRMN,True,OK
-Blue Sky,HAFN,True,OK
-Blue Sky,HNGE,True,OK
 Blue Sky,INSW,True,OK
 Blue Sky,LH,True,OK
 Blue Sky,NUE,True,OK
 Blue Sky,PBA,True,OK
-Blue Sky,PLGO,True,OK
-Blue Sky,PTGX,True,OK
+Blue Sky,QLYS,True,OK
 Blue Sky,SLDE,True,OK
 Blue Sky,TPC,True,OK
-BlueSkyATH,ANET,True,OK
-BlueSkyATH,ATEN,True,OK
-BlueSkyATH,AVPT,True,OK
-BlueSkyATH,CSCO,True,OK
-BlueSkyATH,FTNT,True,OK
-BlueSkyATH,PBA,True,OK
-BlueSkyATH,QLYS,True,OK
+BlueSkyATH,,False,BRONFOUT: Bron bevat geen tickers: data/blue_sky_ath_tickers.csv

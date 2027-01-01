@@ -28,12 +28,14 @@ class JustEtfParserTests(unittest.TestCase):
         self.assertEqual(rows[-1]["return_1m_pct"], 9.9)
         self.assertEqual(rows[0]["ter_pct"], 0.2)
 
-    def test_selects_top_10_by_1m_but_displays_original_justetf_rank_ascending(self):
+    def test_selects_and_displays_top_10_by_1m_descending_with_new_ranks(self):
         top = rank_top10(parse_universe(sample_html()))
         self.assertEqual(len(top), 10)
-        self.assertEqual([row["justetf_rank"] for row in top], list(range(91, 101)))
-        self.assertEqual(top[0]["fund_name"], "ETF 090")
-        self.assertEqual(top[-1]["fund_name"], "ETF 099")
+        self.assertEqual([row["rank"] for row in top], list(range(1, 11)))
+        self.assertEqual([row["justetf_rank"] for row in top], list(range(100, 90, -1)))
+        self.assertEqual([row["return_1m_pct"] for row in top], sorted([row["return_1m_pct"] for row in top], reverse=True))
+        self.assertEqual(top[0]["fund_name"], "ETF 099")
+        self.assertEqual(top[-1]["fund_name"], "ETF 090")
 
     def test_deduplicates_same_isin_before_selecting_top_10(self):
         html = sample_html().replace("IE00TEST0099", "IE00TEST0000")
@@ -41,7 +43,8 @@ class JustEtfParserTests(unittest.TestCase):
         top = rank_top10(rows)
         self.assertEqual(len(top), 10)
         self.assertEqual(len({row["isin"] for row in top}), 10)
-        self.assertEqual([row["justetf_rank"] for row in top], list(range(90, 100)))
+        self.assertEqual([row["rank"] for row in top], list(range(1, 11)))
+        self.assertEqual([row["justetf_rank"] for row in top], list(range(99, 89, -1)))
 
     def test_rejects_incomplete_universe(self):
         with self.assertRaisesRegex(ValueError, "Expected 100 ETF rows"):

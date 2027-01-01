@@ -1,11 +1,11 @@
-rank,fund_name,fund_size_m_eur,ter_pct,return_1m_pct,return_1y_pct
-1,State Street SPDR S&P Europe Defense Vision UCITS ETF EUR Unhedged (Acc),30.0,0.2,43.9,43.31
-2,Global X AI Semiconductor & Quantum UCITS ETF USD Acc,55.0,0.35,42.52,114.44
-3,Rize Sustainable Future of Food UCITS ETF,52.0,0.45,40.36,50.16
-4,Amundi Core MSCI World UCITS ETF USD Dist,1759.0,0.12,39.32,60.52
-5,L&G Cyber Security UCITS ETF,5686.0,0.69,35.59,137.26
-6,Xtrackers DJE US Equity Research UCITS ETF 1C,121.0,0.5,33.21,54.79
-7,Amundi Nasdaq-100 Daily (2x) Leveraged UCITS ETF,1333.0,0.6,31.07,45.75
-8,Global X Cybersecurity UCITS ETF USD Accumulating,164.0,0.5,30.12,132.16
-9,WisdomTree Cybersecurity UCITS ETF USD Acc,1008.0,0.45,29.97,135.73
-10,First Trust Nasdaq Cybersecurity UCITS ETF Acc,2374.0,0.6,28.17,95.74
+rank,justetf_rank,isin,fund_name,fund_size_m_eur,ter_pct,return_1m_pct,return_1y_pct
+1,6,IE000SC8O430,L&G Cyber Security UCITS ETF CHF Hedged Acc,48.0,0.72,34.98,108.81
+2,2,IE00BMH5Y871,Global X Cybersecurity UCITS ETF USD Accumulating,173.0,0.5,30.12,134.78
+3,1,IE00BLPK3577,WisdomTree Cybersecurity UCITS ETF USD Acc,1067.0,0.45,29.97,138.45
+4,21,IE000VYO9NT0,Fineco AM MSCI ACWI IMI Cyber Security UCITS ETF EUR Acc,28.0,0.38,28.44,65.34
+5,3,IE00BJXRZJ40,Rize Cybersecurity and Data Privacy UCITS ETF,186.0,0.45,27.81,123.52
+6,5,IE000ST40PX8,L&G Cyber Security Innovation UCITS ETF USD Acc,68.0,0.49,26.21,111.66
+7,60,LU2903252349,Scalable MSCI AC World Xtrackers UCITS ETF 1C,914.0,0.15,25.62,46.18
+8,19,IE000P16KP52,First Trust Nasdaq Cybersecurity UCITS ETF EUR Hedged Acc,142.0,0.6,24.56,66.15
+9,4,IE00BYPLS672,L&G Cyber Security UCITS ETF,5990.0,0.69,23.81,118.71
+10,7,IE00072RHT03,Invesco Cybersecurity UCITS ETF Acc,30.0,0.35,23.35,91.35

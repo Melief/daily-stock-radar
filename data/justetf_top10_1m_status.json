@@ -1,9 +1,10 @@
 {
   "status": "OK",
-  "generated_at": "2027-01-01T03:19:59.272159+00:00",
+  "generated_at": "2027-01-01T21:29:57.600723+00:00",
   "source_url": "https://www.justetf.com/en/market-overview/top-100-etfs",
   "universe": "justETF Top 100 ETFs ranked by 1-year return",
-  "ranking": "Top 10 of that same universe, sorted by 1-month return descending",
+  "selection": "Top 10 unique ISINs by 1-month return; displayed by 1-month return descending with ranks 1-10",
   "source_count": 100,
-  "detail": "Successfully parsed and ranked 100 unique ETFs."
+  "unique_count": 100,
+  "detail": "Parsed 100 ETF rows; deduplicated to 100 unique ISINs; selected 10 by 1M return."
 }

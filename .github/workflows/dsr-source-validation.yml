@@ -76,14 +76,16 @@ jobs:
           with path.open(encoding="utf-8", newline="") as handle:
               rows = list(csv.DictReader(handle))
           assert len(rows) == 10, f"Expected 10 selected ETFs, found {len(rows)}"
-          required = {"justetf_rank", "isin", "fund_name", "return_1m_pct"}
+          required = {"rank", "justetf_rank", "isin", "fund_name", "return_1m_pct"}
           assert required.issubset(rows[0]), f"Missing required columns: {required - set(rows[0])}"
           isins = [row["isin"].strip().upper() for row in rows]
           assert all(isins), "One or more selected ETFs have no ISIN"
           assert len(set(isins)) == 10, "Selected ETFs contain duplicate ISINs"
-          ranks = [int(row["justetf_rank"]) for row in rows]
-          assert ranks == sorted(ranks), "Selected ETFs are not displayed by original justETF rank ascending"
-          assert all(1 <= rank <= 100 for rank in ranks), "Original justETF rank is outside the Top 100"
+          ranks = [int(row["rank"]) for row in rows]
+          assert ranks == list(range(1, 11)), f"Top 10 ranks must be 1-10, found {ranks}"
+          original_ranks = [int(row["justetf_rank"]) for row in rows]
+          assert all(1 <= rank <= 100 for rank in original_ranks), "Original justETF rank is outside the Top 100"
           returns = [float(row["return_1m_pct"]) for row in rows]
-          print(f"Live justETF validation passed: 10 ETFs; 10 unique ISINs; original ranks {ranks[0]}–{ranks[-1]}; displayed 1M returns {min(returns):.2f}% to {max(returns):.2f}%.")
+          assert returns == sorted(returns, reverse=True), "Top 10 is not sorted by 1M return descending"
+          print(f"Live justETF validation passed: 10 ETFs; 10 unique ISINs; new ranks 1-10; original Top 100 ranks {original_ranks}; 1M returns {returns[0]:.2f}% to {returns[-1]:.2f}%.")
           PY

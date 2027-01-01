@@ -13,7 +13,7 @@ De rapportage volgt de rubrieken van het gegenereerde DSR-rapport:
    - Toon SPX, QQQ en het marktregime op basis van beschikbare gegevens.
 2. **justETF — Wereldwijde ETF Top 10 (1M)**
    - Toon de tien hoogste 1-maandsrendementen uit het volledige Top 100-universum, nadat dubbele ISIN's zijn verwijderd.
-   - Toon de oorspronkelijke justETF-rang (niet een nieuwe Top 10-rang) en sorteer de geselecteerde tien oplopend op dat oorspronkelijke rangnummer.
+   - Toon een nieuwe Top 10-rang 1–10 op basis van 1-maandsrendement; het hoogste rendement staat bovenaan. Bij gelijke 1M-rendementen bepaalt de oorspronkelijke justETF-rang de volgorde.
    - Lijn alle kolommen van de justETF-tabel links uit.
    - Toon thematische raakvlakken met actuele DSR-tickers als subonderdeel van deze rubriek.
 3. **Brondekking**

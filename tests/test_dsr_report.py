@@ -10,6 +10,35 @@ from scripts import dsr_report as report
 
 
 class DsrReportTests(unittest.TestCase):
+    def test_long_priority_promotes_only_ha_up_and_inside_day_up_day(self):
+        candidates = [
+            {"ticker": "A"},
+            {"ticker": "B"},
+            {"ticker": "C"},
+            {"ticker": "D"},
+        ]
+        ha = {
+            "A": {"ha_day_type": "UP"},
+            "B": {"ha_day_type": "UP"},
+            "C": {"ha_day_type": "DOWN"},
+            "D": {"ha_day_type": "UP"},
+        }
+        risk = {
+            ("A", "LONG"): {"long_inside_day": "True", "long_up_day": "True"},
+            ("B", "LONG"): {"long_inside_day": "False", "long_up_day": "True"},
+            ("C", "LONG"): {"long_inside_day": "True", "long_up_day": "True"},
+            ("D", "LONG"): {"long_inside_day": "True", "long_up_day": "True"},
+        }
+        ordered = report.prioritize_long_candidates(candidates, ha, risk)
+        self.assertEqual([row["ticker"] for row in ordered], ["A", "D", "B", "C"])
+        # Stable ordering: candidates inside each priority group retain their prior order.
+        self.assertEqual(
+            [row["ticker"] for row in report.prioritize_long_candidates(
+                [candidates[1], candidates[0], candidates[3], candidates[2]], ha, risk
+            )],
+            ["A", "D", "B", "C"],
+        )
+
     def test_long_requires_ordinary_ohlc_not_ha_direction(self):
         tickers = ("PASS", "NO_ATH", "DOWN_DAY", "NO_OPEN_LOW", "BELOW_SMA",
                    "LOW_SCORE", "FUND_FAIL", "HA_DOWN", "HA_UNKNOWN")

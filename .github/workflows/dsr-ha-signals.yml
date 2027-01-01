@@ -77,7 +77,7 @@ jobs:
       - name: Install dependencies
         if: steps.schedule.outputs.run == 'true'
         run: pip install -r requirements-dsr.txt
-      - name: Fetch and rank justETF Top 100 by one-month return
+      - name: Fetch justETF Top 100, deduplicate ISINs and select Top 10 by one-month return
         id: justetf_top10
         if: always() && steps.schedule.outputs.run == 'true'
         continue-on-error: true

@@ -119,7 +119,7 @@ def parse_universe(html: str) -> list[dict]:
 
 
 def rank_top10(universe: list[dict]) -> list[dict]:
-    """Select the ten strongest unique ISINs by 1M return; display by original justETF rank."""
+    """Select and rank the ten strongest unique ISINs by 1M return."""
     unique_by_isin = {}
     for row in sorted(universe, key=lambda item: item["justetf_rank"]):
         isin = str(row.get("isin", "")).strip().upper()
@@ -134,7 +134,7 @@ def rank_top10(universe: list[dict]) -> list[dict]:
         unique_by_isin.values(),
         key=lambda row: (-row["return_1m_pct"], row["justetf_rank"]),
     )[:10]
-    return sorted(selected, key=lambda row: row["justetf_rank"])
+    return [{"rank": rank, **row} for rank, row in enumerate(selected, start=1)]
 
 
 def fetch_html() -> str:
@@ -157,7 +157,7 @@ def write_status(status: str, detail: str, source_count: int = 0, unique_count: 
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "source_url": SOURCE_URL,
         "universe": "justETF Top 100 ETFs ranked by 1-year return",
-        "selection": "Top 10 unique ISINs by 1-month return; displayed by original justETF rank ascending",
+        "selection": "Top 10 unique ISINs by 1-month return; displayed by 1-month return descending with ranks 1-10",
         "source_count": source_count,
         "unique_count": unique_count,
         "detail": detail,
@@ -179,7 +179,7 @@ def main() -> int:
             writer = csv.DictWriter(
                 handle,
                 fieldnames=[
-                    "justetf_rank", "isin", "fund_name", "fund_size_m_eur", "ter_pct",
+                    "rank", "justetf_rank", "isin", "fund_name", "fund_size_m_eur", "ter_pct",
                     "return_1m_pct", "return_1y_pct",
                 ],
             )

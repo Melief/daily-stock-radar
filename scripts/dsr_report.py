@@ -277,6 +277,22 @@ def long_candidate_reason(
     return "EMA-/entrygegevens ONBEKEND", False
 
 
+def prioritize_long_candidates(
+    candidates: list[dict], ha_by_ticker: dict, risk_by_key: dict
+) -> list[dict]:
+    """Promote HA UP + Inside Day + Up Day candidates; preserve all stable ordering."""
+    def priority(candidate):
+        ticker = str(candidate.get("ticker", "")).strip().upper()
+        ha = ha_by_ticker.get(ticker) or candidate
+        risk = risk_by_key.get((ticker, "LONG"), {})
+        return 0 if (
+            str(ha.get("ha_day_type", "")).strip().upper() == "UP"
+            and inside_day_up_day_label(risk) == "JA"
+        ) else 1
+
+    return sorted(candidates, key=priority)
+
+
 def select_short_candidates(technical_rows: list[dict]) -> list[dict]:
     """Require technical Short criteria and a confirmed DOWN Heikin-Ashi day."""
     result = []
@@ -444,7 +460,7 @@ def news_review_lines(
     return result
 
 
-def _table(headers: list[str], rows: list[list[str]]) -> str:
+def _table(headers: list[str], rows: list[list[str]], left_align: bool = False) -> str:
     if not rows:
         return "_Geen kandidaten._"
     def cell(value):
@@ -453,7 +469,7 @@ def _table(headers: list[str], rows: list[list[str]]) -> str:
         return clean(value)
 
     lines = ["| " + " | ".join(headers) + " |",
-             "| " + " | ".join("---" for _ in headers) + " |"]
+             "| " + " | ".join(":---" if left_align else "---" for _ in headers) + " |"]
     lines.extend("| " + " | ".join(cell(value) for value in row) + " |" for row in rows)
     return "\n".join(lines)
 
@@ -473,20 +489,20 @@ def justetf_report_section() -> list[str]:
 
     if status.get("status") != "OK" or len(rows) != 10 or age_hours is None or age_hours < 0 or age_hours > 6:
         detail = status.get("detail") or "Geen actuele succesvolle brondata."
-        return ["## justETF — Top 10 op 1-maandsrendement", f"_Niet beschikbaar: {clean(detail)} (status/verversing niet actueel; maximaal 6 uur oud vereist)._"]
+        return ["## 2. justETF — Wereldwijde ETF Top 10 (1M)", f"_Niet beschikbaar: {clean(detail)} (status/verversing niet actueel; maximaal 6 uur oud vereist)._"]
 
     table = []
     for row in rows:
         table.append([
-            row.get("rank"), row.get("fund_name"),
+            row.get("justetf_rank"), row.get("fund_name"),
             row.get("return_1m_pct") + "%", row.get("return_1y_pct") + "%",
             row.get("fund_size_m_eur"), row.get("ter_pct") + "%",
         ])
     return [
-        "## justETF — Top 10 op 1-maandsrendement",
+        "## 2. justETF — Wereldwijde ETF Top 10 (1M)",
         "Gerangschikt binnen de 100 ETF’s op de justETF Top 100-pagina (universum gebaseerd op 1-jaarsrendement). Rendementen in EUR.",
-        f"_Bronstatus OK; {status.get('source_count')} ETF’s verwerkt; opgehaald {timestamp.astimezone(timezone.utc).isoformat()}._",
-        _table(["#", "ETF", "1 maand", "1 jaar", "Fondsomvang (€ mln)", "TER"], table),
+        f"_Bronstatus OK; {status.get('source_count')} ETF’s verwerkt; {status.get('unique_count', 'ONBEKEND')} unieke ISIN’s; opgehaald {timestamp.astimezone(timezone.utc).isoformat()}._",
+        _table(["justETF-rang", "ETF", "1 maand", "1 jaar", "Fondsomvang (€ mln)", "TER"], table, left_align=True),
     ]
 
 
@@ -537,6 +553,9 @@ def build_report() -> tuple[str, dict]:
         candidate["qualification_reason"] = reason
         candidate["fully_qualified"] = approved
         long_review_candidates.append(candidate)
+    long_review_candidates = prioritize_long_candidates(
+        long_review_candidates, ha_by_ticker, risk_by_key
+    )
     short_candidates = select_short_candidates(technical)
     session = (market.get("session_date") or
                (technical[0].get("score_date") if technical else "ONBEKEND"))
@@ -728,18 +747,18 @@ def build_report() -> tuple[str, dict]:
         "",
         *justetf_report_section(),
         "",
-        "## Thematische raakvlakken DSR × justETF Top 10",
+        "### Thematische raakvlakken DSR × justETF Top 10",
         "Thematische overlap is indicatief; tickers moeten in de actuele DSR staan en het thema moet vertegenwoordigd zijn in de actuele justETF Top 10. Dit is geen ETF-holdingsmatch en beïnvloedt geen selectie of kwalificatie.",
         _table(["Thema", "DSR-tickers"], thematic_overlap_rows(technical, justetf_rows)),
         "",
-        "## 2. Brondekking",
+        "## 3. Brondekking",
         _table(["Bron", "Status", "Tickers", "Laatste succes", "Leeftijd (uur)", "Detail"], source_table_rows),
         "",
-        "## 3. Long",
+        "## 4. Long-kandidaten",
         long_summary,
         _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Inside Day + Up Day", "Score", "EMA8/21", "Entrystatus", "Afstand EMA8 %", "Afstand EMA21 %", "Koers", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "RVOL 5/21", "Nieuws", "Actie", "Long-kwalificatie"], long_table),
         "",
-        "## 4. Short",
+        "## 5. Short",
         f"Technisch gekwalificeerd: **{short_tech_count}**. IBKR beschikbaar: **{borrow_available}**; "
         f"IBKR onbekend: **{borrow_unknown}**.",
         _table(["Ticker", "Bron", "Sector", "Industry", "HA", "Score", "EMA8/21", "Koers", "Borrow", "Fee %", "Shares", "Short float %", "DTC", "52w high (prior)", "Afstand %", "ATH (prior)", "Afstand %", "Nieuws", "Actie"], short_table),
@@ -748,7 +767,7 @@ def build_report() -> tuple[str, dict]:
         "Alleen tickers waarbij zowel Inside Day als Up Day JA is. Dit overzicht is uitsluitend informatief en verandert de Long/Short-selectie niet.",
         _table(["Ticker", "Industry", "Koersdatum", "Inside Day", "Up Day"], inside_day_table),
         "",
-        "## 5. HA-signalen",
+        "## 6. HA-signalen",
         "De pivotleeftijd geeft aan hoeveel handelsdagen geleden het laagste/hoogste punt van de 21-daagse HA-pivotperiode lag; dit is niet de leeftijd van het actuele HA-signaal.",
         f"Long-signalen volgens HA 21/8 (actuele HA Low=Open; slotkoers boven SMA20 en SMA50): **{len(ha_long)}**.",
         _table(["Ticker", "Sector", "Industry", "Close", "Afstand HA Low %", "Pivotleeftijd (dagen)", "RVOL 5/21"], [
@@ -763,7 +782,7 @@ def build_report() -> tuple[str, dict]:
             for row in ha_short
         ]),
         "",
-        "## 6. Nieuws-/eventsignalen",
+        "## 7. Nieuws-/eventsignalen",
         f"Nieuws-/risicocontrole: **{clean(risk_status.get('status'))}**; "
         f"risk UNKNOWN: {clean(risk_status.get('risk_unknown', 0))}; "
         f"news UNKNOWN: {clean(risk_status.get('news_unknown', 0))}; "
@@ -772,7 +791,7 @@ def build_report() -> tuple[str, dict]:
         f"IBKR borrow: **{clean(borrow_status.get('status'))}**. Deze externe verrijkingen blokkeren DSR FULL niet; UNKNOWN wordt niet als PASS gebruikt.",
         *(risk_review if risk_review else ["_Geen nieuwsitems met de ingestelde event-zoektermen aangetroffen. Dit is geen bewijs dat er geen risico bestaat._"]),
         "",
-        "## 7. Nog niet volledig uitgevoerd",
+        "## 8. Nog niet volledig uitgevoerd",
         *[f"- {item}" for item in pending],
         "",
         "De DSR berekent geen pivot, stop-loss of 2R-koersdoel. De weergegeven entrystatus volgt uitsluitend uit de overgebleven selectievoorwaarden.",

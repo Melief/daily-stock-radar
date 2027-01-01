@@ -1,22 +1,21 @@
 ticker,candidate_type,sector,industry,sources,technical_score,ha_day_type,ha_open_equals_low,ha_positive,ema8_distance_pct,entry_eligibility,entry,borrow_status,news_status,action,score_date
-ATEN,LONG,Technology,Software - Infrastructure,Blue Sky;FV Momentum Darvas,4,UP,False,False,3.61,WATCHLIST_LONG_CONDITIONS,47.9934,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
+ATEN,LONG,Technology,Software - Infrastructure,Blue Sky;FV Momentum Darvas,4,UP,False,False,3.59,WATCHLIST_LONG_CONDITIONS,47.98,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
 AVPT,LONG,Technology,Software - Infrastructure,Blue Sky;FV Momentum Darvas;Follow Thrue,5,UP,True,True,9.67,WATCHLIST_LONG_CONDITIONS,22.17,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
 BWLP,LONG,Energy,Oil & Gas Midstream,Blue Sky,4,UP,True,True,2.63,WATCHLIST_LONG_CONDITIONS,24.34,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
-CBOE,LONG,Financial Services,Financial Data & Stock Exchanges,Blue Sky,3,UP,True,True,1.96,WATCHLIST_LONG_CONDITIONS,385.34,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
-COP,LONG,Energy,Oil & Gas E&P,Blue Sky;FV Momentum Darvas,3,UP,True,True,1.99,WATCHLIST_LONG_CONDITIONS,139.38,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
+CBOE,LONG,Financial Services,Financial Data & Stock Exchanges,Blue Sky,3,UP,True,True,1.86,WATCHLIST_LONG_CONDITIONS,384.87,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
+COP,LONG,Energy,Oil & Gas E&P,Blue Sky;FV Momentum Darvas,3,UP,True,True,2.02,WATCHLIST_LONG_CONDITIONS,139.42,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
 CSCO,LONG,Technology,Communication Equipment,Blue Sky,4,UP,False,False,1.48,WATCHLIST_LONG_CONDITIONS,134.31,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
-CVX,LONG,Energy,Oil & Gas Integrated,Blue Sky,4,UP,True,True,2.17,WATCHLIST_LONG_CONDITIONS,215.64,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
-DGX,LONG,Healthcare,Diagnostics & Research,Blue Sky,3,UP,False,False,0.66,WATCHLIST_LONG_CONDITIONS,273.64,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
-ECO,LONG,Industrials,Marine Shipping,Blue Sky,4,UP,True,True,5.28,WATCHLIST_LONG_CONDITIONS,96.165,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
+CVX,LONG,Energy,Oil & Gas Integrated,Blue Sky,4,UP,True,True,2.26,WATCHLIST_LONG_CONDITIONS,215.87,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
+DGX,LONG,Healthcare,Diagnostics & Research,Blue Sky,3,UP,False,False,0.65,WATCHLIST_LONG_CONDITIONS,273.58,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
+ECO,LONG,Industrials,Marine Shipping,Blue Sky,4,UP,True,True,5.28,WATCHLIST_LONG_CONDITIONS,96.16,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
 FFIV,LONG,Technology,Software - Infrastructure,Blue Sky,4,UP,True,True,2.93,WATCHLIST_LONG_CONDITIONS,466.28,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
 FOXA,LONG,Communication Services,Entertainment,FV Momentum Darvas,4,DOWN,False,False,0.63,WATCHLIST_LONG_CONDITIONS,73.55,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
 FTNT,LONG,Technology,Software - Infrastructure,Blue Sky;FV Momentum Darvas,4,UP,True,True,4.97,WATCHLIST_LONG_CONDITIONS,213.67,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
-HNGE,LONG,Healthcare,Health Information Services,Follow Thrue,4,DOWN,False,False,0.35,WATCHLIST_LONG_CONDITIONS,130.875,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
-INSW,LONG,Energy,Oil & Gas Midstream,Blue Sky,4,UP,True,True,5.01,WATCHLIST_LONG_CONDITIONS,117.72,,REVIEW,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
-LH,LONG,Healthcare,Diagnostics & Research,Blue Sky,3,DOWN,False,False,-0.03,WATCHLIST_LONG_CONDITIONS,381.21,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
+HNGE,LONG,Healthcare,Health Information Services,Follow Thrue,4,DOWN,False,False,0.36,WATCHLIST_LONG_CONDITIONS,130.89,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
+INSW,LONG,Energy,Oil & Gas Midstream,Blue Sky,4,UP,True,True,5.04,WATCHLIST_LONG_CONDITIONS,117.76,,REVIEW,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
+LH,LONG,Healthcare,Diagnostics & Research,Blue Sky,3,DOWN,False,False,-0.04,WATCHLIST_LONG_CONDITIONS,381.2,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
 MGNI,LONG,Communication Services,Advertising Agencies,Follow Thrue,4,DOWN,False,False,-0.57,WATCHLIST_LONG_CONDITIONS,32.31,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
-NUE,LONG,Basic Materials,Steel,Blue Sky,4,DOWN,False,False,0.14,WATCHLIST_LONG_CONDITIONS,273.93,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
+NUE,LONG,Basic Materials,Steel,Blue Sky,4,DOWN,False,False,0.16,WATCHLIST_LONG_CONDITIONS,273.97,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
 PBA,LONG,Energy,Oil & Gas Midstream,Blue Sky,4,DOWN,False,False,0.15,WATCHLIST_LONG_CONDITIONS,52.22,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
 QLYS,LONG,Technology,Software - Infrastructure,Blue Sky;FV Momentum Darvas;Follow Thrue,4,UP,False,False,2.69,WATCHLIST_LONG_CONDITIONS,250.96,,REVIEW,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
-TPC,LONG,Industrials,Engineering & Construction,Blue Sky;Follow Thrue,3,DOWN,False,False,-1.46,WATCHLIST_LONG_CONDITIONS,99.8,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
-WTW,LONG,Financial Services,Insurance Brokers,Follow Thrue,3,DOWN,False,False,-0.31,WATCHLIST_LONG_CONDITIONS,351.32,,REVIEW,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31
+TPC,LONG,Industrials,Engineering & Construction,Blue Sky;Follow Thrue,3,DOWN,False,False,-1.52,WATCHLIST_LONG_CONDITIONS,99.72,,CHECKED,WATCHLIST: Long-voorwaarden ontbreken,2026-12-31

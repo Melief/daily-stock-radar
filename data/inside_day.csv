@@ -1,6 +1,5 @@
 ticker,session_date,inside_day,up_day,status,error
 ANET,2026-12-31,False,False,OK,
-ANF,2026-12-31,False,True,OK,
 ATEN,2026-12-31,False,False,OK,
 AVPT,2026-12-31,True,True,OK,
 BWLP,2026-12-31,False,False,OK,
@@ -23,4 +22,3 @@ PBA,2026-12-31,False,False,OK,
 QLYS,2026-12-31,False,False,OK,
 SLDE,2026-12-31,False,False,OK,
 TPC,2026-12-31,False,False,OK,
-WTW,2026-12-31,False,False,OK,

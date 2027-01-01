@@ -494,15 +494,15 @@ def justetf_report_section() -> list[str]:
     table = []
     for row in rows:
         table.append([
-            row.get("justetf_rank"), row.get("fund_name"),
+            row.get("rank"), row.get("fund_name"),
             row.get("return_1m_pct") + "%", row.get("return_1y_pct") + "%",
             row.get("fund_size_m_eur"), row.get("ter_pct") + "%",
         ])
     return [
         "## 2. justETF — Wereldwijde ETF Top 10 (1M)",
-        "Gerangschikt binnen de 100 ETF’s op de justETF Top 100-pagina (universum gebaseerd op 1-jaarsrendement). Rendementen in EUR.",
+        "Top 10 geselecteerd en gerangschikt op 1-maandsrendement binnen de 100 ETF’s van de justETF Top 100-pagina (universum gebaseerd op 1-jaarsrendement). Hoogste 1M-rendement bovenaan. Rendementen in EUR.",
         f"_Bronstatus OK; {status.get('source_count')} ETF’s verwerkt; {status.get('unique_count', 'ONBEKEND')} unieke ISIN’s; opgehaald {timestamp.astimezone(timezone.utc).isoformat()}._",
-        _table(["justETF-rang", "ETF", "1 maand", "1 jaar", "Fondsomvang (€ mln)", "TER"], table, left_align=True),
+        _table(["Rang", "ETF", "1 maand", "1 jaar", "Fondsomvang (€ mln)", "TER"], table, left_align=True),
     ]
 
 

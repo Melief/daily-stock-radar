@@ -47,6 +47,15 @@ Iedere dagelijkse DSR wordt naast de volledige, controleerbare bronrapportage oo
    - Maak onderscheid tussen entrywaardig, watchlist en geen bevestigde entry.
    - Claim nooit een actuele koersrun wanneer alleen opgeslagen slotkoersen zijn gecontroleerd.
 
+## Aanvullende vaste weergave (2027-01-01)
+
+- In de Long-kandidatenlijst komen aandelen met zowel HA = UP als Inside Day + Up Day = JA bovenaan. De bestaande volgorde binnen die groep en de volgorde van alle overige kandidaten blijven behouden. Dit wijzigt geen selectie- of kwalificatieregel.
+- justETF krijgt een eigen genummerde rubriek: **Wereldwijde ETF Top 10 (1M)**.
+- De justETF-selectie wordt bepaald door de tien hoogste 1-maandsrendementen uit het volledige Top 100-universum, nadat dubbele ISIN's zijn verwijderd. Afzonderlijke ISIN's blijven afzonderlijke fondsen.
+- Toon de oorspronkelijke justETF-rang (niet een nieuwe Top 10-rang) en sorteer de geselecteerde tien oplopend op dat oorspronkelijke rangnummer.
+- Lijn alle kolommen van de justETF-tabel links uit.
+- De thematische raakvlakken blijven gebaseerd op dezelfde actuele, ontdubbelde Top 10.
+
 ## Betrouwbaarheidsregels
 
 - Gebruik uitsluitend waarden uit de actuele DSR-bestanden en controleer de gegevensdatum.

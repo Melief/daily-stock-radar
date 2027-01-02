@@ -1,6 +1,6 @@
 source,source_id,status,last_attempt_at,last_success_at,age_hours,included,ticker_count,detail
-FV Momentum Darvas,fv_momentum_darvas,CURRENT,2027-01-01T21:29:22+00:00,2027-01-01T21:29:22+00:00,0.0,True,6,Finviz fetch step
-Simpel Monsters,simpel_monsters,CURRENT,2027-01-01T01:43:01+00:00,2027-01-01T01:43:01+00:00,19.8,True,0,0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst.
-Follow Thrue,follow_thrue,CURRENT,2027-01-01T01:43:20+00:00,2027-01-01T01:43:20+00:00,19.8,True,5,3 actuele tickers; 2 uitsluitend behouden uit de vorige run; 5 unieke tickers in de DSR-bronlijst.
-Blue Sky,blue_sky,CURRENT,2027-01-01T21:29:22+00:00,2027-01-01T21:29:22+00:00,0.0,True,20,Blue Sky fetch step
+FV Momentum Darvas,fv_momentum_darvas,CURRENT,2027-01-02T02:56:59+00:00,2027-01-02T02:56:59+00:00,0.0,True,6,Finviz fetch step
+Simpel Monsters,simpel_monsters,CURRENT,2027-01-02T01:44:15+00:00,2027-01-02T01:44:15+00:00,1.2,True,0,0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst.
+Follow Thrue,follow_thrue,CURRENT,2027-01-02T01:44:33+00:00,2027-01-02T01:44:33+00:00,1.2,True,3,3 actuele tickers; 0 uitsluitend behouden uit de vorige run; 3 unieke tickers in de DSR-bronlijst.
+Blue Sky,blue_sky,CURRENT,2027-01-02T02:57:00+00:00,2027-01-02T02:57:00+00:00,0.0,True,20,Blue Sky fetch step
 BlueSkyATH,blue_sky_ath,FILE_ERROR,,,,False,0,Bron bevat geen tickers: data/blue_sky_ath_tickers.csv

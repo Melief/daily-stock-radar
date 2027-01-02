@@ -6,8 +6,8 @@
   "pending_components": [
     "Bronverversing/dekking bevat waarschuwingen of verouderde bronnen."
   ],
-  "generated_at": "2027-01-01T21:30:19+00:00",
-  "unique_tickers": 23,
+  "generated_at": "2027-01-02T02:57:52+00:00",
+  "unique_tickers": 22,
   "unknown_market_data_tickers": 0,
   "source_count": 5,
   "source_errors": {
@@ -48,13 +48,13 @@
       ]
     },
     "data_coverage": {
-      "score": 97.6,
+      "score": 97.5,
       "band": "ZEER GOED BRUIKBAAR",
       "components": [
         {
           "name": "Long fundamentals",
           "weight": 10,
-          "coverage_pct": 95.2
+          "coverage_pct": 95.0
         },
         {
           "name": "Risico- en nieuwsdata",
@@ -65,7 +65,7 @@
     }
   },
   "non_blocking_components": [
-    "Long fundamentals: CURRENT; PASS=20, FAIL=0, UNKNOWN=1.",
+    "Long fundamentals: CURRENT; PASS=19, FAIL=0, UNKNOWN=1.",
     "News/event review en risicoverrijking: risk UNKNOWN=0, news UNKNOWN=0, REVIEW=2; deze optionele gegevens worden niet als PASS behandeld."
   ]
 }

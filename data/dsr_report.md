@@ -4,7 +4,7 @@
 
 ## DSR-kwaliteit
 - **Kernkwaliteit:** 91.7/100 — ZEER GOED BRUIKBAAR
-- **Datadekking:** 97.6/100 — ZEER GOED BRUIKBAAR
+- **Datadekking:** 97.5/100 — ZEER GOED BRUIKBAAR
 - De scores staan los van elkaar; onbekend telt niet als gecontroleerd. Harde kandidaatblokkades blijven gelden.
 
 ## 1. Marktbeeld
@@ -14,7 +14,7 @@
 
 ## 2. justETF — Wereldwijde ETF Top 10 (1M)
 Top 10 geselecteerd en gerangschikt op 1-maandsrendement binnen de 100 ETF’s van de justETF Top 100-pagina (universum gebaseerd op 1-jaarsrendement). Hoogste 1M-rendement bovenaan. Rendementen in EUR.
-_Bronstatus OK; 100 ETF’s verwerkt; 100 unieke ISIN’s; opgehaald 2027-01-01T21:29:57.600723+00:00._
+_Bronstatus OK; 100 ETF’s verwerkt; 100 unieke ISIN’s; opgehaald 2027-01-02T02:57:30.925372+00:00._
 | Rang | ETF | 1 maand | 1 jaar | Fondsomvang (€ mln) | TER |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | 1 | L&G Cyber Security UCITS ETF CHF Hedged Acc | 34.98% | 108.81% | 48.0 | 0.72% |
@@ -37,14 +37,14 @@ Thematische overlap is indicatief; tickers moeten in de actuele DSR staan en het
 ## 3. Brondekking
 | Bron | Status | Tickers | Laatste succes | Leeftijd (uur) | Detail |
 | --- | --- | --- | --- | --- | --- |
-| FV Momentum Darvas | CURRENT | 6 | 2027-01-01T21:29:22+00:00 | 0.0 | Finviz fetch step |
-| Simpel Monsters | CURRENT | 0 | 2027-01-01T01:43:01+00:00 | 19.8 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
-| Follow Thrue | CURRENT | 5 | 2027-01-01T01:43:20+00:00 | 19.8 | 3 actuele tickers; 2 uitsluitend behouden uit de vorige run; 5 unieke tickers in de DSR-bronlijst. |
-| Blue Sky | CURRENT | 20 | 2027-01-01T21:29:22+00:00 | 0.0 | Blue Sky fetch step |
+| FV Momentum Darvas | CURRENT | 6 | 2027-01-02T02:56:59+00:00 | 0.0 | Finviz fetch step |
+| Simpel Monsters | CURRENT | 0 | 2027-01-02T01:44:15+00:00 | 1.2 | 0 actuele tickers; 0 uitsluitend behouden uit de vorige run; 0 unieke tickers in de DSR-bronlijst. |
+| Follow Thrue | CURRENT | 3 | 2027-01-02T01:44:33+00:00 | 1.2 | 3 actuele tickers; 0 uitsluitend behouden uit de vorige run; 3 unieke tickers in de DSR-bronlijst. |
+| Blue Sky | CURRENT | 20 | 2027-01-02T02:57:00+00:00 | 0.0 | Blue Sky fetch step |
 | BlueSkyATH | FILE_ERROR | 0 | ONBEKEND | ONBEKEND | Bron bevat geen tickers: data/blue_sky_ath_tickers.csv |
 
 ## 4. Long-kandidaten
-Technisch gekwalificeerd: **21**. Fundamenteel PASS: **20**; FAIL: **0**; onbekend: **1**; data: **CURRENT**. Volledig gekwalificeerd (groen): **0**. Alle technisch gekwalificeerde kandidaten staan hieronder; de laatste kolom vermeldt de reden als ze niet volledig kwalificeren. Fundamenteel ONBEKEND (niet goedgekeurd): ANET.
+Technisch gekwalificeerd: **20**. Fundamenteel PASS: **19**; FAIL: **0**; onbekend: **1**; data: **CURRENT**. Volledig gekwalificeerd (groen): **0**. Alle technisch gekwalificeerde kandidaten staan hieronder; de laatste kolom vermeldt de reden als ze niet volledig kwalificeren. Fundamenteel ONBEKEND (niet goedgekeurd): ANET.
 | Ticker | Bron | Sector | Industry | HA | Inside Day + Up Day | Score | EMA8/21 | Entrystatus | Afstand EMA8 % | Afstand EMA21 % | Koers | 52w high (prior) | Afstand % | ATH (prior) | Afstand % | RVOL 5/21 | Nieuws | Actie | Long-kwalificatie |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | ⚪ AVPT | Blue Sky;FV Momentum Darvas;Follow Thrue | Technology | Software - Infrastructure | UP | JA | 5 | 20.21/19.06 · BULLISH +6.06% WIDENING | WATCHLIST_LONG_CONDITIONS | 9.67 | 16.32 | 22.17 | 22.74 | 🟠 97.5% ██████████ | 22.74 | 🟢 97.5% ██████████ | 1.278 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
@@ -60,14 +60,13 @@ Technisch gekwalificeerd: **21**. Fundamenteel PASS: **20**; FAIL: **0**; onbeke
 | ⚪ FFIV | Blue Sky | Technology | Software - Infrastructure | UP | NEE | 4 | 452.99/424.92 · BEAR-TRAP +6.61% NARROWING | WATCHLIST_LONG_CONDITIONS | 2.93 | 9.73 | 466.28 | 483.3 | 🟠 96.5% ██████████ | 483.3 | 🟢 96.5% ██████████ | 0.44 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Open ≠ Low |
 | ⚪ FOXA | FV Momentum Darvas | Communication Services | Entertainment | DOWN | NEE | 4 | 73.09/71.12 · BEAR-TRAP +2.76% NARROWING | WATCHLIST_LONG_CONDITIONS | 0.63 | 3.41 | 73.55 | 76.39 | 🟠 96.3% ██████████ | 76.39 | 🟢 96.3% ██████████ | 0.785 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
 | ⚪ FTNT | Blue Sky;FV Momentum Darvas | Technology | Software - Infrastructure | UP | NEE | 4 | 203.56/186.25 · BULLISH +9.29% WIDENING | WATCHLIST_LONG_CONDITIONS | 4.97 | 14.72 | 213.67 | 219.0 | 🟠 97.6% ██████████ | 219.0 | 🟢 97.6% ██████████ | 0.602 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
-| ⚪ HNGE | Follow Thrue | Healthcare | Health Information Services | DOWN | NEE | 4 | 130.42/125.63 · BEAR-TRAP +3.81% NARROWING | WATCHLIST_LONG_CONDITIONS | 0.36 | 4.19 | 130.89 | 133.97 | 🟠 97.7% ██████████ | 133.97 | 🟢 97.7% ██████████ | 0.584 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
 | ⚪ INSW | Blue Sky | Energy | Oil & Gas Midstream | UP | NEE | 4 | 112.11/107.16 · BULLISH +4.62% WIDENING | WATCHLIST_LONG_CONDITIONS | 5.04 | 9.89 | 117.76 | 126.274 | 🔴 93.3% █████████░ | 126.274 | 🟢 93.3% █████████░ | 0.634 | REVIEW | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
 | ⚪ LH | Blue Sky | Healthcare | Diagnostics & Research | DOWN | NEE | 3 | 381.34/378.67 · BEAR-TRAP +0.71% NARROWING | WATCHLIST_LONG_CONDITIONS | -0.04 | 0.67 | 381.2 | 388.81 | 🟠 98.0% ██████████ | 388.81 | 🟢 98.0% ██████████ | 0.614 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
 | ⚪ MGNI | Follow Thrue | Communication Services | Advertising Agencies | DOWN | NEE | 4 | 32.49/31.30 · BEAR-TRAP +3.82% NARROWING | WATCHLIST_LONG_CONDITIONS | -0.57 | 3.24 | 32.31 | 33.9 | 🟠 95.3% ██████████ | 64.39 | 🔴 50.2% █████░░░░░ | 0.442 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
 | ⚪ NUE | Blue Sky | Basic Materials | Steel | DOWN | NEE | 4 | 273.55/266.32 · BEAR-TRAP +2.71% NARROWING | WATCHLIST_LONG_CONDITIONS | 0.16 | 2.87 | 273.97 | 287.7 | 🟠 95.2% ██████████ | 287.7 | 🟢 95.2% ██████████ | 0.546 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
 | ⚪ PBA | Blue Sky | Energy | Oil & Gas Midstream | DOWN | NEE | 4 | 52.14/51.33 · BEAR-TRAP +1.58% NARROWING | WATCHLIST_LONG_CONDITIONS | 0.15 | 1.73 | 52.22 | 53.25 | 🟠 98.1% ██████████ | 53.25 | 🟢 98.1% ██████████ | 0.637 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
 | ⚪ QLYS | Blue Sky;FV Momentum Darvas;Follow Thrue | Technology | Software - Infrastructure | UP | NEE | 4 | 244.38/234.03 · BULLISH +4.42% WIDENING | WATCHLIST_LONG_CONDITIONS | 2.69 | 7.23 | 250.96 | 263.6 | 🟠 95.2% ██████████ | 263.6 | 🟢 95.2% ██████████ | 0.777 | REVIEW | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
-| ⚪ TPC | Blue Sky;Follow Thrue | Industrials | Engineering & Construction | DOWN | NEE | 3 | 101.26/99.04 · BEAR-TRAP +2.24% NARROWING | WATCHLIST_LONG_CONDITIONS | -1.52 | 0.69 | 99.72 | 105.0 | 🔴 95.0% █████████░ | 105.0 | 🟢 95.0% █████████░ | 0.698 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
+| ⚪ TPC | Blue Sky | Industrials | Engineering & Construction | DOWN | NEE | 3 | 101.26/99.04 · BEAR-TRAP +2.24% NARROWING | WATCHLIST_LONG_CONDITIONS | -1.52 | 0.69 | 99.72 | 105.0 | 🔴 95.0% █████████░ | 105.0 | 🟢 95.0% █████████░ | 0.698 | CHECKED | WATCHLIST: Long-voorwaarden ontbreken | Geen Up Day |
 
 ## 5. Short
 Technisch gekwalificeerd: **0**. IBKR beschikbaar: **0**; IBKR onbekend: **0**.
